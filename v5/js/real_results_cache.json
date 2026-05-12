@@ -1,0 +1,1341 @@
+[
+  {
+    "asset": "BTCUSD",
+    "meta": {
+      "type": "crypto",
+      "minGrade": "A",
+      "label": "Bitcoin (BTC)",
+      "category": "Mega Cap"
+    },
+    "candles": 18432,
+    "candles1m": 92160,
+    "dateRange": {
+      "start": "2025-12-17",
+      "end": "2026-03-17"
+    },
+    "v4": {
+      "trades": 1798,
+      "wins": 877,
+      "losses": 921,
+      "pf": 0.952,
+      "wr": 48.8,
+      "avgR": -0.025,
+      "maxDD": 54.83,
+      "sharpe": -3.38,
+      "totalR": -44.29,
+      "maxConsecLoss": 12,
+      "outcomeDist": {
+        "sl": 918,
+        "tp3": 171,
+        "be_exit": 577,
+        "timeout": 131,
+        "tp1+": 1
+      }
+    },
+    "v5": {
+      "trades": 1614,
+      "wins": 865,
+      "losses": 749,
+      "pf": 1.221,
+      "wr": 53.6,
+      "avgR": 0.103,
+      "maxDD": 28.94,
+      "sharpe": 13.64,
+      "totalR": 165.82,
+      "maxConsecLoss": 10,
+      "outcomeDist": {
+        "sl": 749,
+        "tp3": 254,
+        "be_exit": 518,
+        "timeout": 92,
+        "tp1+": 1
+      }
+    },
+    "v6": {
+      "trades": 1484,
+      "wins": 791,
+      "losses": 693,
+      "pf": 1.203,
+      "wr": 53.3,
+      "avgR": 0.095,
+      "maxDD": 23.71,
+      "sharpe": 12.62,
+      "totalR": 140.82,
+      "maxConsecLoss": 10,
+      "outcomeDist": {
+        "sl": 693,
+        "tp3": 228,
+        "be_exit": 478,
+        "timeout": 84,
+        "tp1+": 1
+      }
+    },
+    "v8": {
+      "trades": 220,
+      "wins": 128,
+      "losses": 92,
+      "pf": 1.362,
+      "wr": 58.2,
+      "avgR": 0.151,
+      "maxDD": 9.94,
+      "sharpe": 21.42,
+      "totalR": 33.16,
+      "maxConsecLoss": 5,
+      "outcomeDist": {
+        "sl": 91,
+        "be_exit": 91,
+        "timeout": 29,
+        "tp3": 9
+      }
+    },
+    "v9": {
+      "trades": 71,
+      "wins": 27,
+      "losses": 44,
+      "pf": 0.756,
+      "wr": 38,
+      "avgR": -0.148,
+      "maxDD": 18.64,
+      "sharpe": -19.16,
+      "totalR": -10.5,
+      "maxConsecLoss": 9,
+      "outcomeDist": {
+        "sl": 43,
+        "timeout": 2,
+        "tp3": 13,
+        "be_exit": 12,
+        "open": 1
+      }
+    },
+    "v9Detail": {
+      "barRegimePct": {
+        "trending": 43.8,
+        "ranging": 13.3,
+        "transition": 42.9
+      },
+      "signalRegimePct": {
+        "trendFollowing": 78.9,
+        "rangeReversion": 21.1
+      },
+      "wyckoffPct": 100,
+      "mostFailedCondition": "atValue"
+    }
+  },
+  {
+    "asset": "ES",
+    "meta": {
+      "type": "prop",
+      "minGrade": "A",
+      "label": "S&P 500 (ES/SPY)",
+      "category": "Indices"
+    },
+    "candles": 4642,
+    "candles1m": 6235,
+    "dateRange": {
+      "start": "2025-12-17",
+      "end": "2026-03-16"
+    },
+    "v4": {
+      "trades": 195,
+      "wins": 109,
+      "losses": 86,
+      "pf": 1.265,
+      "wr": 55.9,
+      "avgR": 0.112,
+      "maxDD": 12.53,
+      "sharpe": 15.99,
+      "totalR": 21.83,
+      "maxConsecLoss": 6,
+      "outcomeDist": {
+        "sl": 81,
+        "be_exit": 73,
+        "tp3": 12,
+        "timeout": 29
+      }
+    },
+    "v5": {
+      "trades": 16,
+      "wins": 7,
+      "losses": 9,
+      "pf": 0.611,
+      "wr": 43.8,
+      "avgR": -0.219,
+      "maxDD": 3.99,
+      "sharpe": -34.05,
+      "totalR": -3.5,
+      "maxConsecLoss": 3,
+      "outcomeDist": {
+        "sl": 9,
+        "be_exit": 6,
+        "timeout": 1
+      }
+    },
+    "v6": {
+      "trades": 12,
+      "wins": 7,
+      "losses": 5,
+      "pf": 1.3,
+      "wr": 58.3,
+      "avgR": 0.125,
+      "maxDD": 1.99,
+      "sharpe": 17.85,
+      "totalR": 1.5,
+      "maxConsecLoss": 2,
+      "outcomeDist": {
+        "sl": 5,
+        "be_exit": 5,
+        "tp3": 1,
+        "timeout": 1
+      }
+    },
+    "v8": null,
+    "v9": {
+      "trades": 16,
+      "wins": 6,
+      "losses": 10,
+      "pf": 0.5,
+      "wr": 37.5,
+      "avgR": -0.313,
+      "maxDD": 4.95,
+      "sharpe": -47.81,
+      "totalR": -5,
+      "maxConsecLoss": 4,
+      "outcomeDist": {
+        "sl": 10,
+        "be_exit": 4,
+        "timeout": 1,
+        "tp3": 1
+      }
+    },
+    "v9Detail": {
+      "barRegimePct": {
+        "trending": 32.9,
+        "ranging": 30.5,
+        "transition": 36.6
+      },
+      "signalRegimePct": {
+        "trendFollowing": 75,
+        "rangeReversion": 25
+      },
+      "wyckoffPct": 100,
+      "mostFailedCondition": "regime"
+    }
+  },
+  {
+    "asset": "ETHUSDT",
+    "meta": {
+      "type": "crypto",
+      "minGrade": "A",
+      "label": "Ethereum (ETH)",
+      "category": "Mega Cap"
+    },
+    "candles": 18432,
+    "candles1m": 92160,
+    "dateRange": {
+      "start": "2025-12-17",
+      "end": "2026-03-17"
+    },
+    "v4": {
+      "trades": 1656,
+      "wins": 803,
+      "losses": 853,
+      "pf": 0.943,
+      "wr": 48.5,
+      "avgR": -0.029,
+      "maxDD": 53.39,
+      "sharpe": -4.01,
+      "totalR": -48.34,
+      "maxConsecLoss": 9,
+      "outcomeDist": {
+        "sl": 843,
+        "tp3": 168,
+        "be_exit": 518,
+        "timeout": 126,
+        "tp1+": 1
+      }
+    },
+    "v5": {
+      "trades": 1547,
+      "wins": 842,
+      "losses": 705,
+      "pf": 1.257,
+      "wr": 54.4,
+      "avgR": 0.117,
+      "maxDD": 14.6,
+      "sharpe": 15.58,
+      "totalR": 180.98,
+      "maxConsecLoss": 7,
+      "outcomeDist": {
+        "sl": 703,
+        "tp3": 253,
+        "be_exit": 501,
+        "timeout": 90
+      }
+    },
+    "v6": {
+      "trades": 1397,
+      "wins": 762,
+      "losses": 635,
+      "pf": 1.266,
+      "wr": 54.5,
+      "avgR": 0.121,
+      "maxDD": 10.57,
+      "sharpe": 16.05,
+      "totalR": 168.48,
+      "maxConsecLoss": 7,
+      "outcomeDist": {
+        "sl": 633,
+        "tp3": 230,
+        "be_exit": 446,
+        "timeout": 88
+      }
+    },
+    "v8": {
+      "trades": 181,
+      "wins": 81,
+      "losses": 100,
+      "pf": 0.785,
+      "wr": 44.8,
+      "avgR": -0.116,
+      "maxDD": 25.41,
+      "sharpe": -16.81,
+      "totalR": -21.03,
+      "maxConsecLoss": 8,
+      "outcomeDist": {
+        "be_exit": 60,
+        "sl": 97,
+        "timeout": 23,
+        "tp3": 1
+      }
+    },
+    "v9": {
+      "trades": 54,
+      "wins": 19,
+      "losses": 35,
+      "pf": 0.6,
+      "wr": 35.2,
+      "avgR": -0.259,
+      "maxDD": 13.32,
+      "sharpe": -35.74,
+      "totalR": -14,
+      "maxConsecLoss": 5,
+      "outcomeDist": {
+        "sl": 35,
+        "timeout": 1,
+        "be_exit": 13,
+        "tp3": 5
+      }
+    },
+    "v9Detail": {
+      "barRegimePct": {
+        "trending": 44.9,
+        "ranging": 12.5,
+        "transition": 42.6
+      },
+      "signalRegimePct": {
+        "trendFollowing": 87,
+        "rangeReversion": 13
+      },
+      "wyckoffPct": 100,
+      "mostFailedCondition": "atValue"
+    }
+  },
+  {
+    "asset": "EURUSD",
+    "meta": {
+      "type": "prop",
+      "minGrade": "A",
+      "label": "EUR/USD",
+      "category": "Forex Majors"
+    },
+    "candles": 16428,
+    "candles1m": 312,
+    "dateRange": {
+      "start": "2025-12-24",
+      "end": "2026-03-17"
+    },
+    "v4": {
+      "trades": 628,
+      "wins": 305,
+      "losses": 323,
+      "pf": 0.959,
+      "wr": 48.6,
+      "avgR": -0.021,
+      "maxDD": 35.39,
+      "sharpe": -2.85,
+      "totalR": -13.13,
+      "maxConsecLoss": 12,
+      "outcomeDist": {
+        "sl": 322,
+        "be_exit": 185,
+        "tp3": 64,
+        "timeout": 57
+      }
+    },
+    "v5": {
+      "trades": 44,
+      "wins": 17,
+      "losses": 27,
+      "pf": 0.611,
+      "wr": 38.6,
+      "avgR": -0.239,
+      "maxDD": 13.66,
+      "sharpe": -34.16,
+      "totalR": -10.51,
+      "maxConsecLoss": 5,
+      "outcomeDist": {
+        "sl": 27,
+        "be_exit": 10,
+        "tp3": 3,
+        "timeout": 4
+      }
+    },
+    "v6": {
+      "trades": 48,
+      "wins": 20,
+      "losses": 28,
+      "pf": 0.768,
+      "wr": 41.7,
+      "avgR": -0.136,
+      "maxDD": 14.05,
+      "sharpe": -18.11,
+      "totalR": -6.51,
+      "maxConsecLoss": 5,
+      "outcomeDist": {
+        "sl": 28,
+        "be_exit": 11,
+        "tp3": 7,
+        "timeout": 2
+      }
+    },
+    "v8": null,
+    "v9": null,
+    "v9Detail": {
+      "barRegimePct": {
+        "trending": 23.3,
+        "ranging": 21.7,
+        "transition": 55
+      },
+      "signalRegimePct": {
+        "trendFollowing": 0,
+        "rangeReversion": 0
+      },
+      "wyckoffPct": 0,
+      "mostFailedCondition": "regime"
+    }
+  },
+  {
+    "asset": "GBPJPY",
+    "meta": {
+      "type": "prop",
+      "minGrade": "A",
+      "label": "GBP/JPY",
+      "category": "Forex Crosses"
+    },
+    "candles": 16456,
+    "candles1m": 22592,
+    "dateRange": {
+      "start": "2025-12-24",
+      "end": "2026-03-17"
+    },
+    "v4": {
+      "trades": 492,
+      "wins": 231,
+      "losses": 261,
+      "pf": 0.83,
+      "wr": 47,
+      "avgR": -0.09,
+      "maxDD": 40.58,
+      "sharpe": -12.81,
+      "totalR": -44.23,
+      "maxConsecLoss": 8,
+      "outcomeDist": {
+        "sl": 260,
+        "be_exit": 161,
+        "timeout": 50,
+        "tp3": 21
+      }
+    },
+    "v5": {
+      "trades": 56,
+      "wins": 30,
+      "losses": 26,
+      "pf": 1.134,
+      "wr": 53.6,
+      "avgR": 0.062,
+      "maxDD": 6.33,
+      "sharpe": 8.67,
+      "totalR": 3.5,
+      "maxConsecLoss": 6,
+      "outcomeDist": {
+        "be_exit": 19,
+        "sl": 26,
+        "timeout": 7,
+        "tp3": 4
+      }
+    },
+    "v6": {
+      "trades": 59,
+      "wins": 33,
+      "losses": 26,
+      "pf": 1.231,
+      "wr": 55.9,
+      "avgR": 0.102,
+      "maxDD": 6.35,
+      "sharpe": 14.26,
+      "totalR": 6,
+      "maxConsecLoss": 5,
+      "outcomeDist": {
+        "be_exit": 23,
+        "sl": 26,
+        "timeout": 6,
+        "tp3": 4
+      }
+    },
+    "v8": null,
+    "v9": null,
+    "v9Detail": {
+      "barRegimePct": {
+        "trending": 40,
+        "ranging": 20.5,
+        "transition": 39.5
+      },
+      "signalRegimePct": {
+        "trendFollowing": 0,
+        "rangeReversion": 0
+      },
+      "wyckoffPct": 0,
+      "mostFailedCondition": "regime"
+    }
+  },
+  {
+    "asset": "GBPUSD",
+    "meta": {
+      "type": "prop",
+      "minGrade": "A",
+      "label": "GBP/USD",
+      "category": "Forex Majors"
+    },
+    "candles": 16433,
+    "candles1m": 2969,
+    "dateRange": {
+      "start": "2025-12-24",
+      "end": "2026-03-17"
+    },
+    "v4": {
+      "trades": 606,
+      "wins": 302,
+      "losses": 304,
+      "pf": 0.999,
+      "wr": 49.8,
+      "avgR": 0,
+      "maxDD": 18.79,
+      "sharpe": -0.04,
+      "totalR": -0.19,
+      "maxConsecLoss": 6,
+      "outcomeDist": {
+        "sl": 303,
+        "be_exit": 186,
+        "tp3": 52,
+        "timeout": 64,
+        "tp1+": 1
+      }
+    },
+    "v5": {
+      "trades": 82,
+      "wins": 38,
+      "losses": 44,
+      "pf": 0.92,
+      "wr": 46.3,
+      "avgR": -0.043,
+      "maxDD": 8.93,
+      "sharpe": -5.68,
+      "totalR": -3.51,
+      "maxConsecLoss": 5,
+      "outcomeDist": {
+        "sl": 44,
+        "tp3": 12,
+        "be_exit": 19,
+        "timeout": 6,
+        "tp1+": 1
+      }
+    },
+    "v6": {
+      "trades": 94,
+      "wins": 45,
+      "losses": 49,
+      "pf": 0.979,
+      "wr": 47.9,
+      "avgR": -0.011,
+      "maxDD": 13.65,
+      "sharpe": -1.43,
+      "totalR": -1.02,
+      "maxConsecLoss": 13,
+      "outcomeDist": {
+        "tp3": 14,
+        "sl": 49,
+        "be_exit": 26,
+        "timeout": 4,
+        "tp1+": 1
+      }
+    },
+    "v8": null,
+    "v9": null,
+    "v9Detail": {
+      "barRegimePct": {
+        "trending": 38.6,
+        "ranging": 22.6,
+        "transition": 38.8
+      },
+      "signalRegimePct": {
+        "trendFollowing": 0,
+        "rangeReversion": 0
+      },
+      "wyckoffPct": 0,
+      "mostFailedCondition": "regime"
+    }
+  },
+  {
+    "asset": "JUPUSDT",
+    "meta": {
+      "type": "crypto",
+      "minGrade": "A+",
+      "label": "Jupiter (JUP)",
+      "category": "Small-Cap"
+    },
+    "candles": 18432,
+    "candles1m": 92160,
+    "dateRange": {
+      "start": "2025-12-17",
+      "end": "2026-03-17"
+    },
+    "v4": {
+      "trades": 1396,
+      "wins": 709,
+      "losses": 687,
+      "pf": 1.055,
+      "wr": 50.8,
+      "avgR": 0.027,
+      "maxDD": 41.91,
+      "sharpe": 3.67,
+      "totalR": 37.59,
+      "maxConsecLoss": 12,
+      "outcomeDist": {
+        "sl": 683,
+        "timeout": 118,
+        "be_exit": 458,
+        "tp3": 135,
+        "tp1+": 1,
+        "open": 1
+      }
+    },
+    "v5": {
+      "trades": 822,
+      "wins": 474,
+      "losses": 348,
+      "pf": 1.525,
+      "wr": 57.7,
+      "avgR": 0.222,
+      "maxDD": 7.77,
+      "sharpe": 28.88,
+      "totalR": 182.6,
+      "maxConsecLoss": 6,
+      "outcomeDist": {
+        "sl": 348,
+        "be_exit": 232,
+        "timeout": 62,
+        "tp3": 179,
+        "tp1+": 1
+      }
+    },
+    "v6": {
+      "trades": 720,
+      "wins": 415,
+      "losses": 305,
+      "pf": 1.522,
+      "wr": 57.6,
+      "avgR": 0.221,
+      "maxDD": 7.77,
+      "sharpe": 28.74,
+      "totalR": 159.1,
+      "maxConsecLoss": 6,
+      "outcomeDist": {
+        "sl": 305,
+        "be_exit": 207,
+        "timeout": 51,
+        "tp3": 156,
+        "tp1+": 1
+      }
+    },
+    "v8": {
+      "trades": 99,
+      "wins": 53,
+      "losses": 46,
+      "pf": 1.139,
+      "wr": 53.5,
+      "avgR": 0.063,
+      "maxDD": 8.34,
+      "sharpe": 8.92,
+      "totalR": 6.27,
+      "maxConsecLoss": 7,
+      "outcomeDist": {
+        "tp3": 5,
+        "timeout": 15,
+        "sl": 45,
+        "be_exit": 34
+      }
+    },
+    "v9": {
+      "trades": 44,
+      "wins": 13,
+      "losses": 31,
+      "pf": 0.435,
+      "wr": 29.5,
+      "avgR": -0.398,
+      "maxDD": 16.66,
+      "sharpe": -58.64,
+      "totalR": -17.5,
+      "maxConsecLoss": 5,
+      "outcomeDist": {
+        "sl": 31,
+        "tp3": 4,
+        "be_exit": 9
+      }
+    },
+    "v9Detail": {
+      "barRegimePct": {
+        "trending": 39.5,
+        "ranging": 13.6,
+        "transition": 47
+      },
+      "signalRegimePct": {
+        "trendFollowing": 79.5,
+        "rangeReversion": 20.5
+      },
+      "wyckoffPct": 100,
+      "mostFailedCondition": "regime"
+    }
+  },
+  {
+    "asset": "NQ",
+    "meta": {
+      "type": "prop",
+      "minGrade": "A",
+      "label": "Nasdaq 100 (NQ/QQQ)",
+      "category": "Indices"
+    },
+    "candles": 4643,
+    "candles1m": 6238,
+    "dateRange": {
+      "start": "2025-12-17",
+      "end": "2026-03-16"
+    },
+    "v4": {
+      "trades": 197,
+      "wins": 115,
+      "losses": 82,
+      "pf": 1.386,
+      "wr": 58.4,
+      "avgR": 0.152,
+      "maxDD": 8.95,
+      "sharpe": 22.45,
+      "totalR": 30,
+      "maxConsecLoss": 6,
+      "outcomeDist": {
+        "be_exit": 85,
+        "timeout": 32,
+        "sl": 76,
+        "tp3": 4
+      }
+    },
+    "v5": {
+      "trades": 18,
+      "wins": 11,
+      "losses": 7,
+      "pf": 1.429,
+      "wr": 61.1,
+      "avgR": 0.167,
+      "maxDD": 2.97,
+      "sharpe": 24.4,
+      "totalR": 3,
+      "maxConsecLoss": 3,
+      "outcomeDist": {
+        "sl": 7,
+        "timeout": 5,
+        "be_exit": 5,
+        "tp3": 1
+      }
+    },
+    "v6": {
+      "trades": 14,
+      "wins": 9,
+      "losses": 5,
+      "pf": 1.4,
+      "wr": 64.3,
+      "avgR": 0.143,
+      "maxDD": 2,
+      "sharpe": 22.89,
+      "totalR": 2,
+      "maxConsecLoss": 2,
+      "outcomeDist": {
+        "be_exit": 6,
+        "sl": 5,
+        "timeout": 3
+      }
+    },
+    "v8": null,
+    "v9": {
+      "trades": 20,
+      "wins": 5,
+      "losses": 15,
+      "pf": 0.433,
+      "wr": 25,
+      "avgR": -0.425,
+      "maxDD": 8.69,
+      "sharpe": -59.38,
+      "totalR": -8.5,
+      "maxConsecLoss": 8,
+      "outcomeDist": {
+        "sl": 15,
+        "tp3": 3,
+        "be_exit": 2
+      }
+    },
+    "v9Detail": {
+      "barRegimePct": {
+        "trending": 33.1,
+        "ranging": 29.8,
+        "transition": 37.2
+      },
+      "signalRegimePct": {
+        "trendFollowing": 35,
+        "rangeReversion": 65
+      },
+      "wyckoffPct": 100,
+      "mostFailedCondition": "regime"
+    }
+  },
+  {
+    "asset": "SOLUSDT",
+    "meta": {
+      "type": "crypto",
+      "minGrade": "A",
+      "label": "Solana (SOL)",
+      "category": "Mega Cap"
+    },
+    "candles": 18432,
+    "candles1m": 92160,
+    "dateRange": {
+      "start": "2025-12-17",
+      "end": "2026-03-17"
+    },
+    "v4": {
+      "trades": 1665,
+      "wins": 789,
+      "losses": 876,
+      "pf": 0.879,
+      "wr": 47.4,
+      "avgR": -0.063,
+      "maxDD": 72.38,
+      "sharpe": -8.86,
+      "totalR": -105.59,
+      "maxConsecLoss": 10,
+      "outcomeDist": {
+        "sl": 868,
+        "tp3": 127,
+        "timeout": 115,
+        "be_exit": 553,
+        "tp1+": 2
+      }
+    },
+    "v5": {
+      "trades": 1548,
+      "wins": 829,
+      "losses": 719,
+      "pf": 1.185,
+      "wr": 53.6,
+      "avgR": 0.086,
+      "maxDD": 18.94,
+      "sharpe": 11.56,
+      "totalR": 132.79,
+      "maxConsecLoss": 7,
+      "outcomeDist": {
+        "sl": 717,
+        "timeout": 77,
+        "be_exit": 533,
+        "tp3": 219,
+        "tp1+": 2
+      }
+    },
+    "v6": {
+      "trades": 1403,
+      "wins": 755,
+      "losses": 648,
+      "pf": 1.205,
+      "wr": 53.8,
+      "avgR": 0.094,
+      "maxDD": 19.2,
+      "sharpe": 12.68,
+      "totalR": 132.29,
+      "maxConsecLoss": 7,
+      "outcomeDist": {
+        "sl": 646,
+        "timeout": 75,
+        "be_exit": 479,
+        "tp3": 202,
+        "tp1+": 1
+      }
+    },
+    "v8": {
+      "trades": 167,
+      "wins": 81,
+      "losses": 86,
+      "pf": 0.878,
+      "wr": 48.5,
+      "avgR": -0.063,
+      "maxDD": 11.57,
+      "sharpe": -9.06,
+      "totalR": -10.5,
+      "maxConsecLoss": 4,
+      "outcomeDist": {
+        "timeout": 20,
+        "sl": 86,
+        "be_exit": 61
+      }
+    },
+    "v9": {
+      "trades": 52,
+      "wins": 16,
+      "losses": 36,
+      "pf": 0.472,
+      "wr": 30.8,
+      "avgR": -0.365,
+      "maxDD": 17.54,
+      "sharpe": -52.74,
+      "totalR": -19,
+      "maxConsecLoss": 5,
+      "outcomeDist": {
+        "sl": 36,
+        "be_exit": 10,
+        "tp3": 5,
+        "timeout": 1
+      }
+    },
+    "v9Detail": {
+      "barRegimePct": {
+        "trending": 42.2,
+        "ranging": 14.3,
+        "transition": 43.5
+      },
+      "signalRegimePct": {
+        "trendFollowing": 80.8,
+        "rangeReversion": 19.2
+      },
+      "wyckoffPct": 100,
+      "mostFailedCondition": "atValue"
+    }
+  },
+  {
+    "asset": "USDJPY",
+    "meta": {
+      "type": "prop",
+      "minGrade": "A",
+      "label": "USD/JPY",
+      "category": "Forex Majors"
+    },
+    "candles": 16133,
+    "candles1m": 22577,
+    "dateRange": {
+      "start": "2025-12-24",
+      "end": "2026-03-17"
+    },
+    "v4": {
+      "trades": 432,
+      "wins": 229,
+      "losses": 203,
+      "pf": 1.081,
+      "wr": 53,
+      "avgR": 0.037,
+      "maxDD": 14.88,
+      "sharpe": 5.3,
+      "totalR": 16.05,
+      "maxConsecLoss": 9,
+      "outcomeDist": {
+        "sl": 198,
+        "be_exit": 173,
+        "tp3": 23,
+        "timeout": 37,
+        "tp1+": 1
+      }
+    },
+    "v5": {
+      "trades": 56,
+      "wins": 31,
+      "losses": 25,
+      "pf": 1.24,
+      "wr": 55.4,
+      "avgR": 0.107,
+      "maxDD": 4.56,
+      "sharpe": 14.64,
+      "totalR": 6,
+      "maxConsecLoss": 4,
+      "outcomeDist": {
+        "be_exit": 20,
+        "sl": 25,
+        "timeout": 4,
+        "tp3": 7
+      }
+    },
+    "v6": {
+      "trades": 53,
+      "wins": 28,
+      "losses": 25,
+      "pf": 1.04,
+      "wr": 52.8,
+      "avgR": 0.019,
+      "maxDD": 9.15,
+      "sharpe": 2.68,
+      "totalR": 1,
+      "maxConsecLoss": 6,
+      "outcomeDist": {
+        "tp3": 3,
+        "be_exit": 22,
+        "sl": 25,
+        "timeout": 3
+      }
+    },
+    "v8": null,
+    "v9": null,
+    "v9Detail": {
+      "barRegimePct": {
+        "trending": 41.3,
+        "ranging": 18.3,
+        "transition": 40.4
+      },
+      "signalRegimePct": {
+        "trendFollowing": 0,
+        "rangeReversion": 0
+      },
+      "wyckoffPct": 0,
+      "mostFailedCondition": "regime"
+    }
+  },
+  {
+    "asset": "WIFUSDT",
+    "meta": {
+      "type": "crypto",
+      "minGrade": "A+",
+      "label": "dogwifhat (WIF)",
+      "category": "Mid-Cap"
+    },
+    "candles": 18432,
+    "candles1m": 92160,
+    "dateRange": {
+      "start": "2025-12-17",
+      "end": "2026-03-17"
+    },
+    "v4": {
+      "trades": 847,
+      "wins": 382,
+      "losses": 465,
+      "pf": 0.782,
+      "wr": 45.1,
+      "avgR": -0.119,
+      "maxDD": 68.85,
+      "sharpe": -16.79,
+      "totalR": -100.58,
+      "maxConsecLoss": 11,
+      "outcomeDist": {
+        "be_exit": 254,
+        "sl": 459,
+        "timeout": 66,
+        "tp3": 68
+      }
+    },
+    "v5": {
+      "trades": 355,
+      "wins": 212,
+      "losses": 143,
+      "pf": 1.633,
+      "wr": 59.7,
+      "avgR": 0.252,
+      "maxDD": 6.87,
+      "sharpe": 33.41,
+      "totalR": 89.31,
+      "maxConsecLoss": 5,
+      "outcomeDist": {
+        "tp3": 75,
+        "be_exit": 111,
+        "sl": 141,
+        "timeout": 28
+      }
+    },
+    "v6": {
+      "trades": 322,
+      "wins": 186,
+      "losses": 136,
+      "pf": 1.506,
+      "wr": 57.8,
+      "avgR": 0.211,
+      "maxDD": 9.57,
+      "sharpe": 27.85,
+      "totalR": 67.82,
+      "maxConsecLoss": 6,
+      "outcomeDist": {
+        "tp3": 65,
+        "be_exit": 98,
+        "sl": 134,
+        "timeout": 25
+      }
+    },
+    "v8": {
+      "trades": 16,
+      "wins": 6,
+      "losses": 10,
+      "pf": 0.667,
+      "wr": 37.5,
+      "avgR": -0.188,
+      "maxDD": 5.87,
+      "sharpe": -27.67,
+      "totalR": -3,
+      "maxConsecLoss": 6,
+      "outcomeDist": {
+        "sl": 9,
+        "be_exit": 5,
+        "timeout": 2
+      }
+    },
+    "v9": {
+      "trades": 17,
+      "wins": 6,
+      "losses": 11,
+      "pf": 0.579,
+      "wr": 35.3,
+      "avgR": -0.273,
+      "maxDD": 6.48,
+      "sharpe": -37.56,
+      "totalR": -4.63,
+      "maxConsecLoss": 5,
+      "outcomeDist": {
+        "sl": 11,
+        "tp3": 2,
+        "be_exit": 3,
+        "poc_exit": 1
+      }
+    },
+    "v9Detail": {
+      "barRegimePct": {
+        "trending": 10.9,
+        "ranging": 13.2,
+        "transition": 75.9
+      },
+      "signalRegimePct": {
+        "trendFollowing": 41.2,
+        "rangeReversion": 58.8
+      },
+      "wyckoffPct": 100,
+      "mostFailedCondition": "regime"
+    }
+  },
+  {
+    "asset": "XAGUSD",
+    "meta": {
+      "type": "prop",
+      "minGrade": "A",
+      "label": "Silver (XAG/USD)",
+      "category": "Metals"
+    },
+    "candles": 13348,
+    "candles1m": 0,
+    "dateRange": {
+      "start": "2026-01-05",
+      "end": "2026-03-17"
+    },
+    "v4": {
+      "trades": 419,
+      "wins": 225,
+      "losses": 194,
+      "pf": 1.165,
+      "wr": 53.7,
+      "avgR": 0.076,
+      "maxDD": 16.41,
+      "sharpe": 10.52,
+      "totalR": 31.91,
+      "maxConsecLoss": 7,
+      "outcomeDist": {
+        "sl": 193,
+        "be_exit": 155,
+        "tp3": 32,
+        "timeout": 39
+      }
+    },
+    "v5": {
+      "trades": 46,
+      "wins": 27,
+      "losses": 19,
+      "pf": 1.289,
+      "wr": 58.7,
+      "avgR": 0.12,
+      "maxDD": 5.88,
+      "sharpe": 17.52,
+      "totalR": 5.5,
+      "maxConsecLoss": 6,
+      "outcomeDist": {
+        "sl": 19,
+        "be_exit": 24,
+        "timeout": 2,
+        "tp3": 1
+      }
+    },
+    "v6": {
+      "trades": 26,
+      "wins": 15,
+      "losses": 11,
+      "pf": 1.318,
+      "wr": 57.7,
+      "avgR": 0.135,
+      "maxDD": 2.97,
+      "sharpe": 19.14,
+      "totalR": 3.5,
+      "maxConsecLoss": 3,
+      "outcomeDist": {
+        "be_exit": 13,
+        "sl": 11,
+        "tp3": 1,
+        "timeout": 1
+      }
+    },
+    "v8": null,
+    "v9": {
+      "trades": 21,
+      "wins": 9,
+      "losses": 12,
+      "pf": 1.039,
+      "wr": 42.9,
+      "avgR": 0.022,
+      "maxDD": 6.79,
+      "sharpe": 2.57,
+      "totalR": 0.47,
+      "maxConsecLoss": 7,
+      "outcomeDist": {
+        "sl": 12,
+        "tp3": 5,
+        "be_exit": 3,
+        "poc_exit": 1
+      }
+    },
+    "v9Detail": {
+      "barRegimePct": {
+        "trending": 41.7,
+        "ranging": 18.3,
+        "transition": 40
+      },
+      "signalRegimePct": {
+        "trendFollowing": 66.7,
+        "rangeReversion": 33.3
+      },
+      "wyckoffPct": 100,
+      "mostFailedCondition": "regime"
+    }
+  },
+  {
+    "asset": "XAUUSD",
+    "meta": {
+      "type": "prop",
+      "minGrade": "A",
+      "label": "Gold (XAU/USD)",
+      "category": "Metals"
+    },
+    "candles": 13349,
+    "candles1m": 2133,
+    "dateRange": {
+      "start": "2026-01-05",
+      "end": "2026-03-17"
+    },
+    "v4": {
+      "trades": 403,
+      "wins": 195,
+      "losses": 208,
+      "pf": 0.909,
+      "wr": 48.4,
+      "avgR": -0.046,
+      "maxDD": 30.36,
+      "sharpe": -6.49,
+      "totalR": -18.72,
+      "maxConsecLoss": 7,
+      "outcomeDist": {
+        "be_exit": 138,
+        "sl": 206,
+        "tp3": 33,
+        "timeout": 26
+      }
+    },
+    "v5": {
+      "trades": 72,
+      "wins": 34,
+      "losses": 38,
+      "pf": 0.908,
+      "wr": 47.2,
+      "avgR": -0.049,
+      "maxDD": 8.24,
+      "sharpe": -6.65,
+      "totalR": -3.5,
+      "maxConsecLoss": 4,
+      "outcomeDist": {
+        "sl": 38,
+        "be_exit": 25,
+        "timeout": 3,
+        "tp3": 6
+      }
+    },
+    "v6": {
+      "trades": 36,
+      "wins": 20,
+      "losses": 16,
+      "pf": 1.219,
+      "wr": 55.6,
+      "avgR": 0.097,
+      "maxDD": 5.43,
+      "sharpe": 13.46,
+      "totalR": 3.5,
+      "maxConsecLoss": 5,
+      "outcomeDist": {
+        "sl": 16,
+        "be_exit": 16,
+        "tp3": 4
+      }
+    },
+    "v8": null,
+    "v9": {
+      "trades": 8,
+      "wins": 5,
+      "losses": 3,
+      "pf": 2.055,
+      "wr": 62.5,
+      "avgR": 0.395,
+      "maxDD": 2.48,
+      "sharpe": 46.38,
+      "totalR": 3.16,
+      "maxConsecLoss": 2,
+      "outcomeDist": {
+        "be_exit": 2,
+        "poc_exit": 1,
+        "sl": 3,
+        "tp3": 2
+      }
+    },
+    "v9Detail": {
+      "barRegimePct": {
+        "trending": 40.2,
+        "ranging": 19.1,
+        "transition": 40.8
+      },
+      "signalRegimePct": {
+        "trendFollowing": 75,
+        "rangeReversion": 25
+      },
+      "wyckoffPct": 100,
+      "mostFailedCondition": "regime"
+    }
+  }
+]

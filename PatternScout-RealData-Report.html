@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PatternScout v4 vs v5 — Real Data Backtest</title>
+<style>
+:root{--bg:#060b12;--bg2:#0c1420;--bg3:#111e2e;--border:#162030;--text:#c0d0e0;--dim:#4a6070;
+--green:#00e676;--blue:#40a0ff;--gold:#ffd740;--red:#ff5252;--teal:#26c6da;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',sans-serif;font-size:13px;line-height:1.6;}
+.wrap{max-width:1500px;margin:0 auto;padding:24px 28px;}
+.hdr{text-align:center;padding:48px 0 32px;margin-bottom:32px;border-bottom:1px solid var(--border);
+background:linear-gradient(180deg,#0c1828 0%,var(--bg) 100%);}
+.hdr h1{font-size:40px;font-weight:900;letter-spacing:-.04em;margin-bottom:6px;}
+.hdr h1 span{color:var(--blue);}
+.hdr h1 em{color:var(--green);font-style:normal;font-size:26px;margin-left:8px;}
+.hdr .sub{color:var(--dim);font-size:14px;margin-bottom:20px;}
+.hdr .real{display:inline-block;background:#003d1a;border:1px solid #00e67640;color:var(--green);
+  padding:4px 16px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:16px;}
+.meta-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.mc{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 18px;text-align:center;}
+.mc b{display:block;font-size:22px;color:var(--blue);}
+.mc span{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:18px 20px;}
+.card .lbl{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;}
+.card .val{font-size:30px;font-weight:800;} .card .was{font-size:11px;color:var(--dim);margin-top:6px;}
+.card.g{border-top:3px solid var(--green);}.card.g .val{color:var(--green);}
+.card.b{border-top:3px solid var(--blue);} .card.b .val{color:var(--blue);}
+.card.t{border-top:3px solid var(--teal);} .card.t .val{color:var(--teal);}
+.card.o{border-top:3px solid var(--gold);} .card.o .val{color:var(--gold);}
+.sec{margin-bottom:32px;}
+.sec-title{font-size:15px;font-weight:700;color:#d0e8f8;padding-bottom:8px;
+  border-bottom:1px solid var(--border);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.sec-title em{color:var(--dim);font-style:normal;font-size:11px;}
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;white-space:nowrap;}
+th{background:#0b1825;color:var(--dim);font-size:10px;text-transform:uppercase;
+  letter-spacing:.06em;padding:8px 10px;border-bottom:1px solid var(--border);}
+th.left{text-align:left;}
+td{padding:9px 10px;border-bottom:1px solid #0c1620;vertical-align:middle;}
+td.num{text-align:right;} td.dim{color:var(--dim);} td.pos{color:var(--green);} td.neg{color:var(--red);} td.warn{color:#ff8a65;}
+tr:hover td{background:#0e1a28;}
+.delta{font-size:10px;margin-left:4px;font-weight:600;}
+.delta.pos{color:var(--green);} .delta.neg{color:var(--red);}
+.badge{display:inline-block;padding:1px 5px;border-radius:3px;font-size:9px;font-weight:700;margin-right:3px;}
+.badge.prop{background:#1b2f50;color:#6090cc;} .badge.crypto{background:#0a2818;color:#30b060;}
+.no-data{background:var(--bg2);border:1px solid var(--border);border-left:4px solid var(--gold);
+  border-radius:6px;padding:20px 24px;margin:16px 0;color:#8090a0;line-height:1.8;}
+.no-data b{color:var(--gold);} .no-data code{background:#0c1620;padding:2px 8px;border-radius:3px;
+  font-family:'Courier New',monospace;font-size:12px;color:#9fdfff;}
+.footer{border-top:1px solid var(--border);padding:20px 0;text-align:center;
+  color:var(--dim);font-size:11px;line-height:1.8;margin-top:28px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <h1>Pattern<span>Scout</span> <em>Real Data</em></h1>
+  <div class="real">✓ REAL HISTORICAL OHLCV — Binance + Yahoo Finance</div>
+  <div class="sub">v4 Baseline vs v5 with 10 Improvements — 0 assets · 0 v4 trades · 0 v5 trades</div>
+  <div class="meta-row">
+    <div class="mc"><b>0</b><span>Assets</span></div>
+    <div class="mc"><b>0</b><span>v4 Trades</span></div>
+    <div class="mc"><b>0</b><span>v5 Trades</span></div>
+    <div class="mc"><b>M5</b><span>Timeframe</span></div>
+    <div class="mc"><b>0s</b><span>Run Time</span></div>
+  </div>
+</div>
+
+
+<div class="no-data">
+  <b>⚠ No data files found.</b><br><br>
+  To run this backtest on real data:<br><br>
+  1. Install dependencies: <code>pip install yfinance requests pandas</code><br>
+  2. Run the fetcher: <code>python fetch_data.py</code><br>
+  3. Re-run this script: <code>node backtest_real.js</code><br><br>
+  Data will be saved to <code>./data/*.csv</code> — roughly 90 days of M5 bars per asset (~25,000 bars for crypto, ~8,000 for forex/indices).
+</div>
+
+<div class="footer">
+  PatternScout v4 vs v5 — Real Data Report · Generated Sat, 14 Mar 2026 23:49:01 GMT<br>
+  Data sources: Binance public API (crypto) · Yahoo Finance via yfinance (prop assets)<br>
+  No data loaded
+</div>
+</div>
+</body>
+</html>

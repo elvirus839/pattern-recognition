@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PatternScout v4/v5/v6/v7 — Real Data Backtest</title>
+<style>
+:root{
+  --bg:#f5f1e8;--bg2:#fffaf0;--bg3:#efe6d1;--border:#d8c9a7;--text:#24313f;--dim:#6e7b86;
+  --v4:#173f6b;--v5:#c58b12;--v6:#2e7d32;--v7:#6a1b9a;
+  --red:#c62828;--green:#2e7d32;--yellow:#c79200;--orange:#ef6c00;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:radial-gradient(circle at top left,#fffaf0 0%,#f4ead7 52%,#efe0c8 100%);color:var(--text);font-family:'Georgia','Segoe UI',serif;font-size:13px;line-height:1.6;}
+.wrap{max-width:1600px;margin:0 auto;padding:24px 28px;}
+.hdr{text-align:center;padding:48px 0 32px;margin-bottom:32px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#fdf7ea 0%,#f6eddc 100%);}
+.hdr h1{font-size:40px;font-weight:900;letter-spacing:-.04em;margin-bottom:6px;}
+.hdr h1 span{color:var(--v4);}
+.hdr h1 em{color:var(--v6);font-style:normal;font-size:26px;margin-left:8px;}
+.hdr .sub{color:var(--dim);font-size:14px;margin-bottom:20px;}
+.hdr .real{display:inline-block;background:#e8f4e8;border:1px solid #9ec8a1;color:var(--v6);padding:4px 16px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:16px;}
+.meta-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.mc{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 18px;text-align:center;box-shadow:0 10px 24px rgba(74,54,20,.06);}
+.mc b{display:block;font-size:22px;color:var(--v4);}.mc span{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+.card{background:rgba(255,250,240,.88);border:1px solid var(--border);border-radius:12px;padding:18px 20px;box-shadow:0 18px 30px rgba(74,54,20,.08);}
+.card .lbl{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;}
+.card .val{font-size:22px;font-weight:800;} .card .was{font-size:11px;color:var(--dim);margin-top:6px;}
+.card.g{border-top:3px solid var(--v6);}.card.g .val{color:var(--v6);}
+.card.b{border-top:3px solid var(--v4);} .card.b .val{color:var(--v4);}
+.card.t{border-top:3px solid var(--v5);} .card.t .val{color:var(--v5);}
+.card.p{border-top:3px solid var(--v7);} .card.p .val{color:var(--v7);}
+.sec{margin-bottom:32px;}
+.sec-title{font-size:15px;font-weight:700;color:#22313f;padding-bottom:8px;border-bottom:1px solid var(--border);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.sec-title em{color:var(--dim);font-style:normal;font-size:11px;}
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;white-space:nowrap;}
+th{background:#ecdfc6;color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;border-bottom:1px solid var(--border);}
+th.left{text-align:left;} th.v7h{background:#ead9f5;}
+td{padding:9px 10px;border-bottom:1px solid #eadfc8;vertical-align:middle;background:rgba(255,251,244,.72);}
+td.num{text-align:right;} td.dim{color:var(--dim);} td.pos{color:var(--green);} td.neg{color:var(--red);}
+tr:hover td{background:#fff5e3;}
+.delta{font-size:10px;margin-left:4px;font-weight:600;}
+.delta.pos{color:var(--green);} .delta.neg{color:var(--red);}
+.badge{display:inline-block;padding:1px 5px;border-radius:3px;font-size:9px;font-weight:700;margin-right:3px;}
+.badge.prop{background:#dbe6f4;color:var(--v4);} .badge.crypto{background:#ddefdf;color:var(--v6);}
+.footer{border-top:1px solid var(--border);padding:20px 0;text-align:center;color:var(--dim);font-size:11px;line-height:1.8;margin-top:28px;}
+.v4txt{color:var(--v4);}.v5txt{color:var(--v5);}.v6txt{color:var(--v6);font-weight:700;}
+.v7txt{color:var(--v7);font-weight:700;}
+.v6strong{font-weight:700;} .v7strong{font-weight:700;color:var(--v7);}
+.subline{font-size:9px;color:var(--dim);}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+.legend span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:#fffaf0;font-size:11px;}
+.swatch{width:10px;height:10px;border-radius:50%;display:inline-block;}
+.note{font-size:11px;color:var(--dim);background:#f5eeff;border-left:3px solid var(--v7);padding:10px 14px;margin-bottom:18px;border-radius:0 6px 6px 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <h1>Pattern<span>Scout</span> <em>v4 / v5 / v6 / v7</em></h1>
+  <div class="real">✓ REAL HISTORICAL OHLCV — Binance + Yahoo Finance</div>
+  <div class="sub">
+    4-way engine comparison — v4 baseline · v5 (ICT filters, bugs) · v6 (calibrated M5) · v7 (1m timeframe)<br>
+    1 assets · 1.795 v4 · 1.615 v5 · 1.477 v6 · 4.120 v7 trades
+  </div>
+  <div class="meta-row">
+    <div class="mc"><b>1</b><span>Assets</span></div>
+    <div class="mc"><b>1.795</b><span>v4 Trades (M5)</span></div>
+    <div class="mc"><b>1.615</b><span>v5 Trades (M5)</span></div>
+    <div class="mc"><b>1.477</b><span>v6 Trades (M5)</span></div>
+    <div class="mc" style="border-color:var(--v7)"><b style="color:var(--v7)">4.120</b><span>v7 Trades (1m)</span></div>
+    <div class="mc"><b>81.0s</b><span>Run Time</span></div>
+  </div>
+</div>
+
+
+
+<div class="note">v7 runs on 1-minute OHLCV data. Higher trade counts are expected. If v7 finds too few trades, columns show "no v7 metrics (few/no trades)" even when M1 files exist.
+Results depend on M1 availability — run <code>python fetch_data.py</code> to download 1m bars via Alpaca (indices) and TwelveData (forex/metals).</div>
+
+<div class="cards">
+  <div class="card g"><div class="lbl">Prop Avg PF (M5 engines)</div>
+    <div class="val">v4 N/A → v5 N/A → v6 N/A</div><div class="was">8 prop assets</div></div>
+  <div class="card b"><div class="lbl">Crypto Avg PF (M5 engines)</div>
+    <div class="val">v4 0.95 → v5 1.22 → v6 1.20</div><div class="was">5 crypto assets</div></div>
+  <div class="card p"><div class="lbl">v7 (1m) Avg PF</div>
+    <div class="val">prop N/A · crypto 1.23</div>
+    <div class="was">best 1m: BTCUSD 1.229</div></div>
+  <div class="card t"><div class="lbl">v7 Trades / v6 PF Leader</div>
+    <div class="val">4.120 / BTCUSD 1.195</div>
+    <div class="was">v7 total · best v6 asset</div></div>
+</div>
+
+<div class="legend">
+  <span><i class="swatch" style="background:var(--v4)"></i>v4 = dark blue (baseline)</span>
+  <span><i class="swatch" style="background:var(--v5)"></i>v5 = amber (ICT filters, bugs present)</span>
+  <span><i class="swatch" style="background:var(--v6)"></i>v6 = green (calibrated M5, production)</span>
+  <span><i class="swatch" style="background:var(--v7)"></i>v7 = purple (1m timeframe support)</span>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Per-Asset Results — 4-Way <em>v7 columns run on 1m OHLCV</em></div>
+  <div class="tbl-wrap"><table>
+    <thead>
+      <tr>
+        <th class="left" rowspan="2">Asset / Period</th>
+        <th colspan="3">Profit Factor</th>
+        <th colspan="7" class="v7h" style="background:#ead9f5;color:var(--v7)">v7 — 1m Engine</th>
+        <th colspan="3">Win Rate</th>
+        <th colspan="3">Avg R</th>
+        <th colspan="3">Max DD</th>
+        <th colspan="3">Sharpe</th>
+        <th colspan="3">Trades</th>
+        <th colspan="3">Max CL</th>
+      </tr>
+      <tr>
+        <th>v4</th><th>v5</th><th>v6</th>
+        <th class="v7h">PF</th><th class="v7h">WR</th><th class="v7h">AvgR</th>
+        <th class="v7h">MaxDD</th><th class="v7h">Sharpe</th><th class="v7h">Trades</th><th class="v7h">MaxCL</th>
+        <th>v4</th><th>v5</th><th>v6</th>
+        <th>v4</th><th>v5</th><th>v6</th>
+        <th>v4</th><th>v5</th><th>v6</th>
+        <th>v4</th><th>v5</th><th>v6</th>
+        <th>v4</th><th>v5</th><th>v6</th>
+        <th>v4</th><th>v5</th><th>v6</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="29" style="background:#ecdfc6;color:#6e7b86;font-size:9px;padding:5px 10px;text-transform:uppercase;letter-spacing:.1em">── Prop Assets</td></tr>
+      
+      <tr><td colspan="29" style="background:#ecdfc6;color:#6e7b86;font-size:9px;padding:5px 10px;text-transform:uppercase;letter-spacing:.1em">── Crypto Assets</td></tr>
+      <tr>
+      <td><span class="badge crypto">CRYPTO</span> <b>BTCUSD</b><br><div class="subline">2025-12-16→2026-03-16 · 18.432 M5 bars · 92.160 M1 bars</div></td>
+      <td class="num" style="color:#c62828">0.952</td>
+      <td class="num" style="color:#c79200">1.216</td>
+      <td class="num v6strong" style="color:#ef6c00">1.195 <span class="delta neg">Δ-0.02</span></td>
+      <td class="num v7strong" style="color:#c79200">1.229</td>
+         <td class="num v7strong">53.6%</td>
+         <td class="num v7strong">0.106</td>
+         <td class="num v7strong">20.34%</td>
+         <td class="num v7strong">14.07</td>
+         <td class="num v7strong">4120</td>
+         <td class="num v7strong">12</td>
+      <td class="num">48.7%</td><td class="num">53.6%</td><td class="num v6strong">53.2%</td>
+      <td class="num">-0.025</td><td class="num">0.1</td><td class="num v6strong">0.091</td>
+      <td class="num">54.8%</td><td class="num">28.94%</td><td class="num v6strong">23.71%</td>
+      <td class="num">-3.39</td><td class="num">13.34</td><td class="num v6strong">12.13</td>
+      <td class="num">1795</td><td class="num">1615</td><td class="num v6strong">1477</td>
+      <td class="num">12</td><td class="num">10</td><td class="num v6strong">10</td>
+    </tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Trade Outcome Distribution <em>v6 (M5) vs v7 (1m)</em></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr>
+      <th class="left">Asset</th>
+      <th>v6 SL%</th><th class="v7h">v7 SL%</th>
+      <th>v6 TP3%</th><th class="v7h">v7 TP3%</th>
+      <th>v6 BE%</th><th class="v7h">v7 BE%</th>
+      <th>v6 TP1%</th><th class="v7h">v7 TP1%</th>
+      <th>v6 Timeout%</th><th class="v7h">v7 Timeout%</th>
+    </tr></thead>
+    <tbody><tr>
+      <td><b>BTCUSD</b></td>
+      <td class="num v6strong">47%</td><td class="num v7strong">46%</td>
+      <td class="num v6strong">15%</td><td class="num v7strong">15%</td>
+      <td class="num v6strong">33%</td><td class="num v7strong">33%</td>
+      <td class="num v6strong">0%</td><td class="num v7strong">0%</td>
+      <td class="num v6strong">6%</td><td class="num v7strong">5%</td>
+    </tr></tbody>
+  </table></div>
+</div>
+
+
+
+
+<div class="footer">
+  PatternScout v4/v5/v6/v7 — Real Data Report · Generated Mon, 16 Mar 2026 23:58:46 GMT<br>
+  Data sources: Binance (crypto M5/M1) · Yahoo Finance (prop M5/H1) · Alpaca IEX (indices M1) · TwelveData (forex/metals M1)<br>
+  BTCUSD: 2025-12-16→2026-03-16
+</div>
+</div>
+</body>
+</html>

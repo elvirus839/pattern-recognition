@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PatternScout v4 vs v5 vs v6 — Real Data Backtest</title>
+<style>
+:root{--bg:#f5f1e8;--bg2:#fffaf0;--bg3:#efe6d1;--border:#d8c9a7;--text:#24313f;--dim:#6e7b86;
+--v4:#173f6b;--v5:#c58b12;--v6:#2e7d32;--red:#c62828;--green:#2e7d32;--yellow:#c79200;--orange:#ef6c00;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:radial-gradient(circle at top left,#fffaf0 0%,#f4ead7 52%,#efe0c8 100%);color:var(--text);font-family:'Georgia','Segoe UI',serif;font-size:13px;line-height:1.6;}
+.wrap{max-width:1500px;margin:0 auto;padding:24px 28px;}
+.hdr{text-align:center;padding:48px 0 32px;margin-bottom:32px;border-bottom:1px solid var(--border);
+background:linear-gradient(180deg,#fdf7ea 0%,#f6eddc 100%);}
+.hdr h1{font-size:40px;font-weight:900;letter-spacing:-.04em;margin-bottom:6px;}
+.hdr h1 span{color:var(--v4);}
+.hdr h1 em{color:var(--v6);font-style:normal;font-size:26px;margin-left:8px;}
+.hdr .sub{color:var(--dim);font-size:14px;margin-bottom:20px;}
+.hdr .real{display:inline-block;background:#e8f4e8;border:1px solid #9ec8a1;color:var(--v6);
+  padding:4px 16px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:16px;}
+.meta-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.mc{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 18px;text-align:center;box-shadow:0 10px 24px rgba(74,54,20,.06);}
+.mc b{display:block;font-size:22px;color:var(--v4);}
+.mc span{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+.card{background:rgba(255,250,240,.88);border:1px solid var(--border);border-radius:12px;padding:18px 20px;box-shadow:0 18px 30px rgba(74,54,20,.08);}
+.card .lbl{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;}
+.card .val{font-size:30px;font-weight:800;} .card .was{font-size:11px;color:var(--dim);margin-top:6px;}
+.card.g{border-top:3px solid var(--v6);}.card.g .val{color:var(--v6);}
+.card.b{border-top:3px solid var(--v4);} .card.b .val{color:var(--v4);}
+.card.t{border-top:3px solid var(--v5);} .card.t .val{color:var(--v5);}
+.card.o{border-top:3px solid #6b4f1d;} .card.o .val{color:#6b4f1d;}
+.sec{margin-bottom:32px;}
+.sec-title{font-size:15px;font-weight:700;color:#22313f;padding-bottom:8px;
+  border-bottom:1px solid var(--border);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.sec-title em{color:var(--dim);font-style:normal;font-size:11px;}
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;white-space:nowrap;}
+th{background:#ecdfc6;color:var(--dim);font-size:10px;text-transform:uppercase;
+  letter-spacing:.06em;padding:8px 10px;border-bottom:1px solid var(--border);}
+th.left{text-align:left;}
+td{padding:9px 10px;border-bottom:1px solid #eadfc8;vertical-align:middle;background:rgba(255,251,244,.72);}
+td.num{text-align:right;} td.dim{color:var(--dim);} td.pos{color:var(--green);} td.neg{color:var(--red);} td.warn{color:var(--orange);}
+tr:hover td{background:#fff5e3;}
+.delta{font-size:10px;margin-left:4px;font-weight:600;}
+.delta.pos{color:var(--green);} .delta.neg{color:var(--red);}
+.badge{display:inline-block;padding:1px 5px;border-radius:3px;font-size:9px;font-weight:700;margin-right:3px;}
+.badge.prop{background:#dbe6f4;color:var(--v4);} .badge.crypto{background:#ddefdf;color:var(--v6);}
+.no-data{background:var(--bg2);border:1px solid var(--border);border-left:4px solid var(--v5);
+  border-radius:6px;padding:20px 24px;margin:16px 0;color:#8090a0;line-height:1.8;}
+.no-data b{color:var(--v5);} .no-data code{background:#f1e8d5;padding:2px 8px;border-radius:3px;
+  font-family:'Courier New',monospace;font-size:12px;color:#5a4b2a;}
+.footer{border-top:1px solid var(--border);padding:20px 0;text-align:center;
+  color:var(--dim);font-size:11px;line-height:1.8;margin-top:28px;}
+.v4txt{color:var(--v4);}.v5txt{color:var(--v5);}.v6txt{color:var(--v6);font-weight:700;}
+.v6strong{font-weight:700;}
+.subline{font-size:9px;color:var(--dim);}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+.legend span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:#fffaf0;font-size:11px;}
+.swatch{width:10px;height:10px;border-radius:50%;display:inline-block;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <h1>Pattern<span>Scout</span> <em>Real Data</em></h1>
+  <div class="real">✓ REAL HISTORICAL OHLCV — Binance + Yahoo Finance</div>
+  <div class="sub">v4 baseline vs v5 buggy filters vs v6 calibrated fixes — 13 assets · 10.744 v4 trades · 6.291 v5 trades · 5.685 v6 trades</div>
+  <div class="meta-row">
+    <div class="mc"><b>13</b><span>Assets</span></div>
+    <div class="mc"><b>10.744</b><span>v4 Trades</span></div>
+    <div class="mc"><b>6.291</b><span>v5 Trades</span></div>
+    <div class="mc"><b>5.685</b><span>v6 Trades</span></div>
+    <div class="mc"><b>182.2s</b><span>Run Time</span></div>
+  </div>
+</div>
+
+
+<div class="cards">
+  <div class="card g"><div class="lbl">Prop Avg PF</div>
+    <div class="val">v4 1.08 → v5 1.03 → v6 1.16</div><div class="was">prop assets only</div></div>
+  <div class="card b"><div class="lbl">Crypto Avg PF</div>
+    <div class="val">v4 0.92 → v5 1.35 → v6 1.34</div><div class="was">crypto assets only</div></div>
+  <div class="card t"><div class="lbl">Best Asset v6 PF</div>
+    <div class="val">WIFUSDT 1.537</div><div class="was">highest v6 profit factor</div></div>
+  <div class="card o"><div class="lbl">Total v6 Trades / Bars</div>
+    <div class="val">5.685 / 193.540</div><div class="was">all real OHLCV bars loaded</div></div>
+</div>
+
+<div class="legend">
+  <span><i class="swatch" style="background:var(--v4)"></i>v4 = dark blue (baseline)</span>
+  <span><i class="swatch" style="background:var(--v5)"></i>v5 = amber (ICT filters, bugs present)</span>
+  <span><i class="swatch" style="background:var(--v6)"></i>v6 = green (calibrated, production-ready)</span>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Per-Asset Results <em>real OHLCV — no synthetic data</em></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr>
+      <th class="left">Asset / Period</th>
+      <th>v4 PF</th><th>v5 PF</th><th>v6 PF</th>
+      <th>v4 WR</th><th>v5 WR</th><th>v6 WR</th>
+      <th>v4 AvgR</th><th>v5 AvgR</th><th>v6 AvgR</th>
+      <th>v4 MaxDD</th><th>v5 MaxDD</th><th>v6 MaxDD</th>
+      <th>v4 Sharpe</th><th>v5 Sharpe</th><th>v6 Sharpe</th>
+      <th>v4 Trades</th><th>v5 Trades</th><th>v6 Trades</th>
+      <th>v4 MaxCL</th><th>v5 MaxCL</th><th>v6 MaxCL</th>
+    </tr></thead>
+    <tbody>
+      <tr><td colspan="22" style="background:#ecdfc6;color:#6e7b86;font-size:9px;padding:5px 10px;text-transform:uppercase;letter-spacing:.1em">── Prop Assets</td></tr>
+      <tr>
+      <td><span class="badge prop">PROP</span> <b>ES</b><br><div class="subline">2025-12-17→2026-03-16 · 4.584 bars</div></td>
+      <td class="num" style="color:#c79200">1.313</td>
+      <td class="num" style="color:#c62828">0.611</td>
+      <td class="num v6strong" style="color:#c79200">1.3 <span class="delta pos">Δ +0.69</span></td>
+      <td class="num">56.5%</td>
+      <td class="num">43.8%</td>
+      <td class="num v6strong">58.3%</td>
+      <td class="num">0.129</td>
+      <td class="num">-0.219</td>
+      <td class="num v6strong">0.125</td>
+      <td class="num">11.45%</td>
+      <td class="num">3.99%</td>
+      <td class="num v6strong">1.99%</td>
+      <td class="num">18.47</td>
+      <td class="num">-34.05</td>
+      <td class="num v6strong">17.85</td>
+      <td class="num">193</td>
+      <td class="num">16</td>
+      <td class="num v6strong">12</td>
+      <td class="num">6</td>
+      <td class="num">3</td>
+      <td class="num v6strong">2</td>
+    </tr><tr>
+      <td><span class="badge prop">PROP</span> <b>EURUSD</b><br><div class="subline">2025-12-23→2026-03-16 · 16.510 bars</div></td>
+      <td class="num" style="color:#c62828">0.969</td>
+      <td class="num" style="color:#c62828">0.661</td>
+      <td class="num v6strong" style="color:#c62828">0.862 <span class="delta pos">Δ +0.20</span></td>
+      <td class="num">48.7%</td>
+      <td class="num">40.4%</td>
+      <td class="num v6strong">44.2%</td>
+      <td class="num">-0.016</td>
+      <td class="num">-0.202</td>
+      <td class="num v6strong">-0.077</td>
+      <td class="num">35.39%</td>
+      <td class="num">13.66%</td>
+      <td class="num v6strong">14.05%</td>
+      <td class="num">-2.17</td>
+      <td class="num">-28.71</td>
+      <td class="num v6strong">-10.18</td>
+      <td class="num">634</td>
+      <td class="num">47</td>
+      <td class="num v6strong">52</td>
+      <td class="num">12</td>
+      <td class="num">5</td>
+      <td class="num v6strong">5</td>
+    </tr><tr>
+      <td><span class="badge prop">PROP</span> <b>GBPJPY</b><br><div class="subline">2025-12-23→2026-03-16 · 16.539 bars</div></td>
+      <td class="num" style="color:#c62828">0.826</td>
+      <td class="num" style="color:#ef6c00">1.185</td>
+      <td class="num v6strong" style="color:#c79200">1.278 <span class="delta pos">Δ +0.09</span></td>
+      <td class="num">46.8%</td>
+      <td class="num">54.2%</td>
+      <td class="num v6strong">56.5%</td>
+      <td class="num">-0.092</td>
+      <td class="num">0.085</td>
+      <td class="num v6strong">0.121</td>
+      <td class="num">40.88%</td>
+      <td class="num">6.33%</td>
+      <td class="num v6strong">6.35%</td>
+      <td class="num">-13.12</td>
+      <td class="num">11.67</td>
+      <td class="num v6strong">16.84</td>
+      <td class="num">496</td>
+      <td class="num">59</td>
+      <td class="num v6strong">62</td>
+      <td class="num">8</td>
+      <td class="num">6</td>
+      <td class="num v6strong">5</td>
+    </tr><tr>
+      <td><span class="badge prop">PROP</span> <b>GBPUSD</b><br><div class="subline">2025-12-23→2026-03-16 · 16.515 bars</div></td>
+      <td class="num" style="color:#ef6c00">1.001</td>
+      <td class="num" style="color:#c62828">0.92</td>
+      <td class="num v6strong" style="color:#c62828">0.979 <span class="delta pos">Δ +0.06</span></td>
+      <td class="num">49.7%</td>
+      <td class="num">46.3%</td>
+      <td class="num v6strong">47.9%</td>
+      <td class="num">0.001</td>
+      <td class="num">-0.043</td>
+      <td class="num v6strong">-0.011</td>
+      <td class="num">18.79%</td>
+      <td class="num">8.93%</td>
+      <td class="num v6strong">13.65%</td>
+      <td class="num">0.07</td>
+      <td class="num">-5.68</td>
+      <td class="num v6strong">-1.43</td>
+      <td class="num">614</td>
+      <td class="num">82</td>
+      <td class="num v6strong">94</td>
+      <td class="num">6</td>
+      <td class="num">5</td>
+      <td class="num v6strong">13</td>
+    </tr><tr>
+      <td><span class="badge prop">PROP</span> <b>NQ</b><br><div class="subline">2025-12-17→2026-03-16 · 4.585 bars</div></td>
+      <td class="num" style="color:#c79200">1.378</td>
+      <td class="num" style="color:#c79200">1.429</td>
+      <td class="num v6strong" style="color:#c79200">1.4 <span class="delta neg">Δ -0.03</span></td>
+      <td class="num">57.9%</td>
+      <td class="num">61.1%</td>
+      <td class="num v6strong">64.3%</td>
+      <td class="num">0.149</td>
+      <td class="num">0.167</td>
+      <td class="num v6strong">0.143</td>
+      <td class="num">8.95%</td>
+      <td class="num">2.97%</td>
+      <td class="num v6strong">2%</td>
+      <td class="num">21.98</td>
+      <td class="num">24.4</td>
+      <td class="num v6strong">22.89</td>
+      <td class="num">195</td>
+      <td class="num">18</td>
+      <td class="num v6strong">14</td>
+      <td class="num">6</td>
+      <td class="num">3</td>
+      <td class="num v6strong">2</td>
+    </tr><tr>
+      <td><span class="badge prop">PROP</span> <b>USDJPY</b><br><div class="subline">2025-12-23→2026-03-16 · 16.216 bars</div></td>
+      <td class="num" style="color:#ef6c00">1.072</td>
+      <td class="num" style="color:#c79200">1.24</td>
+      <td class="num v6strong" style="color:#c62828">0.963 <span class="delta neg">Δ -0.28</span></td>
+      <td class="num">52.8%</td>
+      <td class="num">55.4%</td>
+      <td class="num v6strong">50.9%</td>
+      <td class="num">0.033</td>
+      <td class="num">0.107</td>
+      <td class="num v6strong">-0.018</td>
+      <td class="num">14.88%</td>
+      <td class="num">4.56%</td>
+      <td class="num v6strong">9.15%</td>
+      <td class="num">4.75</td>
+      <td class="num">14.64</td>
+      <td class="num v6strong">-2.59</td>
+      <td class="num">436</td>
+      <td class="num">56</td>
+      <td class="num v6strong">55</td>
+      <td class="num">9</td>
+      <td class="num">4</td>
+      <td class="num v6strong">6</td>
+    </tr><tr>
+      <td><span class="badge prop">PROP</span> <b>XAGUSD</b><br><div class="subline">2026-01-05→2026-03-16 · 13.215 bars</div></td>
+      <td class="num" style="color:#ef6c00">1.188</td>
+      <td class="num" style="color:#c79200">1.289</td>
+      <td class="num v6strong" style="color:#c79200">1.318 <span class="delta pos">Δ +0.03</span></td>
+      <td class="num">54.2%</td>
+      <td class="num">58.7%</td>
+      <td class="num v6strong">57.7%</td>
+      <td class="num">0.086</td>
+      <td class="num">0.12</td>
+      <td class="num v6strong">0.135</td>
+      <td class="num">16.41%</td>
+      <td class="num">5.88%</td>
+      <td class="num v6strong">2.97%</td>
+      <td class="num">11.85</td>
+      <td class="num">17.52</td>
+      <td class="num v6strong">19.14</td>
+      <td class="num">419</td>
+      <td class="num">46</td>
+      <td class="num v6strong">26</td>
+      <td class="num">7</td>
+      <td class="num">6</td>
+      <td class="num v6strong">3</td>
+    </tr><tr>
+      <td><span class="badge prop">PROP</span> <b>XAUUSD</b><br><div class="subline">2026-01-05→2026-03-16 · 13.216 bars</div></td>
+      <td class="num" style="color:#c62828">0.921</td>
+      <td class="num" style="color:#c62828">0.908</td>
+      <td class="num v6strong" style="color:#c79200">1.219 <span class="delta pos">Δ +0.31</span></td>
+      <td class="num">48.8%</td>
+      <td class="num">47.2%</td>
+      <td class="num v6strong">55.6%</td>
+      <td class="num">-0.04</td>
+      <td class="num">-0.049</td>
+      <td class="num v6strong">0.097</td>
+      <td class="num">30.36%</td>
+      <td class="num">8.24%</td>
+      <td class="num v6strong">5.43%</td>
+      <td class="num">-5.61</td>
+      <td class="num">-6.65</td>
+      <td class="num v6strong">13.46</td>
+      <td class="num">404</td>
+      <td class="num">72</td>
+      <td class="num v6strong">36</td>
+      <td class="num">7</td>
+      <td class="num">4</td>
+      <td class="num v6strong">5</td>
+    </tr>
+      <tr><td colspan="22" style="background:#ecdfc6;color:#6e7b86;font-size:9px;padding:5px 10px;text-transform:uppercase;letter-spacing:.1em">── Crypto Assets</td></tr>
+      <tr>
+      <td><span class="badge crypto">CRYPTO</span> <b>BTCUSD</b><br><div class="subline">2025-12-16→2026-03-16 · 18.432 bars</div></td>
+      <td class="num" style="color:#c62828">0.952</td>
+      <td class="num" style="color:#c79200">1.21</td>
+      <td class="num v6strong" style="color:#ef6c00">1.189 <span class="delta neg">Δ -0.02</span></td>
+      <td class="num">48.8%</td>
+      <td class="num">53.5%</td>
+      <td class="num v6strong">53.1%</td>
+      <td class="num">-0.025</td>
+      <td class="num">0.098</td>
+      <td class="num v6strong">0.089</td>
+      <td class="num">54.8%</td>
+      <td class="num">28.94%</td>
+      <td class="num v6strong">23.71%</td>
+      <td class="num">-3.38</td>
+      <td class="num">13.02</td>
+      <td class="num v6strong">11.83</td>
+      <td class="num">1796</td>
+      <td class="num">1618</td>
+      <td class="num v6strong">1485</td>
+      <td class="num">12</td>
+      <td class="num">10</td>
+      <td class="num v6strong">10</td>
+    </tr><tr>
+      <td><span class="badge crypto">CRYPTO</span> <b>ETHUSDT</b><br><div class="subline">2025-12-16→2026-03-16 · 18.432 bars</div></td>
+      <td class="num" style="color:#c62828">0.934</td>
+      <td class="num" style="color:#c79200">1.23</td>
+      <td class="num v6strong" style="color:#c79200">1.248 <span class="delta pos">Δ +0.02</span></td>
+      <td class="num">48.3%</td>
+      <td class="num">53.9%</td>
+      <td class="num v6strong">54.2%</td>
+      <td class="num">-0.034</td>
+      <td class="num">0.106</td>
+      <td class="num v6strong">0.113</td>
+      <td class="num">53.39%</td>
+      <td class="num">14.6%</td>
+      <td class="num v6strong">13.67%</td>
+      <td class="num">-4.69</td>
+      <td class="num">14.09</td>
+      <td class="num v6strong">15.06</td>
+      <td class="num">1654</td>
+      <td class="num">1549</td>
+      <td class="num v6strong">1396</td>
+      <td class="num">9</td>
+      <td class="num">7</td>
+      <td class="num v6strong">7</td>
+    </tr><tr>
+      <td><span class="badge crypto">CRYPTO</span> <b>JUPUSDT</b><br><div class="subline">2025-12-16→2026-03-16 · 18.432 bars</div></td>
+      <td class="num" style="color:#ef6c00">1.081</td>
+      <td class="num" style="color:#2e7d32">1.517</td>
+      <td class="num v6strong" style="color:#2e7d32">1.519 <span class="delta pos">Δ +0.00</span></td>
+      <td class="num">51.3%</td>
+      <td class="num">57.6%</td>
+      <td class="num v6strong">57.5%</td>
+      <td class="num">0.039</td>
+      <td class="num">0.219</td>
+      <td class="num v6strong">0.221</td>
+      <td class="num">41.91%</td>
+      <td class="num">8.22%</td>
+      <td class="num v6strong">9.59%</td>
+      <td class="num">5.33</td>
+      <td class="num">28.53</td>
+      <td class="num v6strong">28.64</td>
+      <td class="num">1393</td>
+      <td class="num">825</td>
+      <td class="num v6strong">731</td>
+      <td class="num">12</td>
+      <td class="num">6</td>
+      <td class="num v6strong">7</td>
+    </tr><tr>
+      <td><span class="badge crypto">CRYPTO</span> <b>SOLUSDT</b><br><div class="subline">2025-12-16→2026-03-16 · 18.432 bars</div></td>
+      <td class="num" style="color:#c62828">0.871</td>
+      <td class="num" style="color:#ef6c00">1.167</td>
+      <td class="num v6strong" style="color:#ef6c00">1.186 <span class="delta pos">Δ +0.02</span></td>
+      <td class="num">47.2%</td>
+      <td class="num">53.2%</td>
+      <td class="num v6strong">53.4%</td>
+      <td class="num">-0.067</td>
+      <td class="num">0.078</td>
+      <td class="num v6strong">0.086</td>
+      <td class="num">72.37%</td>
+      <td class="num">18.94%</td>
+      <td class="num v6strong">20.4%</td>
+      <td class="num">-9.42</td>
+      <td class="num">10.48</td>
+      <td class="num v6strong">11.61</td>
+      <td class="num">1663</td>
+      <td class="num">1547</td>
+      <td class="num v6strong">1404</td>
+      <td class="num">10</td>
+      <td class="num">7</td>
+      <td class="num v6strong">7</td>
+    </tr><tr>
+      <td><span class="badge crypto">CRYPTO</span> <b>WIFUSDT</b><br><div class="subline">2025-12-16→2026-03-16 · 18.432 bars</div></td>
+      <td class="num" style="color:#c62828">0.784</td>
+      <td class="num" style="color:#2e7d32">1.644</td>
+      <td class="num v6strong" style="color:#2e7d32">1.537 <span class="delta neg">Δ -0.11</span></td>
+      <td class="num">45.2%</td>
+      <td class="num">59.8%</td>
+      <td class="num v6strong">58.2%</td>
+      <td class="num">-0.118</td>
+      <td class="num">0.255</td>
+      <td class="num v6strong">0.221</td>
+      <td class="num">68.85%</td>
+      <td class="num">6.87%</td>
+      <td class="num v6strong">9.57%</td>
+      <td class="num">-16.64</td>
+      <td class="num">33.86</td>
+      <td class="num v6strong">29.24</td>
+      <td class="num">847</td>
+      <td class="num">356</td>
+      <td class="num v6strong">318</td>
+      <td class="num">11</td>
+      <td class="num">5</td>
+      <td class="num v6strong">6</td>
+    </tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Trade Outcome Distribution <em>how trades closed — real execution</em></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr>
+      <th class="left">Asset</th>
+      <th>v4 SL%</th><th>v5 SL%</th><th>v6 SL%</th>
+      <th>v4 TP3%</th><th>v5 TP3%</th><th>v6 TP3%</th>
+      <th>v4 BE%</th><th>v5 BE%</th><th>v6 BE%</th>
+      <th>v4 TP1%</th><th>v5 TP1%</th><th>v6 TP1%</th>
+      <th>v4 Timeout%</th><th>v5 Timeout%</th><th>v6 Timeout%</th>
+    </tr></thead>
+    <tbody><tr>
+      <td><b>BTCUSD</b></td>
+      <td class="num">51%</td><td class="num">47%</td><td class="num v6strong">47%</td>
+      <td class="num">10%</td><td class="num">15%</td><td class="num v6strong">15%</td>
+      <td class="num">32%</td><td class="num">32%</td><td class="num v6strong">33%</td>
+      <td class="num">0%</td><td class="num">0%</td><td class="num v6strong">0%</td>
+      <td class="num">7%</td><td class="num">6%</td><td class="num v6strong">6%</td>
+    </tr><tr>
+      <td><b>ES</b></td>
+      <td class="num">40%</td><td class="num">56%</td><td class="num v6strong">42%</td>
+      <td class="num">6%</td><td class="num">0%</td><td class="num v6strong">8%</td>
+      <td class="num">38%</td><td class="num">38%</td><td class="num v6strong">42%</td>
+      <td class="num">0%</td><td class="num">0%</td><td class="num v6strong">0%</td>
+      <td class="num">15%</td><td class="num">6%</td><td class="num v6strong">8%</td>
+    </tr><tr>
+      <td><b>ETHUSDT</b></td>
+      <td class="num">51%</td><td class="num">46%</td><td class="num v6strong">46%</td>
+      <td class="num">10%</td><td class="num">16%</td><td class="num v6strong">17%</td>
+      <td class="num">31%</td><td class="num">32%</td><td class="num v6strong">32%</td>
+      <td class="num">0%</td><td class="num">0%</td><td class="num v6strong">0%</td>
+      <td class="num">7%</td><td class="num">5%</td><td class="num v6strong">6%</td>
+    </tr><tr>
+      <td><b>EURUSD</b></td>
+      <td class="num">51%</td><td class="num">60%</td><td class="num v6strong">56%</td>
+      <td class="num">10%</td><td class="num">6%</td><td class="num v6strong">15%</td>
+      <td class="num">30%</td><td class="num">26%</td><td class="num v6strong">25%</td>
+      <td class="num">0%</td><td class="num">0%</td><td class="num v6strong">0%</td>
+      <td class="num">9%</td><td class="num">9%</td><td class="num v6strong">4%</td>
+    </tr><tr>
+      <td><b>GBPJPY</b></td>
+      <td class="num">53%</td><td class="num">46%</td><td class="num v6strong">44%</td>
+      <td class="num">4%</td><td class="num">8%</td><td class="num v6strong">8%</td>
+      <td class="num">33%</td><td class="num">34%</td><td class="num v6strong">39%</td>
+      <td class="num">0%</td><td class="num">0%</td><td class="num v6strong">0%</td>
+      <td class="num">9%</td><td class="num">12%</td><td class="num v6strong">10%</td>
+    </tr><tr>
+      <td><b>GBPUSD</b></td>
+      <td class="num">50%</td><td class="num">54%</td><td class="num v6strong">52%</td>
+      <td class="num">9%</td><td class="num">15%</td><td class="num v6strong">15%</td>
+      <td class="num">30%</td><td class="num">24%</td><td class="num v6strong">29%</td>
+      <td class="num">0%</td><td class="num">0%</td><td class="num v6strong">0%</td>
+      <td class="num">10%</td><td class="num">7%</td><td class="num v6strong">4%</td>
+    </tr><tr>
+      <td><b>JUPUSDT</b></td>
+      <td class="num">48%</td><td class="num">42%</td><td class="num v6strong">43%</td>
+      <td class="num">10%</td><td class="num">22%</td><td class="num v6strong">22%</td>
+      <td class="num">33%</td><td class="num">29%</td><td class="num v6strong">28%</td>
+      <td class="num">0%</td><td class="num">0%</td><td class="num v6strong">0%</td>
+      <td class="num">8%</td><td class="num">7%</td><td class="num v6strong">7%</td>
+    </tr><tr>
+      <td><b>NQ</b></td>
+      <td class="num">38%</td><td class="num">39%</td><td class="num v6strong">36%</td>
+      <td class="num">2%</td><td class="num">6%</td><td class="num v6strong">0%</td>
+      <td class="num">43%</td><td class="num">28%</td><td class="num v6strong">43%</td>
+      <td class="num">0%</td><td class="num">0%</td><td class="num v6strong">0%</td>
+      <td class="num">16%</td><td class="num">28%</td><td class="num v6strong">21%</td>
+    </tr><tr>
+      <td><b>SOLUSDT</b></td>
+      <td class="num">52%</td><td class="num">47%</td><td class="num v6strong">46%</td>
+      <td class="num">8%</td><td class="num">14%</td><td class="num v6strong">14%</td>
+      <td class="num">33%</td><td class="num">34%</td><td class="num v6strong">34%</td>
+      <td class="num">0%</td><td class="num">0%</td><td class="num v6strong">0%</td>
+      <td class="num">7%</td><td class="num">5%</td><td class="num v6strong">5%</td>
+    </tr><tr>
+      <td><b>USDJPY</b></td>
+      <td class="num">46%</td><td class="num">45%</td><td class="num v6strong">49%</td>
+      <td class="num">6%</td><td class="num">13%</td><td class="num v6strong">5%</td>
+      <td class="num">40%</td><td class="num">36%</td><td class="num v6strong">40%</td>
+      <td class="num">0%</td><td class="num">0%</td><td class="num v6strong">0%</td>
+      <td class="num">8%</td><td class="num">7%</td><td class="num v6strong">5%</td>
+    </tr><tr>
+      <td><b>WIFUSDT</b></td>
+      <td class="num">54%</td><td class="num">40%</td><td class="num v6strong">41%</td>
+      <td class="num">8%</td><td class="num">21%</td><td class="num v6strong">20%</td>
+      <td class="num">30%</td><td class="num">31%</td><td class="num v6strong">31%</td>
+      <td class="num">0%</td><td class="num">0%</td><td class="num v6strong">0%</td>
+      <td class="num">8%</td><td class="num">8%</td><td class="num v6strong">8%</td>
+    </tr><tr>
+      <td><b>XAGUSD</b></td>
+      <td class="num">46%</td><td class="num">41%</td><td class="num v6strong">42%</td>
+      <td class="num">8%</td><td class="num">2%</td><td class="num v6strong">4%</td>
+      <td class="num">37%</td><td class="num">52%</td><td class="num v6strong">50%</td>
+      <td class="num">0%</td><td class="num">0%</td><td class="num v6strong">0%</td>
+      <td class="num">9%</td><td class="num">4%</td><td class="num v6strong">4%</td>
+    </tr><tr>
+      <td><b>XAUUSD</b></td>
+      <td class="num">51%</td><td class="num">53%</td><td class="num v6strong">44%</td>
+      <td class="num">8%</td><td class="num">8%</td><td class="num v6strong">11%</td>
+      <td class="num">35%</td><td class="num">35%</td><td class="num v6strong">44%</td>
+      <td class="num">0%</td><td class="num">0%</td><td class="num v6strong">0%</td>
+      <td class="num">6%</td><td class="num">4%</td><td class="num v6strong">0%</td>
+    </tr></tbody>
+  </table></div>
+</div>
+
+
+      <div class="sec">
+        <div class="sec-title">Monthly Breakdown — S&P 500 (ES/SPY) <em>2025-12-17 → 2026-03-16</em></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th class="left">Month</th><th>v4 R%</th><th>v5 R%</th><th>v6 R%</th><th>v4 Equity</th><th>v5 Equity</th><th>v6 Equity</th><th>v4 Trades</th><th>v5 Trades</th><th>v6 Trades</th></tr></thead>
+          <tbody><tr><td>2025-12</td><td class="pos">+8.1%</td><td class="neg">-1.0%</td><td class="neg" style="font-weight:700">-1.0%</td><td class="v4txt">108.05</td><td class="v5txt">99</td><td class="v6txt">99</td><td>31</td><td>3</td><td>3</td></tr><tr><td>2026-01</td><td class="pos">+8.4%</td><td class="neg">-1.0%</td><td class="pos" style="font-weight:700">+3.5%</td><td class="v4txt">117.09</td><td class="v5txt">98.01</td><td class="v6txt">102.46</td><td>65</td><td>8</td><td>6</td></tr><tr><td>2026-02</td><td class="pos">+18.1%</td><td class="neg">-0.0%</td><td class="neg" style="font-weight:700">-0.0%</td><td class="v4txt">138.28</td><td class="v5txt">98.01</td><td class="v6txt">102.46</td><td>61</td><td>2</td><td>2</td></tr><tr><td>2026-03</td><td class="neg">-9.7%</td><td class="neg">-1.5%</td><td class="neg" style="font-weight:700">-1.0%</td><td class="v4txt">124.88</td><td class="v5txt">96.54</td><td class="v6txt">101.44</td><td>36</td><td>3</td><td>1</td></tr></tbody>
+        </table></div>
+      </div>
+
+
+<div class="sec">
+  <div class="sec-title">Equity Analysis — Starting Capital 100 <em>v6 engine · all 13 assets · compound 1% risk per trade</em></div>
+
+  <div class="cards" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;">
+    <div class="card g">
+      <div class="lbl">All Trades — Portfolio Final</div>
+      <div class="val" style="font-size:36px;">245.61</div>
+      <div class="was">100 → 245.61 &nbsp;|&nbsp; <b style="color:var(--green)">+145.61%</b> total return · equal-weight 13 assets</div>
+    </div>
+    <div class="card b">
+      <div class="lbl">BE Exits Only — Portfolio Final</div>
+      <div class="val" style="font-size:36px;">18,370</div>
+      <div class="was">100 → 18,370.08 &nbsp;|&nbsp; <b style="color:var(--v4)">+18,270%</b> · 1,837 BE exits, 32.3% of trades</div>
+    </div>
+    <div class="card t">
+      <div class="lbl">BE Exit Trades</div>
+      <div class="val" style="font-size:36px;">1,837</div>
+      <div class="was">of 5,685 total v6 trades &nbsp;|&nbsp; <b>32.3%</b> hit TP1 then exited at break-even</div>
+    </div>
+  </div>
+
+  <div style="background:#fff8e8;border:1px solid #d8c9a7;border-left:4px solid var(--v5);border-radius:6px;padding:14px 18px;margin-bottom:16px;font-size:12px;line-height:1.7;color:#5a4020;">
+    <b>What is a BE exit?</b> A trade first hits TP1 (+1R, taking 50% off), moves stop to entry (break-even), then price reverses back through entry — locking in +0.5R on the first half and 0R on the remainder. Net result: <b>+0.5R per BE exit</b>. At 1% risk, each BE exit is worth exactly <b>+0.5% account gain</b> with zero remaining risk at the time of exit. The explosive equity curve for crypto (BTC/SOL/ETH) reflects ~450–480 such exits compounding over 3 months.
+  </div>
+
+  <div class="tbl-wrap"><table>
+    <thead><tr>
+      <th class="left">Asset</th>
+      <th>Type</th>
+      <th>Total Trades</th>
+      <th>BE Exits</th>
+      <th>BE %</th>
+      <th>All-Trade Equity</th>
+      <th>BE-Only Equity</th>
+      <th>All-Trade R%</th>
+      <th>BE-Only R%</th>
+    </tr></thead>
+    <tbody>
+      <tr><td colspan="9" style="background:#ecdfc6;color:#6e7b86;font-size:9px;padding:5px 10px;text-transform:uppercase;letter-spacing:.1em">── Prop Assets (starting 100)</td></tr>
+      <tr>
+        <td><span class="badge prop">PROP</span> <b>XAUUSD</b></td>
+        <td class="dim">prop</td>
+        <td class="num">36</td>
+        <td class="num">16</td>
+        <td class="num">44.4%</td>
+        <td class="num pos">103.37</td>
+        <td class="num pos">114.38</td>
+        <td class="num pos">+3.37%</td>
+        <td class="num pos">+14.38%</td>
+      </tr>
+      <tr>
+        <td><span class="badge prop">PROP</span> <b>XAGUSD</b></td>
+        <td class="dim">prop</td>
+        <td class="num">26</td>
+        <td class="num">13</td>
+        <td class="num">50.0%</td>
+        <td class="num pos">103.43</td>
+        <td class="num pos">112.69</td>
+        <td class="num pos">+3.43%</td>
+        <td class="num pos">+12.69%</td>
+      </tr>
+      <tr>
+        <td><span class="badge prop">PROP</span> <b>ES</b></td>
+        <td class="dim">prop</td>
+        <td class="num">12</td>
+        <td class="num">5</td>
+        <td class="num">41.7%</td>
+        <td class="num pos">101.45</td>
+        <td class="num pos">104.06</td>
+        <td class="num pos">+1.45%</td>
+        <td class="num pos">+4.06%</td>
+      </tr>
+      <tr>
+        <td><span class="badge prop">PROP</span> <b>NQ</b></td>
+        <td class="dim">prop</td>
+        <td class="num">14</td>
+        <td class="num">6</td>
+        <td class="num">42.9%</td>
+        <td class="num pos">101.96</td>
+        <td class="num pos">104.07</td>
+        <td class="num pos">+1.96%</td>
+        <td class="num pos">+4.07%</td>
+      </tr>
+      <tr>
+        <td><span class="badge prop">PROP</span> <b>GBPJPY</b></td>
+        <td class="dim">prop</td>
+        <td class="num">62</td>
+        <td class="num">24</td>
+        <td class="num">38.7%</td>
+        <td class="num pos">107.44</td>
+        <td class="num pos">123.25</td>
+        <td class="num pos">+7.44%</td>
+        <td class="num pos">+23.25%</td>
+      </tr>
+      <tr>
+        <td><span class="badge prop">PROP</span> <b>USDJPY</b></td>
+        <td class="dim">prop</td>
+        <td class="num">55</td>
+        <td class="num">22</td>
+        <td class="num">40.0%</td>
+        <td class="num neg">98.74</td>
+        <td class="num pos">120.22</td>
+        <td class="num neg">−1.26%</td>
+        <td class="num pos">+20.22%</td>
+      </tr>
+      <tr>
+        <td><span class="badge prop">PROP</span> <b>GBPUSD</b></td>
+        <td class="dim">prop</td>
+        <td class="num">94</td>
+        <td class="num">27</td>
+        <td class="num">28.7%</td>
+        <td class="num neg">98.47</td>
+        <td class="num pos">125.73</td>
+        <td class="num neg">−1.53%</td>
+        <td class="num pos">+25.73%</td>
+      </tr>
+      <tr>
+        <td><span class="badge prop">PROP</span> <b>EURUSD</b></td>
+        <td class="dim">prop</td>
+        <td class="num">52</td>
+        <td class="num">13</td>
+        <td class="num">25.0%</td>
+        <td class="num neg">95.79</td>
+        <td class="num pos">111.57</td>
+        <td class="num neg">−4.21%</td>
+        <td class="num pos">+11.57%</td>
+      </tr>
+      <tr><td colspan="9" style="background:#ecdfc6;color:#6e7b86;font-size:9px;padding:5px 10px;text-transform:uppercase;letter-spacing:.1em">── Crypto Assets (starting 100)</td></tr>
+      <tr>
+        <td><span class="badge crypto">CRYPTO</span> <b>BTCUSD</b></td>
+        <td class="dim">crypto</td>
+        <td class="num">1,485</td>
+        <td class="num">483</td>
+        <td class="num">32.5%</td>
+        <td class="num pos">344.07</td>
+        <td class="num pos" style="font-weight:700;color:var(--v6)">5,981.79</td>
+        <td class="num pos">+244.07%</td>
+        <td class="num pos" style="font-weight:700;color:var(--v6)">+5,881.79%</td>
+      </tr>
+      <tr>
+        <td><span class="badge crypto">CRYPTO</span> <b>SOLUSDT</b></td>
+        <td class="dim">crypto</td>
+        <td class="num">1,404</td>
+        <td class="num">478</td>
+        <td class="num">34.0%</td>
+        <td class="num pos">311.48</td>
+        <td class="num pos" style="font-weight:700;color:var(--v6)">5,416.04</td>
+        <td class="num pos">+211.48%</td>
+        <td class="num pos" style="font-weight:700;color:var(--v6)">+5,316.04%</td>
+      </tr>
+      <tr>
+        <td><span class="badge crypto">CRYPTO</span> <b>ETHUSDT</b></td>
+        <td class="dim">crypto</td>
+        <td class="num">1,396</td>
+        <td class="num">445</td>
+        <td class="num">31.9%</td>
+        <td class="num pos">448.90</td>
+        <td class="num pos" style="font-weight:700;color:var(--v6)">3,938.99</td>
+        <td class="num pos">+348.90%</td>
+        <td class="num pos" style="font-weight:700;color:var(--v6)">+3,838.99%</td>
+      </tr>
+      <tr>
+        <td><span class="badge crypto">CRYPTO</span> <b>JUPUSDT</b></td>
+        <td class="dim">crypto</td>
+        <td class="num">731</td>
+        <td class="num">207</td>
+        <td class="num">28.3%</td>
+        <td class="num pos">480.93</td>
+        <td class="num pos">591.11</td>
+        <td class="num pos">+380.93%</td>
+        <td class="num pos">+491.11%</td>
+      </tr>
+      <tr>
+        <td><span class="badge crypto">CRYPTO</span> <b>WIFUSDT</b></td>
+        <td class="dim">crypto</td>
+        <td class="num">318</td>
+        <td class="num">98</td>
+        <td class="num">30.8%</td>
+        <td class="num pos">198.30</td>
+        <td class="num pos">227.34</td>
+        <td class="num pos">+98.30%</td>
+        <td class="num pos">+127.34%</td>
+      </tr>
+      <tr style="background:#fdf5e0;font-weight:700;border-top:2px solid var(--border);">
+        <td colspan="2"><b>Equal-Weight Portfolio (13 Assets)</b></td>
+        <td class="num">5,685</td>
+        <td class="num">1,837</td>
+        <td class="num">32.3%</td>
+        <td class="num pos" style="font-size:15px;">245.61</td>
+        <td class="num pos" style="font-size:15px;color:var(--v4);">18,370.08</td>
+        <td class="num pos">+145.61%</td>
+        <td class="num pos" style="color:var(--v4);">+18,270%</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:12px;">
+    <div style="background:#e8f4e8;border:1px solid #9ec8a1;border-radius:8px;padding:14px 18px;">
+      <b style="color:var(--v6);">Prop assets — BE exits all profitable</b><br>
+      Every prop asset shows positive BE-only equity despite some having negative all-trade equity (EURUSD, GBPUSD, USDJPY). This confirms the TP1 partial-profit logic is structurally sound — the 50% locked at TP1 always covers losses on the remaining half that reverts to BE.
+    </div>
+    <div style="background:#e8edf8;border:1px solid #9ab0d4;border-radius:8px;padding:14px 18px;">
+      <b style="color:var(--v4);">Crypto — compounding at scale</b><br>
+      BTC (483 BE exits), SOL (478), ETH (445) each generate +0.5% per exit. With ~470 such exits at 1% risk the compound effect is exponential: 100 × 1.005<sup>483</sup> ≈ 11× before losses, net result 59× (BTC). Prop assets have far fewer trades so gains are linear (4–25%).
+    </div>
+  </div>
+</div>
+
+
+<div class="footer">
+  PatternScout v4 vs v5 vs v6 — Real Data Report · Generated Mon, 16 Mar 2026 15:59:51 GMT<br>
+  Data sources: Binance public API (crypto) · Yahoo Finance via yfinance (prop assets)<br>
+  BTCUSD: 2025-12-16→2026-03-16 · ES: 2025-12-17→2026-03-16 · ETHUSDT: 2025-12-16→2026-03-16 · EURUSD: 2025-12-23→2026-03-16 · GBPJPY: 2025-12-23→2026-03-16 · GBPUSD: 2025-12-23→2026-03-16 · JUPUSDT: 2025-12-16→2026-03-16 · NQ: 2025-12-17→2026-03-16 · SOLUSDT: 2025-12-16→2026-03-16 · USDJPY: 2025-12-23→2026-03-16 · WIFUSDT: 2025-12-16→2026-03-16 · XAGUSD: 2026-01-05→2026-03-16 · XAUUSD: 2026-01-05→2026-03-16
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PatternScout v9 Report</title>
+<style>
+:root{--v4:#173f6b;--v5:#c58b12;--v6:#2e7d32;--v8:#8e24aa;--v9:#ad1457;--bg:#f7f1e7;--line:#d8c9a7;--text:#24313f;--dim:#6e7b86;}
+body{margin:0;background:radial-gradient(circle at top left,#fffaf0 0%,#f4ead7 52%,#efe0c8 100%);font-family:Georgia,serif;color:var(--text)}
+.wrap{max-width:1550px;margin:0 auto;padding:24px}
+h1,h2,h3{margin:0 0 10px 0}.sub{color:var(--dim);margin-bottom:14px}
+.note{border-left:4px solid var(--v9);padding:10px 12px;background:#f9e6ef;margin:10px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.card,.setup-card{border:1px solid var(--line);background:#fffaf0;padding:10px;border-radius:8px}
+.card .k{font-size:11px;color:var(--dim)} .card .v{font-size:22px;font-weight:700}
+table{width:100%;border-collapse:collapse;background:#fffdf8}th,td{border-bottom:1px solid #eadfc8;padding:8px 10px;vertical-align:top;font-size:12px}th{background:#ecdfc6;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.dim,.small{color:var(--dim);font-size:11px}.dq-good{color:#2e7d32;font-weight:700}.dq-warn{color:#c79200;font-weight:700}.dq-bad{color:#c62828;font-weight:700}
+.v9-detail{border:1px solid #eadfc8;background:#fffaf4;padding:10px;border-radius:8px;margin:8px 0}.regime-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.bar.track{width:110px;height:10px;background:#ece3d1;border-radius:999px;overflow:hidden}.bar.fill{height:10px}.fill.trend{background:#2e7d32}.fill.range{background:#c79200}.fill.blocked{background:#c62828}
+.setup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.recommendation-box{border:1px solid var(--line);background:#fff6ea;padding:14px;border-radius:10px;margin-top:12px}.footer{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--dim)}
+@media (max-width:1100px){.grid,.setup-grid{grid-template-columns:repeat(2,1fr)}}@media (max-width:700px){.grid,.setup-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>PatternScout v4 / v5 / v6 / v8 / v9</h1>
+  <div class="sub">Run time: 764.6s · Assets: 13</div>
+  <div class="note">v9 replaces ICT pattern scoring with five binary gates: HTF bias, kill zone, regime, price-at-value, and imbalance/Wyckoff confirmation. v8 is shown for comparison when 1m data exists. v7 is intentionally excluded from the final table.</div>
+  <div class="grid">
+    <div class="card"><div class="k">Prop Avg PF</div><div class="v">v6 1.16 -> v9 1.01</div></div>
+    <div class="card"><div class="k">Crypto Avg PF</div><div class="v">v6 1.34 -> v9 0.57</div></div>
+    <div class="card"><div class="k">Total Trades</div><div class="v">v6 5.668 · v8 683 · v9 303</div></div>
+    <div class="card"><div class="k">Coverage</div><div class="v">v4 10.734 · v5 6.276 · v6 5.668</div></div></div>
+
+  <h2>5-Way Comparison</h2>
+  <table>
+    <thead>
+      <tr><th>Asset</th><th>M1 Bars</th><th>v4</th><th>v5</th><th>v6</th><th>v8</th><th>v9</th></tr>
+    </thead>
+    <tbody><tr>
+      <td><b>BTCUSD</b><div class="dim">2025-12-17 -> 2026-03-17</div></td>
+      <td><span class="dq-good">92.160 (ok)</span></td>
+      <td><b style="color:#c62828">0.952</b><div class="small">WR 48.8% · DD 54.83% · T 1798</div></td>
+      <td><b style="color:#c79200">1.221</b><div class="small">WR 53.6% · DD 28.94% · T 1614</div></td>
+      <td><b style="color:#c79200">1.203</b><div class="small">WR 53.3% · DD 23.71% · T 1484</div></td>
+      <td><b style="color:#c79200">1.362</b><div class="small">WR 58.2% · DD 9.94% · T 220</div></td>
+      <td><b style="color:#c62828">0.756</b><div class="small">WR 38% · DD 18.64% · T 71</div></td>
+    </tr><tr>
+      <td><b>ES</b><div class="dim">2025-12-17 -> 2026-03-16</div></td>
+      <td><span class="dq-good">6.235 (ok)</span></td>
+      <td><b style="color:#c79200">1.265</b><div class="small">WR 55.9% · DD 12.53% · T 195</div></td>
+      <td><b style="color:#c62828">0.611</b><div class="small">WR 43.8% · DD 3.99% · T 16</div></td>
+      <td><b style="color:#c79200">1.3</b><div class="small">WR 58.3% · DD 1.99% · T 12</div></td>
+      <td><span class="dim">n/a</span></td>
+      <td><b style="color:#c62828">0.5</b><div class="small">WR 37.5% · DD 4.95% · T 16</div></td>
+    </tr><tr>
+      <td><b>ETHUSDT</b><div class="dim">2025-12-17 -> 2026-03-17</div></td>
+      <td><span class="dq-good">92.160 (ok)</span></td>
+      <td><b style="color:#c62828">0.943</b><div class="small">WR 48.5% · DD 53.39% · T 1656</div></td>
+      <td><b style="color:#c79200">1.257</b><div class="small">WR 54.4% · DD 14.6% · T 1547</div></td>
+      <td><b style="color:#c79200">1.266</b><div class="small">WR 54.5% · DD 10.57% · T 1397</div></td>
+      <td><b style="color:#c62828">0.785</b><div class="small">WR 44.8% · DD 25.41% · T 181</div></td>
+      <td><b style="color:#c62828">0.6</b><div class="small">WR 35.2% · DD 13.32% · T 54</div></td>
+    </tr><tr>
+      <td><b>EURUSD</b><div class="dim">2025-12-24 -> 2026-03-17</div></td>
+      <td><span class="dq-bad">312 (poor)</span></td>
+      <td><b style="color:#c62828">0.959</b><div class="small">WR 48.6% · DD 35.39% · T 628</div></td>
+      <td><b style="color:#c62828">0.611</b><div class="small">WR 38.6% · DD 13.66% · T 44</div></td>
+      <td><b style="color:#c62828">0.768</b><div class="small">WR 41.7% · DD 14.05% · T 48</div></td>
+      <td><span class="dim">n/a</span></td>
+      <td><span class="dim">n/a</span></td>
+    </tr><tr>
+      <td><b>GBPJPY</b><div class="dim">2025-12-24 -> 2026-03-17</div></td>
+      <td><span class="dq-good">22.592 (ok)</span></td>
+      <td><b style="color:#c62828">0.83</b><div class="small">WR 47% · DD 40.58% · T 492</div></td>
+      <td><b style="color:#ef6c00">1.134</b><div class="small">WR 53.6% · DD 6.33% · T 56</div></td>
+      <td><b style="color:#c79200">1.231</b><div class="small">WR 55.9% · DD 6.35% · T 59</div></td>
+      <td><span class="dim">n/a</span></td>
+      <td><span class="dim">n/a</span></td>
+    </tr><tr>
+      <td><b>GBPUSD</b><div class="dim">2025-12-24 -> 2026-03-17</div></td>
+      <td><span class="dq-warn">2.969 (limited)</span></td>
+      <td><b style="color:#c62828">0.999</b><div class="small">WR 49.8% · DD 18.79% · T 606</div></td>
+      <td><b style="color:#c62828">0.92</b><div class="small">WR 46.3% · DD 8.93% · T 82</div></td>
+      <td><b style="color:#c62828">0.979</b><div class="small">WR 47.9% · DD 13.65% · T 94</div></td>
+      <td><span class="dim">n/a</span></td>
+      <td><span class="dim">n/a</span></td>
+    </tr><tr>
+      <td><b>JUPUSDT</b><div class="dim">2025-12-17 -> 2026-03-17</div></td>
+      <td><span class="dq-good">92.160 (ok)</span></td>
+      <td><b style="color:#ef6c00">1.055</b><div class="small">WR 50.8% · DD 41.91% · T 1396</div></td>
+      <td><b style="color:#2e7d32">1.525</b><div class="small">WR 57.7% · DD 7.77% · T 822</div></td>
+      <td><b style="color:#2e7d32">1.522</b><div class="small">WR 57.6% · DD 7.77% · T 720</div></td>
+      <td><b style="color:#ef6c00">1.139</b><div class="small">WR 53.5% · DD 8.34% · T 99</div></td>
+      <td><b style="color:#c62828">0.435</b><div class="small">WR 29.5% · DD 16.66% · T 44</div></td>
+    </tr><tr>
+      <td><b>NQ</b><div class="dim">2025-12-17 -> 2026-03-16</div></td>
+      <td><span class="dq-good">6.238 (ok)</span></td>
+      <td><b style="color:#c79200">1.386</b><div class="small">WR 58.4% · DD 8.95% · T 197</div></td>
+      <td><b style="color:#c79200">1.429</b><div class="small">WR 61.1% · DD 2.97% · T 18</div></td>
+      <td><b style="color:#c79200">1.4</b><div class="small">WR 64.3% · DD 2% · T 14</div></td>
+      <td><span class="dim">n/a</span></td>
+      <td><b style="color:#c62828">0.433</b><div class="small">WR 25% · DD 8.69% · T 20</div></td>
+    </tr><tr>
+      <td><b>SOLUSDT</b><div class="dim">2025-12-17 -> 2026-03-17</div></td>
+      <td><span class="dq-good">92.160 (ok)</span></td>
+      <td><b style="color:#c62828">0.879</b><div class="small">WR 47.4% · DD 72.38% · T 1665</div></td>
+      <td><b style="color:#ef6c00">1.185</b><div class="small">WR 53.6% · DD 18.94% · T 1548</div></td>
+      <td><b style="color:#c79200">1.205</b><div class="small">WR 53.8% · DD 19.2% · T 1403</div></td>
+      <td><b style="color:#c62828">0.878</b><div class="small">WR 48.5% · DD 11.57% · T 167</div></td>
+      <td><b style="color:#c62828">0.472</b><div class="small">WR 30.8% · DD 17.54% · T 52</div></td>
+    </tr><tr>
+      <td><b>USDJPY</b><div class="dim">2025-12-24 -> 2026-03-17</div></td>
+      <td><span class="dq-good">22.577 (ok)</span></td>
+      <td><b style="color:#ef6c00">1.081</b><div class="small">WR 53% · DD 14.88% · T 432</div></td>
+      <td><b style="color:#c79200">1.24</b><div class="small">WR 55.4% · DD 4.56% · T 56</div></td>
+      <td><b style="color:#ef6c00">1.04</b><div class="small">WR 52.8% · DD 9.15% · T 53</div></td>
+      <td><span class="dim">n/a</span></td>
+      <td><span class="dim">n/a</span></td>
+    </tr><tr>
+      <td><b>WIFUSDT</b><div class="dim">2025-12-17 -> 2026-03-17</div></td>
+      <td><span class="dq-good">92.160 (ok)</span></td>
+      <td><b style="color:#c62828">0.782</b><div class="small">WR 45.1% · DD 68.85% · T 847</div></td>
+      <td><b style="color:#2e7d32">1.633</b><div class="small">WR 59.7% · DD 6.87% · T 355</div></td>
+      <td><b style="color:#2e7d32">1.506</b><div class="small">WR 57.8% · DD 9.57% · T 322</div></td>
+      <td><b style="color:#c62828">0.667</b><div class="small">WR 37.5% · DD 5.87% · T 16</div></td>
+      <td><b style="color:#c62828">0.579</b><div class="small">WR 35.3% · DD 6.48% · T 17</div></td>
+    </tr><tr>
+      <td><b>XAGUSD</b><div class="dim">2026-01-05 -> 2026-03-17</div></td>
+      <td><span class="dq-bad">0 (poor)</span></td>
+      <td><b style="color:#ef6c00">1.165</b><div class="small">WR 53.7% · DD 16.41% · T 419</div></td>
+      <td><b style="color:#c79200">1.289</b><div class="small">WR 58.7% · DD 5.88% · T 46</div></td>
+      <td><b style="color:#c79200">1.318</b><div class="small">WR 57.7% · DD 2.97% · T 26</div></td>
+      <td><span class="dim">n/a</span></td>
+      <td><b style="color:#ef6c00">1.039</b><div class="small">WR 42.9% · DD 6.79% · T 21</div></td>
+    </tr><tr>
+      <td><b>XAUUSD</b><div class="dim">2026-01-05 -> 2026-03-17</div></td>
+      <td><span class="dq-warn">2.133 (limited)</span></td>
+      <td><b style="color:#c62828">0.909</b><div class="small">WR 48.4% · DD 30.36% · T 403</div></td>
+      <td><b style="color:#c62828">0.908</b><div class="small">WR 47.2% · DD 8.24% · T 72</div></td>
+      <td><b style="color:#c79200">1.219</b><div class="small">WR 55.6% · DD 5.43% · T 36</div></td>
+      <td><span class="dim">n/a</span></td>
+      <td><b style="color:#2e7d32">2.055</b><div class="small">WR 62.5% · DD 2.48% · T 8</div></td>
+    </tr></tbody>
+  </table>
+
+  <h2 style="margin-top:18px">v9 Regime and Gate Detail</h2>
+  <div class="v9-detail">
+      <div><b>BTCUSD</b> · trend bars 43.8% · range bars 13.3% · transition bars 42.9%</div>
+      <div class="regime-bar">
+        <span>TREND</span><div class="bar track"><div class="bar fill trend" style="width:78.9%"></div></div>78.9%
+        <span>RANGE</span><div class="bar track"><div class="bar fill range" style="width:21.1%"></div></div>21.1%
+        <span>BLOCKED</span><div class="bar track"><div class="bar fill blocked" style="width:42.9%"></div></div>42.9%
+      </div>
+      <div class="small">Wyckoff-confirmed signals: 100% · Most common gate failure: atValue</div>
+    </div><div class="v9-detail">
+      <div><b>ES</b> · trend bars 32.9% · range bars 30.5% · transition bars 36.6%</div>
+      <div class="regime-bar">
+        <span>TREND</span><div class="bar track"><div class="bar fill trend" style="width:75%"></div></div>75%
+        <span>RANGE</span><div class="bar track"><div class="bar fill range" style="width:25%"></div></div>25%
+        <span>BLOCKED</span><div class="bar track"><div class="bar fill blocked" style="width:36.6%"></div></div>36.6%
+      </div>
+      <div class="small">Wyckoff-confirmed signals: 100% · Most common gate failure: regime</div>
+    </div><div class="v9-detail">
+      <div><b>ETHUSDT</b> · trend bars 44.9% · range bars 12.5% · transition bars 42.6%</div>
+      <div class="regime-bar">
+        <span>TREND</span><div class="bar track"><div class="bar fill trend" style="width:87%"></div></div>87%
+        <span>RANGE</span><div class="bar track"><div class="bar fill range" style="width:13%"></div></div>13%
+        <span>BLOCKED</span><div class="bar track"><div class="bar fill blocked" style="width:42.6%"></div></div>42.6%
+      </div>
+      <div class="small">Wyckoff-confirmed signals: 100% · Most common gate failure: atValue</div>
+    </div><div class="v9-detail">
+      <div><b>EURUSD</b> · trend bars 23.3% · range bars 21.7% · transition bars 55%</div>
+      <div class="regime-bar">
+        <span>TREND</span><div class="bar track"><div class="bar fill trend" style="width:0%"></div></div>0%
+        <span>RANGE</span><div class="bar track"><div class="bar fill range" style="width:0%"></div></div>0%
+        <span>BLOCKED</span><div class="bar track"><div class="bar fill blocked" style="width:55%"></div></div>55%
+      </div>
+      <div class="small">Wyckoff-confirmed signals: 0% · Most common gate failure: regime</div>
+    </div><div class="v9-detail">
+      <div><b>GBPJPY</b> · trend bars 40% · range bars 20.5% · transition bars 39.5%</div>
+      <div class="regime-bar">
+        <span>TREND</span><div class="bar track"><div class="bar fill trend" style="width:0%"></div></div>0%
+        <span>RANGE</span><div class="bar track"><div class="bar fill range" style="width:0%"></div></div>0%
+        <span>BLOCKED</span><div class="bar track"><div class="bar fill blocked" style="width:39.5%"></div></div>39.5%
+      </div>
+      <div class="small">Wyckoff-confirmed signals: 0% · Most common gate failure: regime</div>
+    </div><div class="v9-detail">
+      <div><b>GBPUSD</b> · trend bars 38.6% · range bars 22.6% · transition bars 38.8%</div>
+      <div class="regime-bar">
+        <span>TREND</span><div class="bar track"><div class="bar fill trend" style="width:0%"></div></div>0%
+        <span>RANGE</span><div class="bar track"><div class="bar fill range" style="width:0%"></div></div>0%
+        <span>BLOCKED</span><div class="bar track"><div class="bar fill blocked" style="width:38.8%"></div></div>38.8%
+      </div>
+      <div class="small">Wyckoff-confirmed signals: 0% · Most common gate failure: regime</div>
+    </div><div class="v9-detail">
+      <div><b>JUPUSDT</b> · trend bars 39.5% · range bars 13.6% · transition bars 47%</div>
+      <div class="regime-bar">
+        <span>TREND</span><div class="bar track"><div class="bar fill trend" style="width:79.5%"></div></div>79.5%
+        <span>RANGE</span><div class="bar track"><div class="bar fill range" style="width:20.5%"></div></div>20.5%
+        <span>BLOCKED</span><div class="bar track"><div class="bar fill blocked" style="width:47%"></div></div>47%
+      </div>
+      <div class="small">Wyckoff-confirmed signals: 100% · Most common gate failure: regime</div>
+    </div><div class="v9-detail">
+      <div><b>NQ</b> · trend bars 33.1% · range bars 29.8% · transition bars 37.2%</div>
+      <div class="regime-bar">
+        <span>TREND</span><div class="bar track"><div class="bar fill trend" style="width:35%"></div></div>35%
+        <span>RANGE</span><div class="bar track"><div class="bar fill range" style="width:65%"></div></div>65%
+        <span>BLOCKED</span><div class="bar track"><div class="bar fill blocked" style="width:37.2%"></div></div>37.2%
+      </div>
+      <div class="small">Wyckoff-confirmed signals: 100% · Most common gate failure: regime</div>
+    </div><div class="v9-detail">
+      <div><b>SOLUSDT</b> · trend bars 42.2% · range bars 14.3% · transition bars 43.5%</div>
+      <div class="regime-bar">
+        <span>TREND</span><div class="bar track"><div class="bar fill trend" style="width:80.8%"></div></div>80.8%
+        <span>RANGE</span><div class="bar track"><div class="bar fill range" style="width:19.2%"></div></div>19.2%
+        <span>BLOCKED</span><div class="bar track"><div class="bar fill blocked" style="width:43.5%"></div></div>43.5%
+      </div>
+      <div class="small">Wyckoff-confirmed signals: 100% · Most common gate failure: atValue</div>
+    </div><div class="v9-detail">
+      <div><b>USDJPY</b> · trend bars 41.3% · range bars 18.3% · transition bars 40.4%</div>
+      <div class="regime-bar">
+        <span>TREND</span><div class="bar track"><div class="bar fill trend" style="width:0%"></div></div>0%
+        <span>RANGE</span><div class="bar track"><div class="bar fill range" style="width:0%"></div></div>0%
+        <span>BLOCKED</span><div class="bar track"><div class="bar fill blocked" style="width:40.4%"></div></div>40.4%
+      </div>
+      <div class="small">Wyckoff-confirmed signals: 0% · Most common gate failure: regime</div>
+    </div><div class="v9-detail">
+      <div><b>WIFUSDT</b> · trend bars 10.9% · range bars 13.2% · transition bars 75.9%</div>
+      <div class="regime-bar">
+        <span>TREND</span><div class="bar track"><div class="bar fill trend" style="width:41.2%"></div></div>41.2%
+        <span>RANGE</span><div class="bar track"><div class="bar fill range" style="width:58.8%"></div></div>58.8%
+        <span>BLOCKED</span><div class="bar track"><div class="bar fill blocked" style="width:75.9%"></div></div>75.9%
+      </div>
+      <div class="small">Wyckoff-confirmed signals: 100% · Most common gate failure: regime</div>
+    </div><div class="v9-detail">
+      <div><b>XAGUSD</b> · trend bars 41.7% · range bars 18.3% · transition bars 40%</div>
+      <div class="regime-bar">
+        <span>TREND</span><div class="bar track"><div class="bar fill trend" style="width:66.7%"></div></div>66.7%
+        <span>RANGE</span><div class="bar track"><div class="bar fill range" style="width:33.3%"></div></div>33.3%
+        <span>BLOCKED</span><div class="bar track"><div class="bar fill blocked" style="width:40%"></div></div>40%
+      </div>
+      <div class="small">Wyckoff-confirmed signals: 100% · Most common gate failure: regime</div>
+    </div><div class="v9-detail">
+      <div><b>XAUUSD</b> · trend bars 40.2% · range bars 19.1% · transition bars 40.8%</div>
+      <div class="regime-bar">
+        <span>TREND</span><div class="bar track"><div class="bar fill trend" style="width:75%"></div></div>75%
+        <span>RANGE</span><div class="bar track"><div class="bar fill range" style="width:25%"></div></div>25%
+        <span>BLOCKED</span><div class="bar track"><div class="bar fill blocked" style="width:40.8%"></div></div>40.8%
+      </div>
+      <div class="small">Wyckoff-confirmed signals: 100% · Most common gate failure: regime</div>
+    </div>
+
+  <h2 style="margin-top:18px">Outcome Snapshot</h2>
+  <table>
+    <thead>
+      <tr><th>Asset</th><th>v6 SL%</th><th>v8 SL%</th><th>v9 SL%</th><th>v6 BE%</th><th>v8 BE%</th><th>v9 BE%</th><th>v6 TP3%</th><th>v8 TP3%</th><th>v9 TP3%</th></tr>
+    </thead>
+    <tbody><tr>
+      <td><b>BTCUSD</b></td>
+      <td>47%</td><td>41%</td><td>61%</td>
+      <td>32%</td><td>41%</td><td>17%</td>
+      <td>15%</td><td>4%</td><td>18%</td>
+    </tr><tr>
+      <td><b>ES</b></td>
+      <td>42%</td><td>—</td><td>63%</td>
+      <td>42%</td><td>—</td><td>25%</td>
+      <td>8%</td><td>—</td><td>6%</td>
+    </tr><tr>
+      <td><b>ETHUSDT</b></td>
+      <td>45%</td><td>54%</td><td>65%</td>
+      <td>32%</td><td>33%</td><td>24%</td>
+      <td>16%</td><td>1%</td><td>9%</td>
+    </tr><tr>
+      <td><b>EURUSD</b></td>
+      <td>58%</td><td>—</td><td>—</td>
+      <td>23%</td><td>—</td><td>—</td>
+      <td>15%</td><td>—</td><td>—</td>
+    </tr><tr>
+      <td><b>GBPJPY</b></td>
+      <td>44%</td><td>—</td><td>—</td>
+      <td>39%</td><td>—</td><td>—</td>
+      <td>7%</td><td>—</td><td>—</td>
+    </tr><tr>
+      <td><b>GBPUSD</b></td>
+      <td>52%</td><td>—</td><td>—</td>
+      <td>28%</td><td>—</td><td>—</td>
+      <td>15%</td><td>—</td><td>—</td>
+    </tr><tr>
+      <td><b>JUPUSDT</b></td>
+      <td>42%</td><td>45%</td><td>70%</td>
+      <td>29%</td><td>34%</td><td>20%</td>
+      <td>22%</td><td>5%</td><td>9%</td>
+    </tr><tr>
+      <td><b>NQ</b></td>
+      <td>36%</td><td>—</td><td>75%</td>
+      <td>43%</td><td>—</td><td>10%</td>
+      <td>0%</td><td>—</td><td>15%</td>
+    </tr><tr>
+      <td><b>SOLUSDT</b></td>
+      <td>46%</td><td>51%</td><td>69%</td>
+      <td>34%</td><td>37%</td><td>19%</td>
+      <td>14%</td><td>0%</td><td>10%</td>
+    </tr><tr>
+      <td><b>USDJPY</b></td>
+      <td>47%</td><td>—</td><td>—</td>
+      <td>42%</td><td>—</td><td>—</td>
+      <td>6%</td><td>—</td><td>—</td>
+    </tr><tr>
+      <td><b>WIFUSDT</b></td>
+      <td>42%</td><td>56%</td><td>65%</td>
+      <td>30%</td><td>31%</td><td>18%</td>
+      <td>20%</td><td>0%</td><td>12%</td>
+    </tr><tr>
+      <td><b>XAGUSD</b></td>
+      <td>42%</td><td>—</td><td>57%</td>
+      <td>50%</td><td>—</td><td>14%</td>
+      <td>4%</td><td>—</td><td>24%</td>
+    </tr><tr>
+      <td><b>XAUUSD</b></td>
+      <td>44%</td><td>—</td><td>38%</td>
+      <td>44%</td><td>—</td><td>25%</td>
+      <td>11%</td><td>—</td><td>25%</td>
+    </tr></tbody>
+  </table>
+
+  <div class="demo-section" style="margin-top:20px">
+    <h2>Demo Account Candidates</h2>
+    <p class="small">Ranked by composite score. Top 3 prop and top 2 crypto with score ≥ 40 are listed.</p>
+    <table>
+      <thead>
+        <tr><th>Rank</th><th>Asset</th><th>Type</th><th>Score /100</th><th>v9 PF</th><th>v9 WR</th><th>v9 MaxDD</th><th>~Monthly Trades</th><th>Sharpe</th><th>Verdict</th><th>Key Reasons</th></tr>
+      </thead>
+      <tbody><tr><td colspan="11">No assets cleared the demo threshold yet.</td></tr></tbody>
+    </table>
+
+    <div class="recommendation-box">
+      <h3>Recommended Demo Setup</h3>
+      <p>Start with no prop candidates above threshold yet for a prop-firm demo. Run M5 only during the strongest session windows and cap risk below 0.75% per trade. For crypto, focus on no crypto candidates above threshold yet with tighter daily trade caps and stop trading after two losing setups in one session.</p>
+      <div class="setup-grid"><div class="setup-card">No qualifying setups yet.</div></div>
+    </div>
+  </div>
+
+  <div class="footer">Generated Thu, 19 Mar 2026 08:13:44 GMT · Data sources: existing M5/H1/M1 CSVs in the workspace.</div>
+</div>
+</body>
+</html>

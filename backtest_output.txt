@@ -1,0 +1,86 @@
+
+ΓòöΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòù
+Γòæ   PatternScout v6 ΓÇö Real Data Backtest                       Γòæ
+ΓòÜΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓò¥
+
+
+BTCUSD       loading...
+  18.432 M5 bars  2025-12-16 ΓåÆ 2026-03-16  ┬╖  no H1 file
+  v4: PF 0.952  WR 48.8%  1796 trades  MaxDD 54.8%
+  v5: PF 1.21  WR 53.5%  1618 trades  MaxDD 28.94%  (╬ö PF 0.258)
+  v6: PF 1.189  WR 53.1%  1485 trades  MaxDD 23.71%  (╬ö PF vs v5 -0.021)
+
+ES           loading...
+  4.584 M5 bars  2025-12-17 ΓåÆ 2026-03-16  ┬╖  1.740 H1 bars
+  v4: PF 1.313  WR 56.5%  193 trades  MaxDD 11.45%
+  v5: PF 0.611  WR 43.8%  16 trades  MaxDD 3.99%  (╬ö PF -0.702)
+  v6: PF 1.3  WR 58.3%  12 trades  MaxDD 1.99%  (╬ö PF vs v5 0.689)
+
+ETHUSDT      loading...
+  18.432 M5 bars  2025-12-16 ΓåÆ 2026-03-16  ┬╖  no H1 file
+  v4: PF 0.934  WR 48.3%  1654 trades  MaxDD 53.39%
+  v5: PF 1.23  WR 53.9%  1549 trades  MaxDD 14.6%  (╬ö PF 0.296)
+  v6: PF 1.248  WR 54.2%  1396 trades  MaxDD 13.67%  (╬ö PF vs v5 0.018)
+
+EURUSD       loading...
+  16.510 M5 bars  2025-12-23 ΓåÆ 2026-03-16  ┬╖  6.140 H1 bars
+  v4: PF 0.969  WR 48.7%  634 trades  MaxDD 35.39%
+  v5: PF 0.661  WR 40.4%  47 trades  MaxDD 13.66%  (╬ö PF -0.308)
+  v6: PF 0.862  WR 44.2%  52 trades  MaxDD 14.05%  (╬ö PF vs v5 0.201)
+
+GBPJPY       loading...
+  16.539 M5 bars  2025-12-23 ΓåÆ 2026-03-16  ┬╖  6.146 H1 bars
+  v4: PF 0.826  WR 46.8%  496 trades  MaxDD 40.88%
+  v5: PF 1.185  WR 54.2%  59 trades  MaxDD 6.33%  (╬ö PF 0.359)
+  v6: PF 1.278  WR 56.5%  62 trades  MaxDD 6.35%  (╬ö PF vs v5 0.093)
+
+GBPUSD       loading...
+  16.515 M5 bars  2025-12-23 ΓåÆ 2026-03-16  ┬╖  6.141 H1 bars
+  v4: PF 1.001  WR 49.7%  614 trades  MaxDD 18.79%
+  v5: PF 0.92  WR 46.3%  82 trades  MaxDD 8.93%  (╬ö PF -0.081)
+  v6: PF 0.979  WR 47.9%  94 trades  MaxDD 13.65%  (╬ö PF vs v5 0.059)
+
+JUPUSDT      loading...
+  18.432 M5 bars  2025-12-16 ΓåÆ 2026-03-16  ┬╖  no H1 file
+  v4: PF 1.081  WR 51.3%  1393 trades  MaxDD 41.91%
+  v5: PF 1.517  WR 57.6%  825 trades  MaxDD 8.22%  (╬ö PF 0.436)
+  v6: PF 1.519  WR 57.5%  731 trades  MaxDD 9.59%  (╬ö PF vs v5 0.002)
+
+NQ           loading...
+  4.585 M5 bars  2025-12-17 ΓåÆ 2026-03-16  ┬╖  1.740 H1 bars
+  v4: PF 1.378  WR 57.9%  195 trades  MaxDD 8.95%
+  v5: PF 1.429  WR 61.1%  18 trades  MaxDD 2.97%  (╬ö PF 0.051)
+  v6: PF 1.4  WR 64.3%  14 trades  MaxDD 2%  (╬ö PF vs v5 -0.029)
+
+SOLUSDT      loading...
+  18.432 M5 bars  2025-12-16 ΓåÆ 2026-03-16  ┬╖  no H1 file
+  v4: PF 0.871  WR 47.2%  1663 trades  MaxDD 72.37%
+  v5: PF 1.167  WR 53.2%  1547 trades  MaxDD 18.94%  (╬ö PF 0.296)
+  v6: PF 1.186  WR 53.4%  1404 trades  MaxDD 20.4%  (╬ö PF vs v5 0.019)
+
+USDJPY       loading...
+  16.216 M5 bars  2025-12-23 ΓåÆ 2026-03-16  ┬╖  6.087 H1 bars
+  v4: PF 1.072  WR 52.8%  436 trades  MaxDD 14.88%
+  v5: PF 1.24  WR 55.4%  56 trades  MaxDD 4.56%  (╬ö PF 0.168)
+  v6: PF 0.963  WR 50.9%  55 trades  MaxDD 9.15%  (╬ö PF vs v5 -0.277)
+
+WIFUSDT      loading...
+  18.432 M5 bars  2025-12-16 ΓåÆ 2026-03-16  ┬╖  no H1 file
+  v4: PF 0.784  WR 45.2%  847 trades  MaxDD 68.85%
+  v5: PF 1.644  WR 59.8%  356 trades  MaxDD 6.87%  (╬ö PF 0.860)
+  v6: PF 1.537  WR 58.2%  318 trades  MaxDD 9.57%  (╬ö PF vs v5 -0.107)
+
+XAGUSD       loading...
+  13.215 M5 bars  2026-01-05 ΓåÆ 2026-03-16  ┬╖  5.667 H1 bars
+  v4: PF 1.188  WR 54.2%  419 trades  MaxDD 16.41%
+  v5: PF 1.289  WR 58.7%  46 trades  MaxDD 5.88%  (╬ö PF 0.101)
+  v6: PF 1.318  WR 57.7%  26 trades  MaxDD 2.97%  (╬ö PF vs v5 0.029)
+
+XAUUSD       loading...
+  13.216 M5 bars  2026-01-05 ΓåÆ 2026-03-16  ┬╖  5.669 H1 bars
+  v4: PF 0.921  WR 48.8%  404 trades  MaxDD 30.36%
+  v5: PF 0.908  WR 47.2%  72 trades  MaxDD 8.24%  (╬ö PF -0.013)
+  v6: PF 1.219  WR 55.6%  36 trades  MaxDD 5.43%  (╬ö PF vs v5 0.311)
+
+Γ£ô Report: C:\dev\private\PatternRecognition\v5\PatternScout-RealData-Report-v6.html  (182.2s)
+
