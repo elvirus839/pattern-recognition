@@ -22,8 +22,7 @@ test('full ladder: 0.5*1R + 0.3*1.5R + 0.2*2R = 1.35R', () => {
 
 test('tp1 then BE stop-out: +0.5R', () => {
   const bars = [B(100,101.2,99.9,101,0), B(101,101.2,99.95,100,300)];
-  // bar0 hits tp1 (high 101.2 >= 101), low 99.9 stays above entry... wait 99.9 < 100
-  // -> same-bar retrace: conservative BE booking on bar 0
+  // bar0 hits tp1 AND retraces through entry (low 99.9 < 100) -> conservative same-bar BE booking
   const r = simulateExits(T, bars, 0);
   assert.strictEqual(r.outcome, 'be_exit');
   assert.strictEqual(r.ambiguity, 1);
@@ -44,6 +43,15 @@ test('timeout marks remaining to close', () => {
   const r = simulateExits(T, bars, 0, { maxBars: 2 });
   assert.strictEqual(r.outcome, 'timeout');
   assert.ok(Math.abs(r.grossR - 0.4) < 1e-9);
+});
+
+test('end of data before maxBars elapses marks remaining to close as eod', () => {
+  // only 2 bars available but maxBars 10 -> data ran out -> 'eod'
+  const bars = [B(100,100.5,99.8,100.2,0), B(100.2,100.6,99.9,100.3,300)];
+  const r = simulateExits(T, bars, 0, { maxBars: 10 });
+  assert.strictEqual(r.outcome, 'eod');
+  // full position marked to last close: (100.3-100)/1 = 0.3R
+  assert.ok(Math.abs(r.grossR - 0.3) < 1e-9, `got ${r.grossR}`);
 });
 
 test('tp1 then timeout marks remaining 50% to close', () => {
