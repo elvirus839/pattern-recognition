@@ -36,13 +36,22 @@ def census(fp):
             last = t
             prev = t
             rows += 1
-    meta = {
+    if rows == 0:
+        return None, "empty file (0 data rows)"
+    # merge with any fetcher-written meta so provenance (source, interval_sec) survives
+    meta = {}
+    if os.path.exists(fp + ".meta.json"):
+        try:
+            meta = json.load(open(fp + ".meta.json"))
+        except (ValueError, OSError):
+            meta = {}
+    meta.update({
         "rows": rows, "first": first, "last": last,
         "sha256": hashlib.sha256(open(fp, "rb").read()).hexdigest(),
         "gaps_intraday": gaps_intra, "gaps_weekend": gaps_wk,
         "ohlc_violations": viol,
-        "zero_volume_pct": round(100 * zerovol / rows, 2) if rows else 0,
-    }
+        "zero_volume_pct": round(100 * zerovol / rows, 2),
+    })
     return meta, None
 
 def main():
