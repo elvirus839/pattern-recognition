@@ -1,0 +1,18 @@
+{
+  "GBPJPY":  { "spread": 0.020,   "slippage": 0.004,   "commissionPct": 0.00003 },
+  "USDJPY":  { "spread": 0.012,   "slippage": 0.002,   "commissionPct": 0.00003 },
+  "EURUSD":  { "spread": 0.00008, "slippage": 0.00002, "commissionPct": 0.00003 },
+  "GBPUSD":  { "spread": 0.00010, "slippage": 0.00003, "commissionPct": 0.00003 },
+  "XAUUSD":  { "spread": 0.28,    "slippage": 0.07,    "commissionPct": 0.00003 },
+  "XAGUSD":  { "spread": 0.020,   "slippage": 0.005,   "commissionPct": 0.00003 },
+  "ES":      { "spreadPct": 0.00012, "slippagePct": 0.00004, "commissionPct": 0 },
+  "NQ":      { "spreadPct": 0.00015, "slippagePct": 0.00005, "commissionPct": 0 },
+  "SPX500":  { "spreadPct": 0.00012, "slippagePct": 0.00004, "commissionPct": 0 },
+  "NAS100":  { "spreadPct": 0.00015, "slippagePct": 0.00005, "commissionPct": 0 },
+  "BTCUSDT": { "spreadPct": 0.0001,  "slippagePct": 0.0002,  "commissionPct": 0.0005 },
+  "BTCUSD":  { "spreadPct": 0.0001,  "slippagePct": 0.0002,  "commissionPct": 0.0005 },
+  "ETHUSDT": { "spreadPct": 0.0001,  "slippagePct": 0.0002,  "commissionPct": 0.0005 },
+  "SOLUSDT": { "spreadPct": 0.0002,  "slippagePct": 0.0003,  "commissionPct": 0.0005 },
+  "WIFUSDT": { "spreadPct": 0.0004,  "slippagePct": 0.0005,  "commissionPct": 0.0005 },
+  "JUPUSDT": { "spreadPct": 0.0004,  "slippagePct": 0.0005,  "commissionPct": 0.0005 }
+}
