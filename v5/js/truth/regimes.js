@@ -80,8 +80,12 @@ function tagRegimes(d1, opts = {}) {
 function regimeLookup(tags) {
   const byDay = new Map(tags.map(t => [t.time, t.regime]));
   return unixTime => {
-    const prevDay = (Math.floor(unixTime / DAY) - 1) * DAY;
-    return byDay.get(prevDay) ?? 'unknown';
+    const day = Math.floor(unixTime / DAY);
+    for (let back = 1; back <= 7; back++) {
+      const hit = byDay.get((day - back) * DAY);
+      if (hit) return hit;
+    }
+    return 'unknown';
   };
 }
 

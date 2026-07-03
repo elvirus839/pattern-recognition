@@ -70,3 +70,11 @@ test('regimeLookup uses the PREVIOUS completed day (no lookahead)', () => {
   assert.strictEqual(lk(2 * DAY + 3600), 'trend_up'); // during day 2 -> day 1's tag
   assert.strictEqual(lk(1800), 'unknown');            // during day 0 -> nothing before
 });
+
+test('regimeLookup walks back across gaps (weekend: Friday tag serves Monday)', () => {
+  const tags = [{ time: 0, regime: 'trend_up' }];   // only "Friday" tagged
+  const lk = regimeLookup(tags);
+  assert.strictEqual(lk(3 * DAY + 3600), 'trend_up');  // 3 days later still finds it
+  assert.strictEqual(lk(9 * DAY + 3600), 'unknown');   // beyond 7-day walk-back
+  assert.strictEqual(lk(1800), 'unknown');             // same day 0 -> nothing strictly before
+});
