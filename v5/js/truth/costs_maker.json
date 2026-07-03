@@ -1,0 +1,19 @@
+{
+  "_comment": "Maker-aware cost scenario: v6 zone entries are LIMIT orders (maker on crypto CEX: ~0.02% fee, no spread crossing, no entry slippage); TP exits are limit (maker), SL exits taker. Blended per-side ~0.0425bp vs the conservative all-taker profile. Prop/CFD assets unchanged (spread applies regardless of order type). Used for sensitivity analysis only; the primary verdict uses truth/costs.json (conservative).",
+  "GBPJPY":  { "spread": 0.020,   "slippage": 0.004,   "commissionPct": 0.00003 },
+  "USDJPY":  { "spread": 0.012,   "slippage": 0.002,   "commissionPct": 0.00003 },
+  "EURUSD":  { "spread": 0.00008, "slippage": 0.00002, "commissionPct": 0.00003 },
+  "GBPUSD":  { "spread": 0.00010, "slippage": 0.00003, "commissionPct": 0.00003 },
+  "XAUUSD":  { "spread": 0.28,    "slippage": 0.07,    "commissionPct": 0.00003 },
+  "XAGUSD":  { "spread": 0.020,   "slippage": 0.005,   "commissionPct": 0.00003 },
+  "ES":      { "spreadPct": 0.00012, "slippagePct": 0.00004, "commissionPct": 0 },
+  "NQ":      { "spreadPct": 0.00015, "slippagePct": 0.00005, "commissionPct": 0 },
+  "SPX500":  { "spreadPct": 0.00012, "slippagePct": 0.00004, "commissionPct": 0 },
+  "NAS100":  { "spreadPct": 0.00015, "slippagePct": 0.00005, "commissionPct": 0 },
+  "BTCUSDT": { "spreadPct": 0.00005, "slippagePct": 0.0001, "commissionPct": 0.0003 },
+  "BTCUSD":  { "spreadPct": 0.00005, "slippagePct": 0.0001, "commissionPct": 0.0003 },
+  "ETHUSDT": { "spreadPct": 0.00005, "slippagePct": 0.0001, "commissionPct": 0.0003 },
+  "SOLUSDT": { "spreadPct": 0.0001,  "slippagePct": 0.00015, "commissionPct": 0.0003 },
+  "WIFUSDT": { "spreadPct": 0.0002,  "slippagePct": 0.00025, "commissionPct": 0.0003 },
+  "JUPUSDT": { "spreadPct": 0.0002,  "slippagePct": 0.00025, "commissionPct": 0.0003 }
+}

@@ -14,8 +14,6 @@ const { loadAsset } = require('./truth/load.js');
 const { loadRegimeCSV, regimeLookup } = require('./truth/regimes.js');
 const { scanV6, SwingTracker, ZoneTracker } = require('./engine_v6f.js');
 
-const COSTS = loadCosts();
-
 function maxConcurrent(trades) {
   const ev = [];
   for (const t of trades) { ev.push([t.fillTime, 1], [t.exitTime, -1]); }
@@ -30,7 +28,7 @@ function runAsset(asset, opts) {
   if (!meta) throw new Error(`unknown asset ${asset}`);
   const { m5, h1 } = loadAsset(opts.datadir, asset);
   if (!m5 || m5.length < 200) return null;
-  const cost = COSTS[asset];
+  const cost = loadCosts(opts.costs || undefined)[asset];
   if (!cost) throw new Error(`no costs configured for ${asset}`);
 
   let lookup = () => 'unknown';
@@ -114,6 +112,7 @@ function main() {
     datadir: arg('datadir'), out: arg('out', 'truth_report/run'),
     window: Number(arg('window', '0')), validity: Number(arg('validity', '12')),
     maxbars: Number(arg('maxbars', '80')), regimedir: arg('regimedir', null),
+    costs: arg('costs', null), // alternate cost-scenario JSON (same schema as truth/costs.json)
   };
   if (!opts.datadir) { console.error('need --datadir'); process.exit(1); }
   const requested = arg('assets', null);
