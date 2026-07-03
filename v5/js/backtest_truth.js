@@ -1,0 +1,140 @@
+#!/usr/bin/env node
+// Truth-pass harness. Runs engine_v6f over M5 data with honest fills,
+// documented PropTP exits, per-asset costs, and regime/direction splits.
+// Legacy backtest_real.js is untouched; this file replaces its fill/cost/
+// metrics layer while mirroring its scan cadence exactly.
+const fs = require('fs');
+const path = require('path');
+const { ASSETS } = require('./truth/assets.js');
+const { loadCosts, roundTripCostR } = require('./truth/costs.js');
+const { resolveEntryFill } = require('./truth/fills.js');
+const { simulateExits } = require('./truth/exits.js');
+const { splitMetrics, equityDD, bootstrapPF, basicMetrics } = require('./truth/metrics2.js');
+const { loadAsset } = require('./truth/load.js');
+const { loadRegimeCSV, regimeLookup } = require('./truth/regimes.js');
+const { scanV6, SwingTracker, ZoneTracker } = require('./engine_v6f.js');
+
+const COSTS = loadCosts();
+
+function maxConcurrent(trades) {
+  const ev = [];
+  for (const t of trades) { ev.push([t.fillTime, 1], [t.exitTime, -1]); }
+  ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  let cur = 0, max = 0;
+  for (const [, d] of ev) { cur += d; if (cur > max) max = cur; }
+  return max;
+}
+
+function runAsset(asset, opts) {
+  const meta = ASSETS[asset];
+  if (!meta) throw new Error(`unknown asset ${asset}`);
+  const { m5, h1 } = loadAsset(opts.datadir, asset);
+  if (!m5 || m5.length < 200) return null;
+  const cost = COSTS[asset];
+  if (!cost) throw new Error(`no costs configured for ${asset}`);
+
+  let lookup = () => 'unknown';
+  if (opts.regimedir) {
+    const rf = path.join(opts.regimedir, `${asset}_regimes.csv`);
+    if (fs.existsSync(rf)) lookup = regimeLookup(loadRegimeCSV(rf));
+  }
+
+  const swings = new SwingTracker();
+  const zones = new ZoneTracker();
+  const trades = [];
+  let unfilled = 0, invalidFills = 0, ambiguity = 0;
+  let cooldownUntil = 0;
+  const h1w = [];
+  let hPtr = 0;
+  const winCap = opts.window || 0;
+
+  // Legacy (backtest_real.js:327) loops `for (i = 80; i < m5.length - 2; i++)`
+  // — a strict `<`, leaving >=2 trailing bars of runway after the last scan.
+  // The brief's draft used `i <= m5.length - 2`, which is off by one vs the
+  // legacy bound; following the legacy file per Step 1's instruction.
+  for (let i = 80; i < m5.length - 2; i++) {
+    if (i < cooldownUntil) continue; // legacy semantics: scan skipped in cooldown
+    while (h1 && hPtr < h1.length && h1[hPtr].time <= m5[i].time) h1w.push(h1[hPtr++]);
+    const start = winCap > 0 ? Math.max(0, i + 1 - winCap) : 0;
+    const w = m5.slice(start, i + 1);
+    const sigs = scanV6(w, meta.type, meta.minGrade, swings, zones, asset, h1w);
+    if (!sigs || !sigs.length || sigs[0].bar !== w.length - 2) continue;
+    const sig = sigs[0];
+    cooldownUntil = i + 6;
+
+    // signal bar is m5[i-1]; actionable from bar i
+    const fill = resolveEntryFill(
+      { dir: sig.dir, entry: sig.entry, isLimit: !!sig.isLimit },
+      m5, i - 1, { validityBars: opts.validity });
+    if (!fill.filled) { unfilled++; continue; }
+
+    const sgn = sig.dir === 'BUY' ? 1 : -1;
+    const risk = sgn * (fill.fillPrice - sig.sl);
+    if (!(risk > 0)) { invalidFills++; continue; }
+    // PropTP ladder rebased to actual fill price (what a live EA would do)
+    const trade = {
+      dir: sig.dir, entry: fill.fillPrice, sl: sig.sl,
+      tp1: fill.fillPrice + sgn * risk,
+      tp2: fill.fillPrice + sgn * 1.5 * risk,
+      tp3: fill.fillPrice + sgn * 2 * risk,
+    };
+    const ex = simulateExits(trade, m5, fill.fillBarIdx, { maxBars: opts.maxbars });
+    ambiguity += ex.ambiguity;
+    const costR = roundTripCostR(cost, fill.fillPrice, risk);
+    trades.push({
+      asset, dir: sig.dir, grade: sig.grade, patterns: sig.patterns,
+      isLimit: !!sig.isLimit,
+      signalTime: m5[i - 1].time, fillTime: m5[fill.fillBarIdx].time,
+      exitTime: ex.exitTime, entry: fill.fillPrice, sl: sig.sl, risk,
+      grossR: ex.grossR, costR, netR: ex.grossR - costR,
+      outcome: ex.outcome, regime: lookup(m5[i - 1].time),
+    });
+  }
+
+  const grossTrades = trades.map(t => ({ ...t, netR: t.grossR }));
+  return {
+    asset, bars: m5.length,
+    dateRange: [m5[0].time, m5[m5.length - 1].time],
+    split: splitMetrics(trades),
+    grossPF: basicMetrics(grossTrades)?.pf ?? null,
+    dd: equityDD(trades),
+    ci: trades.length >= 20 ? bootstrapPF(trades) : null,
+    unfilled, invalidFills, ambiguity,
+    maxConcurrent: maxConcurrent(trades),
+    trades,
+  };
+}
+
+function main() {
+  const arg = (n, d) => {
+    const hit = process.argv.find(a => a.startsWith(`--${n}=`));
+    return hit ? hit.split('=')[1] : d;
+  };
+  const opts = {
+    datadir: arg('datadir'), out: arg('out', 'truth_report/run'),
+    window: Number(arg('window', '0')), validity: Number(arg('validity', '12')),
+    maxbars: Number(arg('maxbars', '80')), regimedir: arg('regimedir', null),
+  };
+  if (!opts.datadir) { console.error('need --datadir'); process.exit(1); }
+  const requested = arg('assets', null);
+  const assets = requested
+    ? requested.split(',')
+    : Object.keys(ASSETS).filter(a => fs.existsSync(path.join(opts.datadir, `${a}_M5.csv`)));
+  const results = [];
+  for (const a of assets) {
+    const t0 = Date.now();
+    const r = runAsset(a, opts);
+    if (!r) { console.log(`${a}: no data, skipped`); continue; }
+    results.push(r);
+    const m = r.split.all;
+    console.log(`${a}: trades=${r.trades.length} netPF=${m ? m.pf.toFixed(3) : 'n/a'} ` +
+      `grossPF=${r.grossPF ? r.grossPF.toFixed(3) : 'n/a'} unfilled=${r.unfilled} ` +
+      `dd=${(r.dd.maxDDPct * 100).toFixed(2)}% (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+  }
+  const { writeReport } = require('./truth/report.js');
+  writeReport(opts.out, { config: opts, results });
+  console.log(`report -> ${opts.out}/index.html`);
+}
+
+if (require.main === module) main();
+module.exports = { runAsset, main };
