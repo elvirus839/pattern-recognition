@@ -9,6 +9,10 @@ OUT = os.path.join(os.path.dirname(__file__), "data_long")
 STARTS = {  # earliest fetch date per symbol (listing-aware)
     "BTCUSDT": "2020-01-01", "ETHUSDT": "2020-01-01", "SOLUSDT": "2020-08-11",
     "WIFUSDT": "2024-03-05", "JUPUSDT": "2024-01-31",
+    "BNBUSDT": "2020-01-01", "XRPUSDT": "2020-01-01", "ADAUSDT": "2020-01-01",
+    "DOGEUSDT": "2020-01-01", "AVAXUSDT": "2020-01-01", "LINKUSDT": "2020-01-01",
+    "LTCUSDT": "2020-01-01", "DOTUSDT": "2020-01-01", "NEARUSDT": "2020-01-01",
+    "ATOMUSDT": "2020-01-01",
 }
 TF = {"5m": ("M5", 300), "1h": ("H1", 3600)}
 

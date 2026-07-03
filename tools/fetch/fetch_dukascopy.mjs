@@ -24,6 +24,15 @@ const INSTRUMENTS = {
   gbpjpy: 'GBPJPY', usdjpy: 'USDJPY', eurusd: 'EURUSD', gbpusd: 'GBPUSD',
   xauusd: 'XAUUSD', xagusd: 'XAGUSD',
   usa500idxusd: 'SPX500', usatechidxusd: 'NAS100',
+  // Indices — all 6 ids verified present in the installed dukascopy-node@1.46.4
+  // instrument catalog (dist/index.js instrumentMetaData), see task-ext report.
+  usa30idxusd: 'US30', deuidxeur: 'DAX40', gbridxgbp: 'FTSE100',
+  jpnidxjpy: 'NIK225', eusidxeur: 'STOXX50', fraidxeur: 'CAC40',
+  // US stock CFDs — verified present in the same catalog. META has no
+  // "metaususd" id; Dukascopy still lists it under its legacy Facebook
+  // ticker "fbususd" (name "FB.US/USD", description "FACEBOOK INC-A / META").
+  aaplususd: 'AAPL', msftususd: 'MSFT', nvdaususd: 'NVDA', tslaususd: 'TSLA',
+  amznususd: 'AMZN', fbususd: 'META', googususd: 'GOOG',
 };
 const TFNAME = { m5: 'M5', h1: 'H1' };
 

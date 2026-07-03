@@ -19,5 +19,28 @@ const ASSETS = {
   NQ:      { type: 'prop', minGrade: 'A' },     // frozen-window name (QQQ prices)
   SPX500:  { type: 'prop', minGrade: 'A' },     // Dukascopy usa500idxusd
   NAS100:  { type: 'prop', minGrade: 'A' },     // Dukascopy usatechidxusd
+  BNBUSDT: { type: 'crypto', minGrade: 'A' },
+  XRPUSDT: { type: 'crypto', minGrade: 'A' },
+  ADAUSDT: { type: 'crypto', minGrade: 'A' },
+  DOGEUSDT:{ type: 'crypto', minGrade: 'A' },
+  AVAXUSDT:{ type: 'crypto', minGrade: 'A' },
+  LINKUSDT:{ type: 'crypto', minGrade: 'A' },
+  LTCUSDT: { type: 'crypto', minGrade: 'A' },
+  DOTUSDT: { type: 'crypto', minGrade: 'A' },
+  NEARUSDT:{ type: 'crypto', minGrade: 'A' },
+  ATOMUSDT:{ type: 'crypto', minGrade: 'A' },
+  US30:    { type: 'prop', minGrade: 'A' },     // Dukascopy usa30idxusd
+  DAX40:   { type: 'prop', minGrade: 'A' },     // Dukascopy deuidxeur
+  FTSE100: { type: 'prop', minGrade: 'A' },     // Dukascopy gbridxgbp
+  NIK225:  { type: 'prop', minGrade: 'A' },     // Dukascopy jpnidxjpy
+  STOXX50: { type: 'prop', minGrade: 'A' },     // Dukascopy eusidxeur
+  CAC40:   { type: 'prop', minGrade: 'A' },     // Dukascopy fraidxeur
+  AAPL:    { type: 'prop', minGrade: 'A' },     // Dukascopy aaplususd
+  MSFT:    { type: 'prop', minGrade: 'A' },     // Dukascopy msftususd
+  NVDA:    { type: 'prop', minGrade: 'A' },     // Dukascopy nvdaususd
+  TSLA:    { type: 'prop', minGrade: 'A' },     // Dukascopy tslaususd
+  AMZN:    { type: 'prop', minGrade: 'A' },     // Dukascopy amznususd
+  META:    { type: 'prop', minGrade: 'A' },     // Dukascopy fbususd (legacy FB ticker)
+  GOOG:    { type: 'prop', minGrade: 'A' },     // Dukascopy googususd
 };
 module.exports = { ASSETS };

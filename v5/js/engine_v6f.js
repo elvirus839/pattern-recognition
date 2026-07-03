@@ -70,8 +70,16 @@ const KILL_ZONES_V6 = {
   block: [{ name: 'NY Lunch', start: 15.5, end: 16.5 }],
 };
 
+// Stocks get indices treatment (NY-session kill zones + indices displacement
+// thresholds) — a documented approximation, not a bespoke equities category.
+const INDICES_ASSETS = [
+  'ES', 'NQ', 'DAX', 'UK100',
+  'SPX500', 'NAS100', 'US30', 'DAX40', 'FTSE100', 'NIK225', 'STOXX50', 'CAC40',
+  'AAPL', 'MSFT', 'NVDA', 'TSLA', 'AMZN', 'META', 'GOOG',
+];
+
 function getAssetCategory(asset) {
-  if (['ES', 'NQ', 'DAX', 'UK100'].includes(asset)) return 'indices';
+  if (INDICES_ASSETS.includes(asset)) return 'indices';
   if (['XAUUSD', 'XAGUSD'].includes(asset)) return 'metals';
   if (['SOLUSDT', 'ETHUSDT', 'BTCUSD', 'WIFUSDT', 'JUPUSDT'].includes(asset)) return 'crypto';
   return 'forex';
@@ -286,7 +294,7 @@ function isHighVolume(candles, idx, multiplier = 1.4, lookback = 20) {
 // ─── Displacement detection ──────────────────────────────────────────────────
 function getDisplacementThreshold(assetType, asset) {
   if (assetType === 'crypto') return { body: 1.2, range: 1.4 };
-  if (['ES', 'NQ', 'DAX', 'UK100'].includes(asset)) return { body: 0.75, range: 0.95 };
+  if (INDICES_ASSETS.includes(asset)) return { body: 0.75, range: 0.95 };
   if (['GBPJPY', 'GBPAUD', 'EURJPY', 'CADJPY'].includes(asset)) return { body: 0.85, range: 1.05 };
   if (['EURUSD', 'USDJPY', 'USDCHF', 'USDCAD', 'AUDUSD', 'GBPUSD', 'NZDUSD'].includes(asset)) {
     return { body: 0.65, range: 0.85 };
@@ -601,4 +609,7 @@ function scanV6(candles, assetClass = 'prop', minGrade = 'A', swings, zones, ass
   return signals;
 }
 
-module.exports = { scanV6, SwingTracker, ZoneTracker, isInKillZone_v6, getHTFBias };
+module.exports = {
+  scanV6, SwingTracker, ZoneTracker, isInKillZone_v6, getHTFBias,
+  getAssetCategory, getDisplacementThreshold,
+};
