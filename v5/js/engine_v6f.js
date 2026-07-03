@@ -11,11 +11,17 @@
  *       forming H1 bar, leaking up to ~55 minutes of future data into
  *       the H4 bias. Fixed to `c.time + 3600 <= currentTime` (a bar only
  *       counts once it has closed).
- *   (b) Per-hour bias memo — pure performance optimization; memoized by
- *       UTC hour bucket + H1 array length, so identical inputs within
- *       the same hour bucket return the identical cached value (same
- *       inputs => same output; no behavior change vs. an unmemoized
- *       call).
+ *   (b) Per-hour bias memo — pure performance optimization, but ONLY for
+ *       the PRIMARY path (real H4 aggregation from closed H1 bars), whose
+ *       result is a pure function of the aligned H1 set and is therefore
+ *       constant within a UTC hour bucket (H1 timestamps are hour-aligned).
+ *       Memoized by hour bucket + H1 array length, gated behind a cheap
+ *       `h1Candles.length >= 50` pre-check so the read/write never touches
+ *       the FALLBACK path (H4 proxy built directly from `candles`/`idx`,
+ *       taken whenever aligned H1 < 50 — including h1Candles=[], true for
+ *       every crypto asset in the frozen dataset). The fallback's result
+ *       can change bar-to-bar WITHIN an hour, so it always recomputes
+ *       fresh — no behavior change vs. an unmemoized call in either path.
  *
  * Everything else — scoring, zone logic, kill zones, all of v6's known
  * quirks — is preserved exactly as in engine_v6.js.
@@ -182,10 +188,20 @@ function getHTFBias(candles, idx, h1Candles = []) {
   const currentTime = candles[idx]?.time;
 
   // (b) Per-hour memo: identical inputs within the same UTC hour bucket
-  // return the cached value. Pure performance — does not change output.
+  // return the cached value. Pure performance — does not change output —
+  // but ONLY for the PRIMARY path below (real H4 aggregation from closed
+  // H1 bars). That result depends solely on the aligned-H1 set, which is
+  // constant within an hour bucket because H1 timestamps are hour-aligned.
+  //
+  // The FALLBACK path (H4 proxy built directly from `candles`/`idx`, taken
+  // whenever aligned H1 < 50 — including h1Candles=[], true for every
+  // crypto asset in the frozen dataset) recomputes from `candles[idx]` and
+  // its result can change bar-to-bar WITHIN an hour. It must never read a
+  // cached value nor write one — each fallback call recomputes fresh.
   const hourBucket = Math.floor(currentTime / 3600);
   const memoKey = hourBucket + ':' + (h1Candles ? h1Candles.length : 0);
-  if (memoKey === _biasMemoKey) return _biasMemoVal;
+  const memoEligible = !!(h1Candles && h1Candles.length >= 50); // cheap pre-gate
+  if (memoEligible && memoKey === _biasMemoKey) return _biasMemoVal;
 
   // (a) Closed-bar filter: H1 bars are open-timestamped, so a bar only
   // counts once a full hour has elapsed since its open (`c.time + 3600`).
@@ -215,6 +231,14 @@ function getHTFBias(candles, idx, h1Candles = []) {
     _biasMemoKey = memoKey; _biasMemoVal = 'range'; return _biasMemoVal;
   }
 
+  // FALLBACK path: H4 proxy built directly from `candles`/`idx`. Its result
+  // changes bar-to-bar within an hour bucket, so — unlike the primary path
+  // above — it must NEVER read from or write to the memo. Every call here
+  // recomputes fresh and returns a plain value (no _biasMemoKey/_biasMemoVal
+  // touches). This includes the case where h1Candles.length >= 50 but the
+  // aligned (closed-bar) set fell short of 50 (early-window): memoEligible
+  // was true so the read above was attempted and missed, and this path
+  // still must not write — the next call simply recomputes fresh too.
   const h4Bars = 48;
   const h4 = [];
   for (let i = Math.max(0, idx - h4Bars * 80); i <= idx - h4Bars; i += h4Bars) {
@@ -240,14 +264,14 @@ function getHTFBias(candles, idx, h1Candles = []) {
       });
     }
   }
-  if (h4.length < 10) { _biasMemoKey = memoKey; _biasMemoVal = 'range'; return _biasMemoVal; }
+  if (h4.length < 10) return 'range';
   const closes = h4.map(c => c.close);
   const ema20 = calcEMA(closes, Math.min(20, closes.length));
   const ema50 = calcEMA(closes, Math.min(50, closes.length));
   const last = closes[closes.length - 1];
-  if (ema20 > ema50 * 1.002 && last > ema20) { _biasMemoKey = memoKey; _biasMemoVal = 'bull'; return _biasMemoVal; }
-  if (ema20 < ema50 * 0.998 && last < ema20) { _biasMemoKey = memoKey; _biasMemoVal = 'bear'; return _biasMemoVal; }
-  _biasMemoKey = memoKey; _biasMemoVal = 'range'; return _biasMemoVal;
+  if (ema20 > ema50 * 1.002 && last > ema20) return 'bull';
+  if (ema20 < ema50 * 0.998 && last < ema20) return 'bear';
+  return 'range';
 }
 
 // ─── Volume check (improvement #7) ──────────────────────────────────────────
