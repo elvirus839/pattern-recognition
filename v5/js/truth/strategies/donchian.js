@@ -18,6 +18,11 @@ function atr14(bars, i) {
 function create(params = {}) {
   const period = Number(params.period ?? 20);
   const stopatr = Number(params.stopatr ?? 2);
+  // Loud validation: see ema_trend.js's create() for why an explicit-but-
+  // empty/garbage param value must throw rather than silently coalesce to
+  // NaN/0 (zero-width stop -> every trade instantly stopped out).
+  if (!(period > 0)) throw new Error(`donchian: period must be > 0, got ${params.period}`);
+  if (!(stopatr > 0)) throw new Error(`donchian: stopatr must be > 0, got ${params.stopatr}`);
   const gate = params.gate || null;
   let lastDir = null;
   return {

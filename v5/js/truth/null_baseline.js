@@ -13,10 +13,10 @@ const { simulateExits } = require('./exits.js');
 const { basicMetrics, mulberry32 } = require('./metrics2.js');
 const { loadAsset, filterEnd } = require('./load.js');
 const { parseBracket } = require('./engines.js');
+const { parseArg } = require('./cli.js');
 
 function arg(n, d) {
-  const hit = process.argv.find(a => a.startsWith(`--${n}=`));
-  return hit ? hit.split('=')[1] : d;
+  return parseArg(process.argv, n, d);
 }
 
 const datadir = arg('datadir');

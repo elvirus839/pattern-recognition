@@ -194,3 +194,50 @@ test('getEngine throws a clear error for an unknown strategy module name', () =>
 test('getEngine still throws for unknown non-strategy engine names (no regression)', () => {
   assert.throws(() => getEngine('nope'), /unknown engine/);
 });
+
+// ─── (g) numeric param validation: loud failure instead of silent 0/NaN ─────
+// An explicit-but-empty or non-numeric param value (e.g. `?stopatr=` or
+// `?stopatr=abc`) coalesces past `?? default` (only nullish short-circuits
+// `??`) and silently becomes 0/NaN via `Number(...)` - for stopatr that means
+// a zero-width stop (every trade instantly stopped). create() must throw
+// instead of constructing a silently-broken strategy instance.
+test('ema_trend.create throws when stopatr is explicitly empty (coalesces to 0, not caught by ??)', () => {
+  assert.throws(() => emaTrend.create({ stopatr: '' }), /stopatr must be > 0/);
+});
+
+test('ema_trend.create throws when stopatr is non-numeric garbage', () => {
+  assert.throws(() => emaTrend.create({ stopatr: 'abc' }), /stopatr must be > 0/);
+});
+
+test('ema_trend.create throws when fast or slow is zero/negative', () => {
+  assert.throws(() => emaTrend.create({ fast: 0 }), /fast must be > 0/);
+  assert.throws(() => emaTrend.create({ slow: -5 }), /slow must be > 0/);
+});
+
+test('ema_trend.create accepts the all-default case (no params) without throwing', () => {
+  assert.doesNotThrow(() => emaTrend.create());
+  assert.doesNotThrow(() => emaTrend.create({}));
+});
+
+test('donchian.create throws when stopatr is explicitly empty (coalesces to 0, not caught by ??)', () => {
+  assert.throws(() => donchian.create({ stopatr: '' }), /stopatr must be > 0/);
+});
+
+test('donchian.create throws when period is zero/negative or non-numeric', () => {
+  assert.throws(() => donchian.create({ period: 0 }), /period must be > 0/);
+  assert.throws(() => donchian.create({ period: 'abc' }), /period must be > 0/);
+});
+
+test('donchian.create accepts the all-default case (no params) without throwing', () => {
+  assert.doesNotThrow(() => donchian.create());
+  assert.doesNotThrow(() => donchian.create({}));
+});
+
+// ─── (h) end-to-end: the exact truncation-bug shape, via getEngine ──────────
+// Mirrors the CLI repro: `--engine=strategy:ema_trend?stopatr=2&gate=trend`
+// mis-split on its own '=' used to truncate to `strategy:ema_trend?stopatr`
+// (a bare key). getEngine() must now throw at construction time rather than
+// silently building an engine whose stopatr defaults to a broken 0.
+test('getEngine("strategy:ema_trend?stopatr") (truncation-bug shape) throws instead of silently zeroing stopatr', () => {
+  assert.throws(() => getEngine('strategy:ema_trend?stopatr'), /malformed strategy params/);
+});

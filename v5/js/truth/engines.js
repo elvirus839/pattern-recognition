@@ -57,7 +57,15 @@ function parseStrategyParams(qs) {
   for (const pair of qs.split('&')) {
     if (!pair) continue;
     const eq = pair.indexOf('=');
-    if (eq === -1) { params[pair] = ''; continue; }
+    // A bare key with no '=' (e.g. a truncated/typo'd flag value like
+    // `?stopatr` instead of `?stopatr=2`) must NOT silently become `''`.
+    // `Number('' ?? 2) === 0` (`''` isn't nullish), so a swallowed bare key
+    // used to flow straight through to a strategy's numeric default-coalesce
+    // as a silent 0 (e.g. stopatr=0 -> zero-width stops -> every trade
+    // instantly stopped). Misconfiguration here must be loud, not silent.
+    if (eq === -1) {
+      throw new Error(`malformed strategy params: bare key "${pair}" has no value (expected "${pair}=<value>")`);
+    }
     params[pair.slice(0, eq)] = pair.slice(eq + 1);
   }
   return params;

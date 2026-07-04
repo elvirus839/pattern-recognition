@@ -19,6 +19,14 @@ function create(params = {}) {
   const fast = Number(params.fast ?? 20);
   const slow = Number(params.slow ?? 50);
   const stopatr = Number(params.stopatr ?? 2);
+  // Loud validation: an explicit-but-empty/garbage param value (e.g.
+  // `?stopatr=` or a non-numeric value) coalesces past `?? default` (only
+  // nullish short-circuits) and silently becomes NaN/0 - which for stopatr
+  // means a zero-width stop (every trade instantly stopped out). Fail fast
+  // instead of producing that silently-broken backtest.
+  if (!(fast > 0)) throw new Error(`ema_trend: fast must be > 0, got ${params.fast}`);
+  if (!(slow > 0)) throw new Error(`ema_trend: slow must be > 0, got ${params.slow}`);
+  if (!(stopatr > 0)) throw new Error(`ema_trend: stopatr must be > 0, got ${params.stopatr}`);
   const gate = params.gate || null;
   return {
     scan(w, meta, asset, ctx) {

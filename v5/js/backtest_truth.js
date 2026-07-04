@@ -13,6 +13,7 @@ const { splitMetrics, equityDD, bootstrapPF, basicMetrics } = require('./truth/m
 const { loadAsset, filterEnd } = require('./truth/load.js');
 const { loadRegimeCSV, regimeLookup } = require('./truth/regimes.js');
 const { getEngine, parseBracket } = require('./truth/engines.js');
+const { parseArg } = require('./truth/cli.js');
 
 // ATR14 anchored at absolute bar index `idx` (used for ctx.atr, independent
 // of any strategy's own internal ATR calc over its windowed slice).
@@ -130,10 +131,7 @@ function runAsset(asset, opts) {
 }
 
 function main() {
-  const arg = (n, d) => {
-    const hit = process.argv.find(a => a.startsWith(`--${n}=`));
-    return hit ? hit.split('=')[1] : d;
-  };
+  const arg = (n, d) => parseArg(process.argv, n, d);
   const opts = {
     datadir: arg('datadir'), out: arg('out', 'truth_report/run'),
     window: Number(arg('window', '0')), validity: Number(arg('validity', '12')),

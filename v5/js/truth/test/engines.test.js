@@ -251,3 +251,25 @@ test('getStrategyEngine rejects a strategy module name that fails /^[a-z0-9_]+$/
   assert.throws(() => getEngine('strategy:foo-bar'), msg, 'hyphen not allowed');
   assert.throws(() => getEngine('strategy:foo bar'), msg, 'space not allowed');
 });
+
+// ─── parseStrategyParams (via getEngine): bare-key params must throw ───────
+// Regression for the Critical bug chain: the old file-local `arg()` CLI
+// helpers truncated any `--engine=` value containing its own '=' at the
+// FIRST inner '=' (`'--engine=strategy:ema_trend?stopatr=2&gate=trend'.split('=')[1]`
+// === `'strategy:ema_trend?stopatr'`), producing a bare `stopatr` key with no
+// value. The old parser silently mapped a bare key to `''`, which then
+// flowed through a strategy's `Number(params.stopatr ?? 2)` default-coalesce
+// as `Number('') === 0` (`''` is not nullish) - a silent zero-width stop.
+// Misconfiguration must be loud: a bare key (no '=' at all) in the params
+// string now throws immediately at getEngine() time.
+test('getEngine("strategy:ema_trend?stopatr") throws on a bare key with no value (the truncation-bug shape)', () => {
+  assert.throws(() => getEngine('strategy:ema_trend?stopatr'), /malformed strategy params/);
+});
+
+test('getEngine("strategy:ema_trend") with no query string at all still works (defaults apply, no throw)', () => {
+  assert.doesNotThrow(() => getEngine('strategy:ema_trend'));
+});
+
+test('getEngine("strategy:donchian?period=20&stopatr") throws on a trailing bare key among valid pairs', () => {
+  assert.throws(() => getEngine('strategy:donchian?period=20&stopatr'), /malformed strategy params/);
+});
