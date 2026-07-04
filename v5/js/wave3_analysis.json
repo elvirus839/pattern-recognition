@@ -1,0 +1,1798 @@
+{
+  "modeA": {
+    "crypto": {
+      "pooledNet": 1.1166505286140518,
+      "n": 856,
+      "foldsAbove": 4,
+      "counted": 5,
+      "excluded": 0,
+      "verdict": "PASS",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 99,
+          "net": 1.3912943953757806
+        },
+        {
+          "fold": "F2",
+          "n": 314,
+          "net": 1.030942383557315
+        },
+        {
+          "fold": "F3",
+          "n": 155,
+          "net": 1.4869633164228444
+        },
+        {
+          "fold": "F4",
+          "n": 188,
+          "net": 0.8912534164892407
+        },
+        {
+          "fold": "F5",
+          "n": 100,
+          "net": 1.0730376469118144
+        }
+      ]
+    },
+    "fxmetals": {
+      "pooledNet": 1.0238535039311407,
+      "n": 340,
+      "foldsAbove": 2,
+      "counted": 5,
+      "excluded": 0,
+      "verdict": "FAIL",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 95,
+          "net": 1.0239152101220337
+        },
+        {
+          "fold": "F2",
+          "n": 78,
+          "net": 1.430845710978564
+        },
+        {
+          "fold": "F3",
+          "n": 65,
+          "net": 0.8825062211082261
+        },
+        {
+          "fold": "F4",
+          "n": 80,
+          "net": 0.8301004279873553
+        },
+        {
+          "fold": "F5",
+          "n": 22,
+          "net": 0.8871080417556536
+        }
+      ]
+    },
+    "indices": {
+      "pooledNet": 1.1375123662484292,
+      "n": 477,
+      "foldsAbove": 4,
+      "counted": 5,
+      "excluded": 0,
+      "verdict": "PASS",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 120,
+          "net": 1.1251729659792178
+        },
+        {
+          "fold": "F2",
+          "n": 122,
+          "net": 1.157929125503018
+        },
+        {
+          "fold": "F3",
+          "n": 91,
+          "net": 1.1268694177782546
+        },
+        {
+          "fold": "F4",
+          "n": 98,
+          "net": 1.4373962710709414
+        },
+        {
+          "fold": "F5",
+          "n": 46,
+          "net": 0.6554818467852666
+        }
+      ]
+    },
+    "stocks": {
+      "pooledNet": 1.2094724030084532,
+      "n": 361,
+      "foldsAbove": 3,
+      "counted": 5,
+      "excluded": 0,
+      "verdict": "PASS",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 100,
+          "net": 1.1330447100768775
+        },
+        {
+          "fold": "F2",
+          "n": 78,
+          "net": 1.4693824749409514
+        },
+        {
+          "fold": "F3",
+          "n": 72,
+          "net": 1.8693915181315297
+        },
+        {
+          "fold": "F4",
+          "n": 74,
+          "net": 0.7267409203342438
+        },
+        {
+          "fold": "F5",
+          "n": 37,
+          "net": 0.7409750608986864
+        }
+      ]
+    }
+  },
+  "modeB": {
+    "crypto": {
+      "pooledNet": 1.2379761735581731,
+      "n": 422,
+      "foldsAbove": 3,
+      "counted": 5,
+      "excluded": 0,
+      "verdict": "PASS",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 82,
+          "net": 1.2032496092220137
+        },
+        {
+          "fold": "F2",
+          "n": 109,
+          "net": 1.5338718252832202
+        },
+        {
+          "fold": "F3",
+          "n": 98,
+          "net": 1.4936117652771372
+        },
+        {
+          "fold": "F4",
+          "n": 82,
+          "net": 0.9955222885339907
+        },
+        {
+          "fold": "F5",
+          "n": 51,
+          "net": 0.7066151825127746
+        }
+      ]
+    },
+    "fxmetals": {
+      "pooledNet": 1.1126683629271665,
+      "n": 154,
+      "foldsAbove": 3,
+      "counted": 5,
+      "excluded": 0,
+      "verdict": "PASS",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 57,
+          "net": 0.43067477674503374
+        },
+        {
+          "fold": "F2",
+          "n": 27,
+          "net": 2.3061861612896957
+        },
+        {
+          "fold": "F3",
+          "n": 35,
+          "net": 1.327914568063838
+        },
+        {
+          "fold": "F4",
+          "n": 24,
+          "net": 0.7854013099340468
+        },
+        {
+          "fold": "F5",
+          "n": 11,
+          "net": 3.462668370858323
+        }
+      ]
+    },
+    "indices": {
+      "pooledNet": 0.9584988892841222,
+      "n": 680,
+      "foldsAbove": 2,
+      "counted": 5,
+      "excluded": 0,
+      "verdict": "FAIL",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 182,
+          "net": 1.1521485853616968
+        },
+        {
+          "fold": "F2",
+          "n": 177,
+          "net": 0.9282802851782843
+        },
+        {
+          "fold": "F3",
+          "n": 241,
+          "net": 0.8824312746261698
+        },
+        {
+          "fold": "F4",
+          "n": 67,
+          "net": 0.7028152390766447
+        },
+        {
+          "fold": "F5",
+          "n": 13,
+          "net": 1.6116906144909817
+        }
+      ]
+    },
+    "stocks": {
+      "pooledNet": 1.0359942000935518,
+      "n": 184,
+      "foldsAbove": 3,
+      "counted": 5,
+      "excluded": 0,
+      "verdict": "PASS",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 41,
+          "net": 1.5724925777208745
+        },
+        {
+          "fold": "F2",
+          "n": 55,
+          "net": 0.9541745999818142
+        },
+        {
+          "fold": "F3",
+          "n": 28,
+          "net": 1.131581631612232
+        },
+        {
+          "fold": "F4",
+          "n": 29,
+          "net": 0.2420361174820192
+        },
+        {
+          "fold": "F5",
+          "n": 31,
+          "net": 1.2972230033064103
+        }
+      ]
+    }
+  },
+  "arm2": {
+    "config": "ema20_50-H1-trail-volexp",
+    "assets": [
+      "DAX40",
+      "FTSE100",
+      "STOXX50",
+      "CAC40"
+    ],
+    "perFold": [
+      {
+        "fold": "F1",
+        "n": 79,
+        "net": 0.9223868800632281
+      },
+      {
+        "fold": "F2",
+        "n": 79,
+        "net": 0.804820932110199
+      },
+      {
+        "fold": "F3",
+        "n": 83,
+        "net": 0.8304655510720914
+      },
+      {
+        "fold": "F4",
+        "n": 90,
+        "net": 0.9484229458628917
+      },
+      {
+        "fold": "F5",
+        "n": 40,
+        "net": 1.2969550706033377
+      }
+    ],
+    "foldsAbove": 1,
+    "stable": false,
+    "pooledNet": 0.9245916892010884,
+    "n": 371
+  },
+  "selections": {
+    "A": {
+      "BTCUSDT": {
+        "F1": {
+          "slug": "ema50_200-H4-trail-none",
+          "trainNet": 2.2675068422814024,
+          "trainN": 37,
+          "oosN": 5,
+          "oosNet": 17.93046153846154
+        },
+        "F2": {
+          "slug": "ema50_200-H4-trail-none",
+          "trainNet": 3.043816229782488,
+          "trainN": 42,
+          "oosN": 6,
+          "oosNet": 0.8469748096994428
+        },
+        "F3": {
+          "slug": "ema50_200-H4-trail-none",
+          "trainNet": 2.8242440880034523,
+          "trainN": 48,
+          "oosN": 7,
+          "oosNet": 3.5841599267511066
+        },
+        "F4": {
+          "slug": "ema50_200-H4-trail-volexp",
+          "trainNet": 3.3216928281543034,
+          "trainN": 33,
+          "oosN": 4,
+          "oosNet": 0.47901304594441296
+        },
+        "F5": {
+          "slug": "ema50_200-H4-trail-volexp",
+          "trainNet": 3.0000641762708233,
+          "trainN": 37,
+          "oosN": 0,
+          "oosNet": null
+        }
+      },
+      "ETHUSDT": {
+        "F1": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.8483429358049908,
+          "trainN": 143,
+          "oosN": 19,
+          "oosNet": 2.304058966808449
+        },
+        "F2": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.8988929539609571,
+          "trainN": 162,
+          "oosN": 18,
+          "oosNet": 1.0290564178780464
+        },
+        "F3": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.8051814990923687,
+          "trainN": 180,
+          "oosN": 22,
+          "oosNet": 1.1948913447378924
+        },
+        "F4": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.7346261917187467,
+          "trainN": 202,
+          "oosN": 16,
+          "oosNet": 1.6364312763051225
+        },
+        "F5": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.7280619899529115,
+          "trainN": 218,
+          "oosN": 11,
+          "oosNet": 0.3026491527589051
+        }
+      },
+      "SOLUSDT": {
+        "F1": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 2.6542888771496536,
+          "trainN": 59,
+          "oosN": 9,
+          "oosNet": 0.5257579778411728
+        },
+        "F2": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 2.295305336358118,
+          "trainN": 68,
+          "oosN": 10,
+          "oosNet": 2.601859290715023
+        },
+        "F3": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 2.3286049828452886,
+          "trainN": 78,
+          "oosN": 7,
+          "oosNet": 3.8153876082093188
+        },
+        "F4": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 2.4347798906688833,
+          "trainN": 85,
+          "oosN": 9,
+          "oosNet": 0.5144608823137412
+        },
+        "F5": {
+          "slug": "ema50_200-H4-trail-volexp",
+          "trainNet": 2.2210582657898756,
+          "trainN": 30,
+          "oosN": 2,
+          "oosNet": 0
+        }
+      },
+      "WIFUSDT": {
+        "F2": {
+          "slug": "ema10_40-H1-333-none",
+          "trainNet": 1.2657143540264262,
+          "trainN": 65,
+          "oosN": 105,
+          "oosNet": 0.7600630478170095
+        },
+        "F3": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.2510309189413023,
+          "trainN": 34,
+          "oosN": 21,
+          "oosNet": 1.9778419286884603
+        },
+        "F4": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.4925155176634932,
+          "trainN": 55,
+          "oosN": 16,
+          "oosNet": 0.9952911816674863
+        },
+        "F5": {
+          "slug": "ema50_200-H1-333-volexp",
+          "trainNet": 1.8677608929237117,
+          "trainN": 44,
+          "oosN": 7,
+          "oosNet": 1.1235369126239458
+        }
+      },
+      "JUPUSDT": {
+        "F2": {
+          "slug": "ema10_40-H1-222-none",
+          "trainNet": 1.0142090381534892,
+          "trainN": 87,
+          "oosN": 98,
+          "oosNet": 1.0382564695460241
+        },
+        "F3": {
+          "slug": "ema20_50-H1-222-volexp",
+          "trainNet": 1.6461186414368763,
+          "trainN": 36,
+          "oosN": 22,
+          "oosNet": 1.455714251764538
+        },
+        "F4": {
+          "slug": "ema10_40-H4-222-none",
+          "trainNet": 1.7186436777400906,
+          "trainN": 71,
+          "oosN": 34,
+          "oosNet": 0.6725911530560328
+        },
+        "F5": {
+          "slug": "ema50_200-H1-333-none",
+          "trainNet": 1.385844071597847,
+          "trainN": 88,
+          "oosN": 16,
+          "oosNet": 1.2133688544441754
+        }
+      },
+      "BNBUSDT": {
+        "F1": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 1.5571530239369349,
+          "trainN": 48,
+          "oosN": 3,
+          "oosNet": 1.7320501518268194
+        },
+        "F2": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 1.5685735850022067,
+          "trainN": 51,
+          "oosN": 6,
+          "oosNet": 0.2647226714870136
+        },
+        "F3": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.455800321943938,
+          "trainN": 57,
+          "oosN": 4,
+          "oosNet": 8.42101248927448
+        },
+        "F4": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.6407444535577222,
+          "trainN": 61,
+          "oosN": 5,
+          "oosNet": 0.7165843670962302
+        },
+        "F5": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.5528573359325428,
+          "trainN": 66,
+          "oosN": 4,
+          "oosNet": 2.791680548284232
+        }
+      },
+      "XRPUSDT": {
+        "F1": {
+          "slug": "ema50_200-H4-trail-volexp",
+          "trainNet": 1.5904558334722372,
+          "trainN": 30,
+          "oosN": 4,
+          "oosNet": 0
+        },
+        "F2": {
+          "slug": "ema10_40-H4-333-volexp",
+          "trainNet": 1.4403897026888306,
+          "trainN": 76,
+          "oosN": 7,
+          "oosNet": 2.8445778876722008
+        },
+        "F3": {
+          "slug": "ema10_40-H4-333-volexp",
+          "trainNet": 1.5217164080560783,
+          "trainN": 83,
+          "oosN": 8,
+          "oosNet": 1.7329780820319336
+        },
+        "F4": {
+          "slug": "ema10_40-H4-333-volexp",
+          "trainNet": 1.5401561704294693,
+          "trainN": 91,
+          "oosN": 8,
+          "oosNet": 3.859824102988974
+        },
+        "F5": {
+          "slug": "ema10_40-H4-333-volexp",
+          "trainNet": 1.6574775738861083,
+          "trainN": 99,
+          "oosN": 6,
+          "oosNet": 1.4271437859705738
+        }
+      },
+      "ADAUSDT": {
+        "F1": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 3.2725067955792104,
+          "trainN": 41,
+          "oosN": 7,
+          "oosNet": 1.1088522840299848
+        },
+        "F2": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 2.877050706773317,
+          "trainN": 48,
+          "oosN": 9,
+          "oosNet": 4.46777818050018
+        },
+        "F3": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 3.1236901358849365,
+          "trainN": 57,
+          "oosN": 7,
+          "oosNet": 0.8867833218715775
+        },
+        "F4": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 2.8368530723957948,
+          "trainN": 64,
+          "oosN": 3,
+          "oosNet": 3.9128594786957773
+        },
+        "F5": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 2.8721914238332142,
+          "trainN": 67,
+          "oosN": 6,
+          "oosNet": 0
+        }
+      },
+      "DOGEUSDT": {
+        "F1": {
+          "slug": "ema50_200-H4-333-none",
+          "trainNet": 1.8246583190113759,
+          "trainN": 36,
+          "oosN": 5,
+          "oosNet": 0.7513107660982439
+        },
+        "F2": {
+          "slug": "ema50_200-H4-333-none",
+          "trainNet": 1.6619784594494509,
+          "trainN": 41,
+          "oosN": 4,
+          "oosNet": 2.8538852578068266
+        },
+        "F3": {
+          "slug": "ema50_200-H4-333-none",
+          "trainNet": 1.7499383679842224,
+          "trainN": 45,
+          "oosN": 5,
+          "oosNet": 0
+        },
+        "F4": {
+          "slug": "ema50_200-H4-333-none",
+          "trainNet": 1.476038502338589,
+          "trainN": 50,
+          "oosN": 8,
+          "oosNet": 1.2956141185424794
+        },
+        "F5": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 1.4938600441389698,
+          "trainN": 312,
+          "oosN": 14,
+          "oosNet": 1.1587614876950598
+        }
+      },
+      "AVAXUSDT": {
+        "F1": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 2.5201998788612956,
+          "trainN": 30,
+          "oosN": 3,
+          "oosNet": 0
+        },
+        "F2": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 2.122676883363347,
+          "trainN": 33,
+          "oosN": 6,
+          "oosNet": 1.4497556207233624
+        },
+        "F3": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 2.0064615787185724,
+          "trainN": 39,
+          "oosN": 6,
+          "oosNet": 1.4494987682626406
+        },
+        "F4": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.9243032618785476,
+          "trainN": 45,
+          "oosN": 6,
+          "oosNet": 0
+        },
+        "F5": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.5743326180447001,
+          "trainN": 51,
+          "oosN": 4,
+          "oosNet": 0.9538005859437881
+        }
+      },
+      "LINKUSDT": {
+        "F1": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.5258219333583243,
+          "trainN": 149,
+          "oosN": 18,
+          "oosNet": 0.8951394880644233
+        },
+        "F2": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.4632465055668376,
+          "trainN": 167,
+          "oosN": 16,
+          "oosNet": 0.7278276113577911
+        },
+        "F3": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.4123619699255572,
+          "trainN": 183,
+          "oosN": 21,
+          "oosNet": 1.4911871435977189
+        },
+        "F4": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.4187914507729884,
+          "trainN": 204,
+          "oosN": 18,
+          "oosNet": 0.7104324348249459
+        },
+        "F5": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.3591969238949992,
+          "trainN": 222,
+          "oosN": 13,
+          "oosNet": 1.2802527036639622
+        }
+      },
+      "LTCUSDT": {
+        "F1": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 1.7173780604554172,
+          "trainN": 45,
+          "oosN": 6,
+          "oosNet": 0.3794427848564287
+        },
+        "F2": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 1.5216993300877955,
+          "trainN": 51,
+          "oosN": 10,
+          "oosNet": 0.3199398732109012
+        },
+        "F3": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 1.299065058467141,
+          "trainN": 61,
+          "oosN": 6,
+          "oosNet": 1.2342309626236105
+        },
+        "F4": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 1.29389324033737,
+          "trainN": 67,
+          "oosN": 7,
+          "oosNet": 0.2528182218004213
+        },
+        "F5": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 1.2024733416536912,
+          "trainN": 74,
+          "oosN": 4,
+          "oosNet": 0
+        }
+      },
+      "DOTUSDT": {
+        "F1": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.6602631750624557,
+          "trainN": 41,
+          "oosN": 8,
+          "oosNet": 1.7325079685920861
+        },
+        "F2": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.6721755934354363,
+          "trainN": 49,
+          "oosN": 9,
+          "oosNet": 1.4345715764949525
+        },
+        "F3": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.6328926004488469,
+          "trainN": 58,
+          "oosN": 7,
+          "oosNet": 2.165789601910052
+        },
+        "F4": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.6856129170653642,
+          "trainN": 65,
+          "oosN": 7,
+          "oosNet": 0.7576321812327865
+        },
+        "F5": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.58304087674804,
+          "trainN": 72,
+          "oosN": 3,
+          "oosNet": 1.438992492128845
+        }
+      },
+      "NEARUSDT": {
+        "F1": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 2.4191805397316646,
+          "trainN": 43,
+          "oosN": 7,
+          "oosNet": 0.6539722423980683
+        },
+        "F2": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 2.1049554633800307,
+          "trainN": 50,
+          "oosN": 4,
+          "oosNet": 0.9690654509931618
+        },
+        "F3": {
+          "slug": "ema50_200-H4-trail-none",
+          "trainNet": 2.02819631685611,
+          "trainN": 37,
+          "oosN": 4,
+          "oosNet": 0.5196170391693891
+        },
+        "F4": {
+          "slug": "ema50_200-H4-trail-none",
+          "trainNet": 1.8298929842388783,
+          "trainN": 41,
+          "oosN": 8,
+          "oosNet": 0.5195545395570109
+        },
+        "F5": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.7917438917632127,
+          "trainN": 68,
+          "oosN": 1,
+          "oosNet": 0
+        }
+      },
+      "ATOMUSDT": {
+        "F1": {
+          "slug": "ema50_200-H4-333-none",
+          "trainNet": 1.499468484242121,
+          "trainN": 49,
+          "oosN": 5,
+          "oosNet": 1.8987556923866333
+        },
+        "F2": {
+          "slug": "ema50_200-H4-333-none",
+          "trainNet": 1.534937981095202,
+          "trainN": 54,
+          "oosN": 6,
+          "oosNet": 1.0542220728721616
+        },
+        "F3": {
+          "slug": "ema50_200-H4-333-none",
+          "trainNet": 1.4839361929694106,
+          "trainN": 60,
+          "oosN": 8,
+          "oosNet": 0
+        },
+        "F4": {
+          "slug": "ema20_50-H1-333-volexp",
+          "trainNet": 1.3398947809445316,
+          "trainN": 312,
+          "oosN": 39,
+          "oosNet": 0.9357518657432891
+        },
+        "F5": {
+          "slug": "ema20_50-H1-333-volexp",
+          "trainNet": 1.2889177824342932,
+          "trainN": 351,
+          "oosN": 9,
+          "oosNet": 3.630142424693564
+        }
+      },
+      "GBPJPY": {
+        "F1": {
+          "slug": "ema10_40-H4-333-volexp",
+          "trainNet": 1.6258439515853298,
+          "trainN": 34,
+          "oosN": 12,
+          "oosNet": 0.9566460936323951
+        },
+        "F2": {
+          "slug": "ema10_40-H4-333-volexp",
+          "trainNet": 1.4265952099680816,
+          "trainN": 46,
+          "oosN": 6,
+          "oosNet": 5.810914943425674
+        },
+        "F3": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 2.328954291535594,
+          "trainN": 32,
+          "oosN": 8,
+          "oosNet": 0.4147834472349168
+        },
+        "F4": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.7815488775294055,
+          "trainN": 40,
+          "oosN": 6,
+          "oosNet": 0.7219812440933434
+        },
+        "F5": {
+          "slug": "ema50_200-H4-222-none",
+          "trainNet": 2.0437199821800185,
+          "trainN": 33,
+          "oosN": 2,
+          "oosNet": 0
+        }
+      },
+      "USDJPY": {
+        "F1": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 1.4041655556879273,
+          "trainN": 76,
+          "oosN": 14,
+          "oosNet": 1.8681666132062507
+        },
+        "F2": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 1.4699069152173734,
+          "trainN": 90,
+          "oosN": 16,
+          "oosNet": 1.6164097914777875
+        },
+        "F3": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.5416335546940687,
+          "trainN": 66,
+          "oosN": 14,
+          "oosNet": 0.6023726349846434
+        },
+        "F4": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 1.4003707584233338,
+          "trainN": 127,
+          "oosN": 26,
+          "oosNet": 0.9191385752633782
+        },
+        "F5": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 1.3272478142656121,
+          "trainN": 153,
+          "oosN": 10,
+          "oosNet": 0.9256512612271585
+        }
+      },
+      "EURUSD": {
+        "F1": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 1.5790757888269626,
+          "trainN": 40,
+          "oosN": 13,
+          "oosNet": 1.0120758897659605
+        },
+        "F2": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 1.4426352972540653,
+          "trainN": 53,
+          "oosN": 9,
+          "oosNet": 1.0067268706229267
+        },
+        "F3": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 1.3649148940831122,
+          "trainN": 62,
+          "oosN": 8,
+          "oosNet": 2.123514422983408
+        },
+        "F4": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 1.4585300633936864,
+          "trainN": 70,
+          "oosN": 9,
+          "oosNet": 0.8736525785188057
+        },
+        "F5": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.4008877175948404,
+          "trainN": 52,
+          "oosN": 2,
+          "oosNet": 2.9135390056985653
+        }
+      },
+      "GBPUSD": {
+        "F1": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 1.4750164697333097,
+          "trainN": 96,
+          "oosN": 30,
+          "oosNet": 0.7065706782833353
+        },
+        "F2": {
+          "slug": "ema20_50-H1-222-volexp",
+          "trainNet": 1.2886084493739514,
+          "trainN": 126,
+          "oosN": 23,
+          "oosNet": 1.1725573543357928
+        },
+        "F3": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 1.3309904858612398,
+          "trainN": 149,
+          "oosN": 23,
+          "oosNet": 0.9817152926027587
+        },
+        "F4": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 1.282073891274945,
+          "trainN": 172,
+          "oosN": 24,
+          "oosNet": 1.2267035906175296
+        },
+        "F5": {
+          "slug": "ema10_40-H4-222-volexp",
+          "trainNet": 1.3001935279742065,
+          "trainN": 84,
+          "oosN": 5,
+          "oosNet": 0
+        }
+      },
+      "XAUUSD": {
+        "F1": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.4756460339293904,
+          "trainN": 44,
+          "oosN": 15,
+          "oosNet": 1.4825889776200334
+        },
+        "F2": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 1.5026562819850466,
+          "trainN": 84,
+          "oosN": 19,
+          "oosNet": 1.0182102217579796
+        },
+        "F3": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 1.5709922056035388,
+          "trainN": 30,
+          "oosN": 5,
+          "oosNet": 0.889493781928892
+        },
+        "F4": {
+          "slug": "ema50_200-H1-trail-none",
+          "trainNet": 1.4593396348803604,
+          "trainN": 105,
+          "oosN": 12,
+          "oosNet": 0.3189044730117238
+        },
+        "F5": {
+          "slug": "ema50_200-H4-222-none",
+          "trainNet": 1.5518006547835574,
+          "trainN": 30,
+          "oosN": 1,
+          "oosNet": 99
+        }
+      },
+      "XAGUSD": {
+        "F1": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 1.9018723566564577,
+          "trainN": 33,
+          "oosN": 11,
+          "oosNet": 0.542692921990585
+        },
+        "F2": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 1.8347161624108907,
+          "trainN": 31,
+          "oosN": 5,
+          "oosNet": 1.5447040060043156
+        },
+        "F3": {
+          "slug": "ema20_50-H4-trail-volexp",
+          "trainNet": 1.802020202020202,
+          "trainN": 36,
+          "oosN": 7,
+          "oosNet": 0.4438622446882834
+        },
+        "F4": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.8208967733941674,
+          "trainN": 43,
+          "oosN": 3,
+          "oosNet": 0
+        },
+        "F5": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.6369309898606035,
+          "trainN": 46,
+          "oosN": 2,
+          "oosNet": 2.9889221556886225
+        }
+      },
+      "SPX500": {
+        "F1": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 2.4781373524977157,
+          "trainN": 36,
+          "oosN": 11,
+          "oosNet": 1.6151434419571784
+        },
+        "F2": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 2.2504639252576766,
+          "trainN": 47,
+          "oosN": 20,
+          "oosNet": 1.0762204325682398
+        },
+        "F3": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 1.891614884651096,
+          "trainN": 67,
+          "oosN": 8,
+          "oosNet": 3.2738115731746307
+        },
+        "F4": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 2.0408216901565486,
+          "trainN": 75,
+          "oosN": 12,
+          "oosNet": 0.5207566219265947
+        },
+        "F5": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 1.8102576575480978,
+          "trainN": 87,
+          "oosN": 8,
+          "oosNet": 0.006052689675472809
+        }
+      },
+      "NAS100": {
+        "F1": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 2.1286881054711797,
+          "trainN": 40,
+          "oosN": 17,
+          "oosNet": 1.7934356562280809
+        },
+        "F2": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 2.025188596030328,
+          "trainN": 57,
+          "oosN": 15,
+          "oosNet": 0.9487038877654774
+        },
+        "F3": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 1.7905404395834266,
+          "trainN": 72,
+          "oosN": 12,
+          "oosNet": 0.5777517838343667
+        },
+        "F4": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 1.57766521849823,
+          "trainN": 84,
+          "oosN": 13,
+          "oosNet": 0.7392667631452002
+        },
+        "F5": {
+          "slug": "ema20_50-H4-222-volexp",
+          "trainNet": 1.526973336701651,
+          "trainN": 54,
+          "oosN": 8,
+          "oosNet": 0.2797712933753943
+        }
+      },
+      "US30": {
+        "F1": {
+          "slug": "ema50_200-H1-222-volexp",
+          "trainNet": 2.28872799643139,
+          "trainN": 31,
+          "oosN": 18,
+          "oosNet": 0.706380066116184
+        },
+        "F2": {
+          "slug": "ema50_200-H1-trail-volexp",
+          "trainNet": 1.591672923349942,
+          "trainN": 49,
+          "oosN": 6,
+          "oosNet": 12.283366658335414
+        },
+        "F3": {
+          "slug": "ema50_200-H1-trail-volexp",
+          "trainNet": 2.145383530081806,
+          "trainN": 55,
+          "oosN": 9,
+          "oosNet": 0.7263569140496362
+        },
+        "F4": {
+          "slug": "ema50_200-H1-trail-volexp",
+          "trainNet": 1.8931431764361542,
+          "trainN": 64,
+          "oosN": 9,
+          "oosNet": 0.5961748707635411
+        },
+        "F5": {
+          "slug": "ema50_200-H1-trail-volexp",
+          "trainNet": 1.6795689890847014,
+          "trainN": 73,
+          "oosN": 3,
+          "oosNet": 0.6810542398777691
+        }
+      },
+      "DAX40": {
+        "F1": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 1.1930956090536793,
+          "trainN": 69,
+          "oosN": 22,
+          "oosNet": 1.8558918948641814
+        },
+        "F2": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.443320673324894,
+          "trainN": 62,
+          "oosN": 17,
+          "oosNet": 1.1407288430650266
+        },
+        "F3": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.3840169797912591,
+          "trainN": 79,
+          "oosN": 9,
+          "oosNet": 3.741561364029773
+        },
+        "F4": {
+          "slug": "ema50_200-H4-333-none",
+          "trainNet": 2.100340985600417,
+          "trainN": 31,
+          "oosN": 6,
+          "oosNet": 2.8877355736481882
+        },
+        "F5": {
+          "slug": "ema50_200-H4-333-none",
+          "trainNet": 2.2132455197882805,
+          "trainN": 37,
+          "oosN": 3,
+          "oosNet": 1.4686947120110088
+        }
+      },
+      "FTSE100": {
+        "F1": {
+          "slug": "ema20_50-H4-333-none",
+          "trainNet": 1.3563944492501123,
+          "trainN": 47,
+          "oosN": 14,
+          "oosNet": 0.7831802803286612
+        },
+        "F2": {
+          "slug": "ema50_200-H1-trail-none",
+          "trainNet": 1.23063911625509,
+          "trainN": 78,
+          "oosN": 28,
+          "oosNet": 0.817565220489343
+        },
+        "F3": {
+          "slug": "ema50_200-H1-trail-none",
+          "trainNet": 1.1057065081966988,
+          "trainN": 106,
+          "oosN": 12,
+          "oosNet": 1.03890337118367
+        },
+        "F4": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.207885434234868,
+          "trainN": 93,
+          "oosN": 12,
+          "oosNet": 1.788503067905255
+        },
+        "F5": {
+          "slug": "ema10_40-H4-222-volexp",
+          "trainNet": 1.280430653339755,
+          "trainN": 60,
+          "oosN": 4,
+          "oosNet": 0.6418993327719117
+        }
+      },
+      "NIK225": {
+        "F1": {
+          "slug": "ema50_200-H1-222-volexp",
+          "trainNet": 1.4236008827634161,
+          "trainN": 35,
+          "oosN": 10,
+          "oosNet": 0.810810438424867
+        },
+        "F2": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 1.9669847467968276,
+          "trainN": 37,
+          "oosN": 6,
+          "oosNet": 1.1523608670181604
+        },
+        "F3": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 1.8265522116744095,
+          "trainN": 43,
+          "oosN": 4,
+          "oosNet": 0.5897133882999608
+        },
+        "F4": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 1.6906268652423109,
+          "trainN": 47,
+          "oosN": 12,
+          "oosNet": 1.9408854553558164
+        },
+        "F5": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 1.7393927463059895,
+          "trainN": 59,
+          "oosN": 7,
+          "oosNet": 0.21043363778490906
+        }
+      },
+      "STOXX50": {
+        "F1": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 2.033322455639404,
+          "trainN": 43,
+          "oosN": 14,
+          "oosNet": 0.8255161173487867
+        },
+        "F2": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 1.6848896809134335,
+          "trainN": 57,
+          "oosN": 14,
+          "oosNet": 0.7634293160087358
+        },
+        "F3": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 1.4634705109321664,
+          "trainN": 71,
+          "oosN": 21,
+          "oosNet": 0.8436057255614373
+        },
+        "F4": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 1.3020896700529554,
+          "trainN": 92,
+          "oosN": 17,
+          "oosNet": 2.4656910859284378
+        },
+        "F5": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 1.4340768180819192,
+          "trainN": 109,
+          "oosN": 10,
+          "oosNet": 1.2644012330348142
+        }
+      },
+      "CAC40": {
+        "F1": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 1.7929079892512012,
+          "trainN": 48,
+          "oosN": 14,
+          "oosNet": 0.6842331883996792
+        },
+        "F2": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 1.4861363216924686,
+          "trainN": 62,
+          "oosN": 16,
+          "oosNet": 0.8685672259962455
+        },
+        "F3": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 1.3660413361711252,
+          "trainN": 78,
+          "oosN": 16,
+          "oosNet": 0.6020252057987908
+        },
+        "F4": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 1.2219234680322837,
+          "trainN": 94,
+          "oosN": 17,
+          "oosNet": 1.3718812161111507
+        },
+        "F5": {
+          "slug": "ema50_200-H4-trail-none",
+          "trainNet": 1.2566246025238486,
+          "trainN": 31,
+          "oosN": 3,
+          "oosNet": 3.5859203362307768
+        }
+      },
+      "AAPL": {
+        "F1": {
+          "slug": "ema10_40-H1-trail-none",
+          "trainNet": 1.6451046773627422,
+          "trainN": 77,
+          "oosN": 21,
+          "oosNet": 0.788712913859825
+        },
+        "F2": {
+          "slug": "ema10_40-H1-333-none",
+          "trainNet": 1.5534637816760606,
+          "trainN": 98,
+          "oosN": 19,
+          "oosNet": 1.380869933094123
+        },
+        "F3": {
+          "slug": "ema10_40-H1-333-none",
+          "trainNet": 1.5256251003028987,
+          "trainN": 117,
+          "oosN": 19,
+          "oosNet": 1.8190726098213739
+        },
+        "F4": {
+          "slug": "ema10_40-H1-333-none",
+          "trainNet": 1.5627760572676042,
+          "trainN": 136,
+          "oosN": 19,
+          "oosNet": 1.1632069132448466
+        },
+        "F5": {
+          "slug": "ema10_40-H1-333-none",
+          "trainNet": 1.50982945302993,
+          "trainN": 155,
+          "oosN": 7,
+          "oosNet": 1.5054822479589902
+        }
+      },
+      "MSFT": {
+        "F1": {
+          "slug": "ema10_40-H1-222-volexp",
+          "trainNet": 1.5380667087863007,
+          "trainN": 40,
+          "oosN": 17,
+          "oosNet": 0.9919597305146964
+        },
+        "F2": {
+          "slug": "ema10_40-H1-333-volexp",
+          "trainNet": 1.4073615542117037,
+          "trainN": 57,
+          "oosN": 11,
+          "oosNet": 1.5885285424356757
+        },
+        "F3": {
+          "slug": "ema10_40-H1-333-volexp",
+          "trainNet": 1.4355150750577852,
+          "trainN": 68,
+          "oosN": 12,
+          "oosNet": 2.5342314699395914
+        },
+        "F4": {
+          "slug": "ema10_40-H1-trail-volexp",
+          "trainNet": 1.5708984798770795,
+          "trainN": 80,
+          "oosN": 12,
+          "oosNet": 1.249024571854058
+        },
+        "F5": {
+          "slug": "ema10_40-H1-333-volexp",
+          "trainNet": 1.6128915895757563,
+          "trainN": 92,
+          "oosN": 5,
+          "oosNet": 0.7055110172339302
+        }
+      },
+      "NVDA": {
+        "F1": {
+          "slug": "ema20_50-H1-333-none",
+          "trainNet": 1.6453864550961663,
+          "trainN": 54,
+          "oosN": 9,
+          "oosNet": 2.9035954456070505
+        },
+        "F2": {
+          "slug": "ema10_40-H1-333-volexp",
+          "trainNet": 1.9858043883805632,
+          "trainN": 38,
+          "oosN": 8,
+          "oosNet": 0.41526169490578424
+        },
+        "F3": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 2.6299949035110677,
+          "trainN": 33,
+          "oosN": 8,
+          "oosNet": 1.4345848582056957
+        },
+        "F4": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 2.3856645513837473,
+          "trainN": 33,
+          "oosN": 5,
+          "oosNet": 0.03295011018771739
+        },
+        "F5": {
+          "slug": "ema20_50-H4-trail-none",
+          "trainNet": 1.981418710851783,
+          "trainN": 38,
+          "oosN": 6,
+          "oosNet": 0
+        }
+      },
+      "TSLA": {
+        "F1": {
+          "slug": "ema20_50-H1-trail-none",
+          "trainNet": 1.5478991899081933,
+          "trainN": 50,
+          "oosN": 20,
+          "oosNet": 0.633122796140582
+        },
+        "F2": {
+          "slug": "ema10_40-H1-trail-volexp",
+          "trainNet": 1.6822014679704451,
+          "trainN": 33,
+          "oosN": 10,
+          "oosNet": 2.255504763234114
+        },
+        "F3": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 2.8040686135525945,
+          "trainN": 31,
+          "oosN": 8,
+          "oosNet": 1.0394877475271576
+        },
+        "F4": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 2.332457320335101,
+          "trainN": 39,
+          "oosN": 7,
+          "oosNet": 0.6617752414832382
+        },
+        "F5": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 2.042232788883262,
+          "trainN": 46,
+          "oosN": 1,
+          "oosNet": 0
+        }
+      },
+      "AMZN": {
+        "F1": {
+          "slug": "ema10_40-H1-trail-volexp",
+          "trainNet": 1.5906021671006576,
+          "trainN": 40,
+          "oosN": 12,
+          "oosNet": 1.9537436074240073
+        },
+        "F2": {
+          "slug": "ema10_40-H1-trail-volexp",
+          "trainNet": 1.654308044864687,
+          "trainN": 52,
+          "oosN": 11,
+          "oosNet": 0.002107037505267594
+        },
+        "F3": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 2.040680643576364,
+          "trainN": 31,
+          "oosN": 4,
+          "oosNet": 6.4237552372600595
+        },
+        "F4": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 2.303662044290624,
+          "trainN": 35,
+          "oosN": 8,
+          "oosNet": 0.2955985505096527
+        },
+        "F5": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 1.8694699895986537,
+          "trainN": 43,
+          "oosN": 7,
+          "oosNet": 0.5426729843273418
+        }
+      },
+      "META": {
+        "F1": {
+          "slug": "ema10_40-H1-trail-none",
+          "trainNet": 1.582647744138911,
+          "trainN": 82,
+          "oosN": 16,
+          "oosNet": 1.0318222919458335
+        },
+        "F2": {
+          "slug": "ema10_40-H1-trail-none",
+          "trainNet": 1.49739403739569,
+          "trainN": 98,
+          "oosN": 17,
+          "oosNet": 4.637700793497193
+        },
+        "F3": {
+          "slug": "ema10_40-H1-trail-none",
+          "trainNet": 1.7490635658481881,
+          "trainN": 115,
+          "oosN": 14,
+          "oosNet": 2.219461754811669
+        },
+        "F4": {
+          "slug": "ema10_40-H1-trail-none",
+          "trainNet": 1.7966316493903924,
+          "trainN": 129,
+          "oosN": 23,
+          "oosNet": 0.4345341239185638
+        },
+        "F5": {
+          "slug": "ema10_40-H1-trail-none",
+          "trainNet": 1.549856957918458,
+          "trainN": 152,
+          "oosN": 10,
+          "oosNet": 1.181478664976764
+        }
+      },
+      "GOOG": {
+        "F1": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 2.4968132951730437,
+          "trainN": 30,
+          "oosN": 5,
+          "oosNet": 2.2687611863973407
+        },
+        "F2": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 2.466981349008918,
+          "trainN": 35,
+          "oosN": 2,
+          "oosNet": 1.6789544235924931
+        },
+        "F3": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 2.4431465721711136,
+          "trainN": 37,
+          "oosN": 7,
+          "oosNet": 1.164133974259575
+        },
+        "F4": {
+          "slug": "ema50_200-H1-trail-none",
+          "trainNet": 3.5854172009279734,
+          "trainN": 31,
+          "oosN": 0,
+          "oosNet": null
+        },
+        "F5": {
+          "slug": "ema50_200-H1-trail-none",
+          "trainNet": 3.5854172009279734,
+          "trainN": 31,
+          "oosN": 1,
+          "oosNet": 99
+        }
+      }
+    },
+    "B": {
+      "crypto": {
+        "F1": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.5057455229831742,
+          "trainN": 565,
+          "oosN": 82,
+          "oosNet": 1.2032496092220137
+        },
+        "F2": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.464854275137871,
+          "trainN": 647,
+          "oosN": 109,
+          "oosNet": 1.5338718252832202
+        },
+        "F3": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.4749748517090433,
+          "trainN": 756,
+          "oosN": 98,
+          "oosNet": 1.4936117652771372
+        },
+        "F4": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.4771443287751762,
+          "trainN": 854,
+          "oosN": 82,
+          "oosNet": 0.9955222885339907
+        },
+        "F5": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.4310021765753964,
+          "trainN": 936,
+          "oosN": 51,
+          "oosNet": 0.7066151825127746
+        }
+      },
+      "fxmetals": {
+        "F1": {
+          "slug": "ema10_40-H4-trail-volexp",
+          "trainNet": 1.3305428067251217,
+          "trainN": 211,
+          "oosN": 57,
+          "oosNet": 0.43067477674503374
+        },
+        "F2": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.306985341640598,
+          "trainN": 186,
+          "oosN": 27,
+          "oosNet": 2.3061861612896957
+        },
+        "F3": {
+          "slug": "ema20_50-H4-333-volexp",
+          "trainNet": 1.4119630062869712,
+          "trainN": 213,
+          "oosN": 35,
+          "oosNet": 1.327914568063838
+        },
+        "F4": {
+          "slug": "ema50_200-H4-222-none",
+          "trainNet": 1.5192672756837047,
+          "trainN": 158,
+          "oosN": 24,
+          "oosNet": 0.7854013099340468
+        },
+        "F5": {
+          "slug": "ema50_200-H4-333-none",
+          "trainNet": 1.4158322781611594,
+          "trainN": 182,
+          "oosN": 11,
+          "oosNet": 3.462668370858323
+        }
+      },
+      "indices": {
+        "F1": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 1.218652041093401,
+          "trainN": 631,
+          "oosN": 182,
+          "oosNet": 1.1521485853616968
+        },
+        "F2": {
+          "slug": "ema20_50-H1-trail-volexp",
+          "trainNet": 1.2032761594745676,
+          "trainN": 813,
+          "oosN": 177,
+          "oosNet": 0.9282802851782843
+        },
+        "F3": {
+          "slug": "ema10_40-H1-trail-volexp",
+          "trainNet": 1.1592634817535583,
+          "trainN": 1322,
+          "oosN": 241,
+          "oosNet": 0.8824312746261698
+        },
+        "F4": {
+          "slug": "ema50_200-H1-trail-volexp",
+          "trainNet": 1.1658819442918449,
+          "trainN": 409,
+          "oosN": 67,
+          "oosNet": 0.7028152390766447
+        },
+        "F5": {
+          "slug": "ema50_200-H4-333-none",
+          "trainNet": 1.1571363812617834,
+          "trainN": 246,
+          "oosN": 13,
+          "oosNet": 1.6116906144909817
+        }
+      },
+      "stocks": {
+        "F1": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 1.7509162842703356,
+          "trainN": 158,
+          "oosN": 41,
+          "oosNet": 1.5724925777208745
+        },
+        "F2": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 1.7125281645337525,
+          "trainN": 199,
+          "oosN": 55,
+          "oosNet": 0.9541745999818142
+        },
+        "F3": {
+          "slug": "ema50_200-H1-trail-none",
+          "trainNet": 1.7048435907808421,
+          "trainN": 162,
+          "oosN": 28,
+          "oosNet": 1.131581631612232
+        },
+        "F4": {
+          "slug": "ema50_200-H1-trail-none",
+          "trainNet": 1.6089792848059852,
+          "trainN": 190,
+          "oosN": 29,
+          "oosNet": 0.2420361174820192
+        },
+        "F5": {
+          "slug": "ema10_40-H4-trail-none",
+          "trainNet": 1.4294276052516102,
+          "trainN": 346,
+          "oosN": 31,
+          "oosNet": 1.2972230033064103
+        }
+      }
+    }
+  }
+}
