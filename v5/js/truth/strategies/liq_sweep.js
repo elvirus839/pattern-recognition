@@ -76,6 +76,14 @@ function create(params = {}) {
   if (!(pivot > 0)) throw new Error(`liq_sweep: pivot must be > 0, got ${params.pivot}`);
   if (!(look > 0)) throw new Error(`liq_sweep: look must be > 0, got ${params.look}`);
   const gate = params.gate || null;
+  // Independent param (orthogonal to `gate`), default null (no filter).
+  // Loud validation: an unrecognized value must throw, not be silently
+  // ignored - see ema_trend.js's other params for why silent misconfiguration
+  // is unacceptable here.
+  const range = params.range ?? null;
+  if (range !== null && range !== 'H4' && range !== 'D' && range !== 'W' && range !== 'M') {
+    throw new Error(`liq_sweep: range must be 'H4', 'D', 'W' or 'M', got ${JSON.stringify(params.range)}`);
+  }
   return {
     scan(w, meta, asset, ctx) {
       const i = w.length - 2;                 // signal bar (last closed)
@@ -100,6 +108,18 @@ function create(params = {}) {
       if (!dir) return null;
 
       if (gate === 'kz' && !inKillZone(c)) return null;
+
+      if (range) {
+        // Premium/discount range context (wave-6): the prior COMPLETED
+        // period's high-low range, supplied by the harness via ctx.ranges
+        // (truth/ranges.js). No completed prior period (series start) ->
+        // suppress rather than fire ungated.
+        const r = ctx.ranges?.[range];
+        if (!r) return null;
+        const mid = (r.high + r.low) / 2;
+        if (dir === 'BUY' && !(c.close < mid)) return null;
+        if (dir === 'SELL' && !(c.close > mid)) return null;
+      }
 
       const a = atr14(w, i);
       if (!(a > 0)) return null;

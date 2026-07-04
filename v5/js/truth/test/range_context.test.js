@@ -10,6 +10,9 @@ const os = require('os');
 const { buildRangeLookup } = require('../ranges.js');
 const emaTrend = require('../strategies/ema_trend.js');
 const fvgFill = require('../strategies/fvg_fill.js');
+const liqSweep = require('../strategies/liq_sweep.js');
+const obRetest = require('../strategies/ob_retest.js');
+const donchian = require('../strategies/donchian.js');
 const { runAsset } = require('../../backtest_truth.js');
 
 const DAY = 86400;
@@ -308,6 +311,135 @@ test('fvg_fill range=D: no completed prior period (ctx.ranges.D missing) suppres
   const w = bars.slice(0, 92);
   const gated = fvgFill.create({ range: 'D' });
   assert.strictEqual(gated.scan(w, META, ASSET, { ranges: {} }), null);
+});
+
+// ═══════════════════════════════════════════════════════════════════════
+// liq_sweep: range param validation + BUY discount/premium gating
+// ═══════════════════════════════════════════════════════════════════════
+test('liq_sweep.create throws on an unrecognized range value', () => {
+  assert.throws(() => liqSweep.create({ range: 'X' }), /range must be 'H4', 'D', 'W' or 'M'/);
+});
+
+test('liq_sweep.create throws on range=\'\' (explicitly empty)', () => {
+  assert.throws(() => liqSweep.create({ range: '' }), /range must be 'H4', 'D', 'W' or 'M'/);
+});
+
+// liq_sweep fixture: pivot low at bar 75 (low=99.0), signal bar 95 sweeps
+// below and reclaims. Mirrors ict_primitives.test.js buildLiqSweepBuy().
+function buildLiqSweepBuy() {
+  const bars = baseline(97, 100.2, 100.7, 99.7, 100.2);
+  bars[75] = bar(100.2, 100.7, 99.0, 100.2);  // pivot low
+  bars[95] = bar(100.0, 100.2, 98.5, 99.5);   // signal bar: sweeps below & reclaims
+  return stamp(bars);
+}
+
+test('liq_sweep range=D: BUY fires when close is in discount, suppressed when in premium', () => {
+  const bars = buildLiqSweepBuy();
+  const i = 95; // signal bar index (from the fixture)
+  const w = bars.slice(0, i + 2);
+  const closeAtFire = w[i].close; // 99.5
+
+  const gated = liqSweep.create({ pivot: 10, look: 50, range: 'D' });
+  const discount = { high: closeAtFire + 20, low: closeAtFire - 1 }; // mid = close+9.5 -> close < mid
+  const sigDiscount = gated.scan(w, META, ASSET, { ranges: { D: discount } });
+  assert.ok(sigDiscount, 'liq_sweep BUY must fire when close sits in discount');
+  assert.strictEqual(sigDiscount[0].dir, 'BUY');
+
+  const premium = { high: closeAtFire - 1, low: closeAtFire - 20 }; // mid = close-10.5 -> close > mid
+  const sigPremium = gated.scan(w, META, ASSET, { ranges: { D: premium } });
+  assert.strictEqual(sigPremium, null, 'liq_sweep BUY must be suppressed once close sits in premium');
+});
+
+// ═══════════════════════════════════════════════════════════════════════
+// ob_retest: range param validation + BUY discount/premium gating
+// ═══════════════════════════════════════════════════════════════════════
+test('ob_retest.create throws on an unrecognized range value', () => {
+  assert.throws(() => obRetest.create({ range: 'X' }), /range must be 'H4', 'D', 'W' or 'M'/);
+});
+
+test('ob_retest.create throws on range=\'\' (explicitly empty)', () => {
+  assert.throws(() => obRetest.create({ range: '' }), /range must be 'H4', 'D', 'W' or 'M'/);
+});
+
+// ob_retest fixture: OB at bar 60, bullish displacement at bar 70, signal bar
+// 90 retests and reclaims. Mirrors ict_primitives.test.js buildObRetestBuy().
+function buildObRetestBuy() {
+  const bars = baseline(92, 100.2, 100.7, 99.7, 100.2);
+  bars[60] = bar(100.5, 100.6, 99.9, 100.0); // OB: bearish body
+  bars[70] = bar(100.2, 105.3, 100.1, 105.2); // displacement: bullish, |body|=5 >> 1.5*ATR
+  for (let k = 71; k <= 89; k++) bars[k] = bar(103, 103.5, 102.5, 103); // above the zone, no touch
+  bars[90] = bar(103, 103.2, 100.0, 101.0); // signal: touch + reclaim
+  return stamp(bars);
+}
+
+test('ob_retest range=D: BUY fires when close is in discount, suppressed when in premium', () => {
+  const bars = buildObRetestBuy();
+  const i = 90; // signal bar index (from the fixture)
+  const w = bars.slice(0, i + 2);
+  const closeAtFire = w[i].close; // 101.0
+
+  const gated = obRetest.create({ disp: 1.5, expiry: 60, range: 'D' });
+  const discount = { high: closeAtFire + 20, low: closeAtFire - 1 }; // mid = close+9.5 -> close < mid
+  const sigDiscount = gated.scan(w, META, ASSET, { ranges: { D: discount } });
+  assert.ok(sigDiscount, 'ob_retest BUY must fire when close sits in discount');
+  assert.strictEqual(sigDiscount[0].dir, 'BUY');
+
+  const premium = { high: closeAtFire - 1, low: closeAtFire - 20 }; // mid = close-10.5 -> close > mid
+  const sigPremium = gated.scan(w, META, ASSET, { ranges: { D: premium } });
+  assert.strictEqual(sigPremium, null, 'ob_retest BUY must be suppressed once close sits in premium');
+});
+
+// ═══════════════════════════════════════════════════════════════════════
+// donchian: range param validation + BUY discount/premium gating
+// ═══════════════════════════════════════════════════════════════════════
+test('donchian.create throws on an unrecognized range value', () => {
+  assert.throws(() => donchian.create({ range: 'X' }), /range must be 'H4', 'D', 'W' or 'M'/);
+});
+
+test('donchian.create throws on range=\'\' (explicitly empty)', () => {
+  assert.throws(() => donchian.create({ range: '' }), /range must be 'H4', 'D', 'W' or 'M'/);
+});
+
+// donchian fixture: flat at 100 for 60 bars, then ramp up 15 bars of 5 each.
+// Period=20 means prior 20 bars' high=100.1, so the ramp breaks out. Fires on
+// bar 75 or so (first bar in ramp that closes above prior 20 high).
+function buildDonchianBuy() {
+  const prices = [];
+  for (let k = 0; k < 60; k++) prices.push(100);
+  for (let k = 1; k <= 15; k++) prices.push(100 + k * 5);
+  return makeCandles(prices);
+}
+
+test('donchian range=D: BUY fires when close is in discount, suppressed when in premium', () => {
+  const candles = buildDonchianBuy();
+  const ungated = donchian.create({ period: 20, stopatr: 2 }); // no range param
+
+  // Scan ungated version to find where the BUY fires
+  let fireIdx = -1;
+  let closeAtFire = null;
+  for (let i = 35; i < candles.length - 1; i++) {
+    const w = candles.slice(0, i + 2);
+    const sigs = ungated.scan(w, META, ASSET, { ranges: {} });
+    if (sigs && sigs.length) {
+      fireIdx = i;
+      closeAtFire = w[i].close;
+      break;
+    }
+  }
+
+  assert.ok(fireIdx >= 0, 'donchian should fire at least once in the ramp');
+  const w = candles.slice(0, fireIdx + 2);
+
+  // Now test the gated version with range filter
+  const gated = donchian.create({ period: 20, stopatr: 2, range: 'D' });
+  const discount = { high: closeAtFire + 20, low: closeAtFire - 1 }; // mid = close+9.5 -> close < mid
+  const sigDiscount = gated.scan(w, META, ASSET, { ranges: { D: discount } });
+  assert.ok(sigDiscount, 'donchian BUY must fire when close sits in discount');
+  assert.strictEqual(sigDiscount[0].dir, 'BUY');
+
+  const premium = { high: closeAtFire - 1, low: closeAtFire - 20 }; // mid = close-10.5 -> close > mid
+  const sigPremium = gated.scan(w, META, ASSET, { ranges: { D: premium } });
+  assert.strictEqual(sigPremium, null, 'donchian BUY must be suppressed once close sits in premium');
 });
 
 // ═══════════════════════════════════════════════════════════════════════
