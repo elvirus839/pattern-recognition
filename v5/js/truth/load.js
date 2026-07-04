@@ -54,9 +54,9 @@ function loadAsset(dataDir, asset, opts = {}) {
     return fs.existsSync(fp) ? loadCSV(fp, { dropWeekends }) : null;
   };
   const tf = opts.tf || 'M5';
-  const bars = read(tf);
-  if (tf === 'M5') return { bars, m5: bars, h1: read('H1') };
-  return { bars, m5: null, h1: null };
+  if (tf === 'M5') { const bars = read('M5'); return { bars, m5: bars, h1: read('H1') }; }
+  if (tf === 'H4') { const h1 = read('H1'); return { bars: h1 ? resampleH4(h1) : null, m5: null, h1: null }; }
+  return { bars: read(tf), m5: null, h1: null };
 }
 
 // filterEnd(bars, endDate) — drops bars at/after the UTC calendar date
@@ -68,4 +68,38 @@ function filterEnd(bars, endDate) {
   return bars.filter(b => b.time < endUtc);
 }
 
-module.exports = { loadCSV, loadAsset, filterEnd };
+// resampleH4(h1bars) — UTC-aligned 4h buckets (bucket = floor(time/14400)).
+// Input must be time-sorted (loadCSV output is). Partial buckets (session
+// edges, gaps) aggregate whatever H1 bars exist; bucket `time` is the
+// bucket start even when the first hour is missing.
+function resampleH4(h1bars) {
+  const out = [];
+  let cur = null;
+  for (const b of h1bars) {
+    const bucket = Math.floor(b.time / 14400) * 14400;
+    if (!cur || cur.time !== bucket) {
+      if (cur) out.push(cur);
+      const d = new Date(bucket * 1000);
+      cur = { time: bucket, open: b.open, high: b.high, low: b.low,
+        close: b.close, volume: b.volume,
+        hour: d.getUTCHours(), minute: 0, dow: d.getUTCDay() };
+    } else {
+      if (b.high > cur.high) cur.high = b.high;
+      if (b.low < cur.low) cur.low = b.low;
+      cur.close = b.close;
+      cur.volume += b.volume;
+    }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+// filterStart(bars, startDate) — keeps bars at/after the UTC calendar date.
+// Mirror of filterEnd; passthrough on falsy.
+function filterStart(bars, startDate) {
+  if (!bars || !startDate) return bars;
+  const s = Date.parse(`${startDate}T00:00:00Z`) / 1000;
+  return bars.filter(b => b.time >= s);
+}
+
+module.exports = { loadCSV, loadAsset, filterEnd, filterStart, resampleH4 };
