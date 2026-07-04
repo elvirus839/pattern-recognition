@@ -14,10 +14,12 @@ Prior evidence cuts both ways and is declared: HTF context gates have universall
 - New independent strategy param `range=D|W|M` (orthogonal to `gate`) in `ema_trend` and `fvg_fill`: after direction is determined, BUY requires close < mid(prior range), SELL requires close > mid. Bars with no completed prior period (series start) → signal suppressed. Loud validation of the param value.
 - No other parameter changes. No new selection. The candidates stay EXACTLY as frozen; wave 6 only measures the filtered variants beside them.
 
-## Grid (6 runs + existing baselines)
+## Grid (8 runs + existing baselines)
 
-1. Crypto candidate `strategy:ema_trend?fast=20&slow=50&stopatr=2&gate=volexp` H4 3,3,3 × `range` ∈ {D, W, M} — 15 crypto assets.
-2. Stocks candidate `strategy:fvg_fill` M15 trail × `range` ∈ {D, W, M} — 7 US stocks.
+> **Amendment (2026-07-05, pre-run):** the user proposed a TF ladder — the range period should sit one step above the entry TF (M5→H1, M15→H4, H1→D, H4→W, D→M). Added `range=H4` (prior completed UTC 4-hour bucket) so the ladder cell exists for the M15 candidate. The user-predicted "ladder cells" are marked below; the other cells measure whether the ladder beats its neighbors.
+
+1. Crypto candidate `strategy:ema_trend?fast=20&slow=50&stopatr=2&gate=volexp` H4 3,3,3 × `range` ∈ {D, **W (ladder)**, M} — 15 crypto assets.
+2. Stocks candidate `strategy:fvg_fill` M15 trail × `range` ∈ {**H4 (ladder)**, D, W, M} — 7 US stocks.
 Baselines = the ungated candidate runs already archived (wave-2 `ema20_50-H4-333-volexp`, wave-5 `fvg_fill-M15-trail-none`). Flags identical (`--window=512 --maxbars=240 --end=2026-03-31`, conservative costs).
 
 ## Judgment (pre-registered)
