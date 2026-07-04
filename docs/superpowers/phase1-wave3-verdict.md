@@ -40,4 +40,11 @@ Per the user's directive (per-asset/per-class strategies allowed; profitable str
 - **Everything else stays research.** fx-metals and indices have NO surviving strategy — the bot should not trade them yet (abstention is a position).
 - **Phase 2 (platform build) is now justified**: the paper-trading engine is the genuine next confirmation step — 3-month holdout confirmation is too thin to fund; live-paper forward data is the only way to grow the sample without contaminating anything.
 
+## Final-review caveats (2026-07-04, `.superpowers/sdd/final-review-w2w3.md` — Ready, 0 Critical / 4 Important)
+
+1. **Gap-through stops are booked at the stop price** (ladder and trail alike) — optimistic through opening gaps. Matched nulls share the bias where covered, but absolute PFs are inflated, most for A:stocks' 8 null-uncovered H4 trades. **Phase 2 requirement: the paper engine must fill gapped stops at the market open price, not the stop price.**
+2. The holdout coverage amendment was eligibility-expanding in form (committed with the unseal, though the freeze-committed judge yields identical verdicts); an exhaustive flip-trace found no defensible parameterization that turns any refuted/inconclusive cell into CONFIRMED.
+3. The wave-3 walk-forward is weak-form pre-registration (its 3-of-5 fold rule was outcome-decisive and written after wave-2 results were known); the sealed holdout was the sole strong gate — it held, and it is now spent.
+4. Trust ordering: **B:crypto > A:stocks**. A:stocks additionally rests on the coverage threshold, the gap-optimistic uncovered trades, and one 9.8R GOOG trade — paper-trade it with correspondingly smaller size/expectations.
+
 Result archives: `docs/superpowers/phase0-results/wave3/` (analysis JSONs, holdout runs' summaries, null logs, verdict JSON).
