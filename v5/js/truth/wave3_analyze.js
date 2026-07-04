@@ -16,7 +16,8 @@ const CLASSES = {
   indices: ['SPX500','NAS100','US30','DAX40','FTSE100','NIK225','STOXX50','CAC40'],
   stocks: ['AAPL','MSFT','NVDA','TSLA','AMZN','META','GOOG'],
 };
-const SLUG_RE = /^ema\d+_\d+-(H\d)-(\w+)-(none|volexp)$/;
+// tf group accepts H1/H4 (wave 2/3) and M15 (wave 4+ reuse of this fold engine).
+const SLUG_RE = /^ema\d+_\d+-(H\d|M15)-(\w+)-(none|volexp)$/;
 const ts = s => Date.parse(`${s}T00:00:00Z`) / 1000;
 const FOLDS = [
   { name: 'F1', trainEnd: ts('2024-01-01'), oosEnd: ts('2024-07-01') },
@@ -139,7 +140,9 @@ function main() {
   }
 
   // ---------- Arm 2: EU-index stability (fixed config, contaminated folds) ----------
-  {
+  // Only meaningful when analyzing the wave-2 archive; skipped when the fixed
+  // config isn't in --dir (e.g. wave-4 M15 reuse of this fold engine).
+  if (runs[ARM2.slug]) {
     const perFold = FOLDS.map(fold => {
       const tr = ARM2.assets.flatMap(a => (runs[ARM2.slug][a] || [])
         .filter(t => t.fillTime >= fold.trainEnd && t.fillTime < fold.oosEnd));
@@ -161,8 +164,10 @@ function main() {
     }
   }
   const a2 = analysis.arm2;
-  console.log(`arm2 ${a2.config} EU4: pooled ${a2.pooledNet?.toFixed(3)} n=${a2.n} stable=${a2.stable} ` +
-    a2.perFold.map(f => `${f.fold}:${f.net === null ? '-' : f.net.toFixed(2)}(${f.n})`).join(' '));
+  if (a2.config) {
+    console.log(`arm2 ${a2.config} EU4: pooled ${a2.pooledNet?.toFixed(3)} n=${a2.n} stable=${a2.stable} ` +
+      a2.perFold.map(f => `${f.fold}:${f.net === null ? '-' : f.net.toFixed(2)}(${f.n})`).join(' '));
+  }
   console.log(`report -> ${outFile}`);
 }
 
