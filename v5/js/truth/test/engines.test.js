@@ -2,10 +2,13 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
+const fs = require('fs');
 const path = require('path');
 const { getEngine } = require('../engines.js');
 const { loadAsset } = require('../load.js');
 const { ASSETS } = require('../assets.js');
+const v9Legacy = require('../../engine_v9.js');
+const v6f = require('../../engine_v6f.js');
 
 const FROZEN = path.join(__dirname, '..', '..', '..', 'data_pipeline', 'data');
 
@@ -90,3 +93,100 @@ test('determinism: v4 produces an identical signal sequence over the frozen XAGU
     assert.ok(r1.length > 0, 'v4 should generate at least one signal over the frozen XAGUSD window');
     assert.deepStrictEqual(r1, r2);
   });
+
+// ─── v9f: closed-bar volume-profile fixture (Task 2) ─────────────────────────
+// Builds a synthetic 152-bar M5 window, hand-tuned so that engine_v9's
+// scanV9 actually reaches a filled signal (bar 150 = idx = candles.length-2,
+// the signal bar): asset category 'forex' (uncategorized symbol name),
+// meta.type 'prop' (kill-zone gating active, hour pinned inside a forex kill
+// zone), low-ADX flat tail -> regime 'ranging', a Wyckoff accumulation setup
+// (declining into a low-volume base) satisfies the imbalance gate (v9's own
+// detectImbalances always reports everything filled - a known quirk, not in
+// scope here - so wyckoffConfirm is the only route through that gate), and a
+// two-level volume shelf tuned so the range-reversion risk/reward lands
+// in-range. Bar index 151 (= idx + 1, the still-forming/next bar present in
+// the window only for downstream fill simulation, never meant to inform the
+// signal at idx) carries an extreme high/volume spike.
+function makeV9LookaheadFixture() {
+  const T0 = Date.UTC(2026, 0, 5, 8, 0) / 1000; // Monday 08:00 UTC (forex kill zone)
+  const BAR = 300;
+  const AMP = 0.3;
+  const N = 152;
+
+  const priceFn = i => {
+    if (i < 50) return 130;
+    if (i < 111) { const t = (i - 50) / (111 - 50); return 130 - t * (130 - 100.5); }
+    if (i < 122) return 100.5;
+    return 99.8;
+  };
+  const volFn = i => {
+    if (i >= 131 && i <= 150) return 1000;
+    if (i >= 122 && i <= 130) return 1000;
+    if (i >= 111 && i <= 121) return 5000;
+    if (i < 50) return 200;
+    return 500;
+  };
+
+  const candles = [];
+  for (let i = 0; i < N; i++) {
+    const time = T0 + i * BAR;
+    const price = priceFn(i);
+    candles.push({
+      time, open: price, high: price + AMP, low: price - AMP, close: price,
+      volume: volFn(i), hour: 8, minute: 0, dow: new Date(time * 1000).getUTCDay(),
+    });
+  }
+  // Bar idx+1 (151): the still-forming/next bar. Only calculateVolumeProfile's
+  // buggy `candles.slice(-lookback)` (legacy) can see it; every other v9
+  // indicator is correctly bounded at idx=150 and cannot. Give it an extreme
+  // high/volume spike, far outside the rest of the window's price range.
+  candles[N - 1] = { ...candles[N - 1], open: 200, high: 205, low: 195, close: 200, volume: 5_000_000 };
+  return candles;
+}
+
+const V9_META = { type: 'prop', minGrade: 'A' };
+const V9_ASSET = 'TESTUSD'; // uncategorized -> getAssetCategoryV9 default 'forex'
+
+test('v9f closed-bar fix: legacy engine_v9 and v9f produce different output on the same lookahead-spiked window', () => {
+  const w = makeV9LookaheadFixture();
+
+  const legacySw = new v6f.SwingTracker();
+  const legacyZo = new v6f.ZoneTracker();
+  const legacySigs = v9Legacy.scanV9(w, V9_META.type, V9_META.minGrade, legacySw, legacyZo, V9_ASSET, []);
+
+  const eng = getEngine('v9f');
+  const st = eng.createState(V9_ASSET, V9_META);
+  const fixedSigs = eng.scan(st, w, V9_META, V9_ASSET, []);
+
+  // Legacy's volume profile leaks bar idx+1's extreme spike (via
+  // `candles.slice(-lookback)` over the full array), which inflates val/vah
+  // far past the real range and produces a nonsensical inverted stop (SL on
+  // the wrong side of entry) -> the risk/entry sanity check rejects it, so
+  // legacy emits no signal at all here. v9f, blind to bar idx+1 by
+  // construction, sees the same well-formed setup we tuned and fires.
+  assert.notDeepStrictEqual(fixedSigs, legacySigs, 'v9f must differ from legacy engine_v9 on the lookahead-spiked window');
+  assert.strictEqual(legacySigs.length, 0, 'legacy engine_v9 should fail its risk sanity check once the future bar corrupts the profile');
+  assert.strictEqual(fixedSigs.length, 1, 'v9f should still fire since it never sees bar idx+1');
+  assert.strictEqual(fixedSigs[0].dir, 'BUY');
+  assert.ok(fixedSigs[0].sl < fixedSigs[0].entry, 'fixed signal must have a sane (below-entry) BUY stop');
+});
+
+test('v9f is deterministic: two fresh states scanning the same window produce identical output', () => {
+  const w = makeV9LookaheadFixture();
+  const eng = getEngine('v9f');
+
+  const st1 = eng.createState(V9_ASSET, V9_META);
+  const sigs1 = eng.scan(st1, w, V9_META, V9_ASSET, []);
+
+  const st2 = eng.createState(V9_ASSET, V9_META);
+  const sigs2 = eng.scan(st2, w, V9_META, V9_ASSET, []);
+
+  assert.strictEqual(sigs1.length, 1, 'fixture should reliably produce exactly one v9f signal');
+  assert.deepStrictEqual(sigs1, sigs2);
+});
+
+test('v9f source: the volume-profile call site is anchored at idx (no lookahead)', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', '..', 'engine_v9f.js'), 'utf8');
+  assert.match(src, /calculateVolumeProfile\(candles\.slice\(0,\s*idx\s*\+\s*1\),\s*vpLookback,\s*150\)/,
+    'engine_v9f.js must call calculateVolumeProfile on a window sliced to idx + 1, not the full candles array');
+});
