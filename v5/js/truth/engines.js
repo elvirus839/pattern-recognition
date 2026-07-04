@@ -106,6 +106,7 @@ function getEngine(name) {
 // three finite numbers required; no silent fallback to a default on
 // malformed input (a caller that wants the default simply omits the value).
 function parseBracket(input) {
+  if (input === 'trail') return 'trail';
   const parts = (Array.isArray(input) ? input : String(input).split(',')).map(Number);
   if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) {
     throw new Error('invalid --bracket, expected three comma-separated numbers');

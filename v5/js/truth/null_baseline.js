@@ -5,13 +5,13 @@
 // BE + conservative intrabar). If v6's gross PF matches this floor, its
 // signals carry ~zero information; below it, negative information.
 // Usage: node truth/null_baseline.js --datadir=<dir> --assets=<a[,a...]>
-//   [--n=2000] [--seed=42] [--tf=M5] [--stopatr=1.0] [--bracket=1,1.5,2]
-//   [--end=YYYY-MM-DD]
+//   [--n=2000] [--seed=42] [--tf=M5] [--stopatr=1.0] [--bracket=1,1.5,2|trail]
+//   [--maxbars=80] [--end=YYYY-MM-DD] [--start=YYYY-MM-DD]
 const { ASSETS } = require('./assets.js');
 const { loadCosts, roundTripCostR } = require('./costs.js');
 const { simulateExits } = require('./exits.js');
 const { basicMetrics, mulberry32 } = require('./metrics2.js');
-const { loadAsset, filterEnd } = require('./load.js');
+const { loadAsset, filterEnd, filterStart } = require('./load.js');
 const { parseBracket } = require('./engines.js');
 const { parseArg } = require('./cli.js');
 
@@ -23,7 +23,8 @@ const datadir = arg('datadir');
 const assetsArg = arg('assets');
 if (!datadir || !assetsArg) {
   console.error('usage: node truth/null_baseline.js --datadir=<dir> --assets=<a[,a...]> ' +
-    '[--n=2000] [--seed=42] [--tf=M5] [--stopatr=1.0] [--bracket=1,1.5,2] [--end=YYYY-MM-DD]');
+    '[--n=2000] [--seed=42] [--tf=M5] [--stopatr=1.0] [--bracket=1,1.5,2|trail] ' +
+    '[--maxbars=80] [--end=YYYY-MM-DD] [--start=YYYY-MM-DD]');
   process.exit(1);
 }
 const N = Number(arg('n', '2000'));
@@ -32,6 +33,8 @@ const TF = arg('tf', 'M5');
 const STOP_ATR = Number(arg('stopatr', '1.0'));
 const BRACKET = parseBracket(arg('bracket', '1,1.5,2'));
 const END = arg('end', null);
+const MAXBARS = Number(arg('maxbars', '80'));
+const START = arg('start', null);
 const COSTS = loadCosts();
 
 function atr14(bars, i) {
@@ -47,7 +50,8 @@ function atr14(bars, i) {
 
 for (const asset of assetsArg.split(',')) {
   const { bars: rawBars } = loadAsset(datadir, asset, { tf: TF });
-  const bars = END ? filterEnd(rawBars, END) : rawBars;
+  const bars0 = END ? filterEnd(rawBars, END) : rawBars;
+  const bars = START ? filterStart(bars0, START) : bars0;
   if (!bars || bars.length < 1000) { console.log(`${asset}: no data`); continue; }
   const rnd = mulberry32(SEED);
   const cost = COSTS[asset];
@@ -63,13 +67,15 @@ for (const asset of assetsArg.split(',')) {
     const sgn = dir === 'BUY' ? 1 : -1;
     const sl = fill - sgn * a * STOP_ATR;           // ATR stop (configurable multiple)
     const risk = sgn * (fill - sl);
-    const trade = {
-      dir, entry: fill, sl,
-      tp1: fill + sgn * BRACKET[0] * risk,
-      tp2: fill + sgn * BRACKET[1] * risk,
-      tp3: fill + sgn * BRACKET[2] * risk,
-    };
-    const ex = simulateExits(trade, bars, fillIdx, { maxBars: 80 });
+    const isTrail = BRACKET === 'trail';
+    const trade = isTrail
+      ? { dir, entry: fill, sl }
+      : { dir, entry: fill, sl,
+          tp1: fill + sgn * BRACKET[0] * risk,
+          tp2: fill + sgn * BRACKET[1] * risk,
+          tp3: fill + sgn * BRACKET[2] * risk };
+    const ex = simulateExits(trade, bars, fillIdx,
+      isTrail ? { maxBars: MAXBARS, trail: { r: 2 } } : { maxBars: MAXBARS });
     const costR = roundTripCostR(cost, fill, risk);
     // basicMetrics() keys its PF/WR calc off the `netR` field (see metrics2.js) — storing
     // the gross result there lets us reuse it unmodified for the gross-PF pass below.

@@ -106,14 +106,19 @@ function runAsset(asset, opts) {
     if (!(risk > 0)) { invalidFills++; continue; }
     // PropTP ladder rebased to actual fill price (what a live EA would do);
     // multiples come from --bracket (default 1,1.5,2 - byte-identical to the
-    // previous hardcoded ladder).
-    const trade = {
-      dir: sig.dir, entry: fill.fillPrice, sl: sig.sl,
-      tp1: fill.fillPrice + sgn * bracket[0] * risk,
-      tp2: fill.fillPrice + sgn * bracket[1] * risk,
-      tp3: fill.fillPrice + sgn * bracket[2] * risk,
-    };
-    const ex = simulateExits(trade, m5, fill.fillBarIdx, { maxBars: opts.maxbars });
+    // previous hardcoded ladder). --bracket=trail switches to the trailing-
+    // stop exit instead (no ladder; see truth/exits.js simulateTrail).
+    const isTrail = bracket === 'trail';
+    const trade = isTrail
+      ? { dir: sig.dir, entry: fill.fillPrice, sl: sig.sl }
+      : {
+          dir: sig.dir, entry: fill.fillPrice, sl: sig.sl,
+          tp1: fill.fillPrice + sgn * bracket[0] * risk,
+          tp2: fill.fillPrice + sgn * bracket[1] * risk,
+          tp3: fill.fillPrice + sgn * bracket[2] * risk,
+        };
+    const ex = simulateExits(trade, m5, fill.fillBarIdx,
+      isTrail ? { maxBars: opts.maxbars, trail: { r: 2 } } : { maxBars: opts.maxbars });
     ambiguity += ex.ambiguity;
     const costR = roundTripCostR(cost, fill.fillPrice, risk);
     trades.push({
