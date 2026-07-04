@@ -1,20 +1,27 @@
 'use strict';
-// Prior-COMPLETED-period (Day / ISO-Week / Month) high-low range lookup, for
-// ICT premium/discount range context. Mirrors truth/regimes.js's shape and
-// no-lookahead discipline exactly: a single O(n) pass groups bars by period
-// key (per period type), then lookup(time) is a bounded (<=5 step) walk-back
-// over those maps - same mechanism as regimeLookup's day walk-back, just
-// generalized to three period types.
+// Prior-COMPLETED-period (4-Hour bucket / Day / ISO-Week / Month) high-low
+// range lookup, for ICT premium/discount range context. Mirrors
+// truth/regimes.js's shape and no-lookahead discipline exactly: a single
+// O(n) pass groups bars by period key (per period type), then lookup(time)
+// is a bounded (<=5 step) walk-back over those maps - same mechanism as
+// regimeLookup's day walk-back, just generalized to four period types.
 //
 // "Prior completed" is strict: for the period CONTAINING `time`, only a
 // period that has already ENDED (at or before that period's own start) can
 // ever be returned - the in-progress period's own bars (even ones that
-// chronologically precede `time` within the same day/week/month) never
-// leak in, because the walk-back always starts at least one full period
-// before the current one.
+// chronologically precede `time` within the same 4h-bucket/day/week/month)
+// never leak in, because the walk-back always starts at least one full
+// period before the current one.
+const H4 = 14400;
 const DAY = 86400;
 const WEEK = 7 * DAY;
 const MAX_WALKBACK = 5;
+
+// Start-of-UTC-4h-bucket containing `t` (same bucket convention as
+// truth/load.js's resampleBars: bucket = floor(time/14400)*14400).
+function h4Key(t) {
+  return Math.floor(t / H4) * H4;
+}
 
 // Start-of-UTC-day containing `t` (unix seconds).
 function dayKey(t) {
@@ -66,20 +73,22 @@ function walkBack(map, curKey, stepFn) {
   return null;
 }
 
-// buildRangeLookup(bars) -> lookup(time) -> { D, W, M }, each either
+// buildRangeLookup(bars) -> lookup(time) -> { H4, D, W, M }, each either
 // { high, low } for the prior completed period, or null if none exists
 // within the walk-back window (e.g. series start). O(n) to build, O(1)
 // (bounded-step) per lookup call.
 function buildRangeLookup(bars) {
+  const h4Map = buildPeriodMap(bars, h4Key);
   const dayMap = buildPeriodMap(bars, dayKey);
   const weekMap = buildPeriodMap(bars, weekKey);
   const monthMap = buildPeriodMap(bars, monthKey);
 
   return time => ({
+    H4: walkBack(h4Map, h4Key(time), (k, back) => k - back * H4),
     D: walkBack(dayMap, dayKey(time), (k, back) => k - back * DAY),
     W: walkBack(weekMap, weekKey(time), (k, back) => k - back * WEEK),
     M: walkBack(monthMap, monthKey(time), (k, back) => monthKeyBack(k, back)),
   });
 }
 
-module.exports = { buildRangeLookup, dayKey, weekKey, monthKey };
+module.exports = { buildRangeLookup, h4Key, dayKey, weekKey, monthKey };

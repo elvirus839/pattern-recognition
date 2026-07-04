@@ -39,8 +39,8 @@ function create(params = {}) {
   // ignored - see ema_trend's other params for why silent misconfiguration
   // is unacceptable here.
   const range = params.range ?? null;
-  if (range !== null && range !== 'D' && range !== 'W' && range !== 'M') {
-    throw new Error(`ema_trend: range must be 'D', 'W' or 'M', got ${JSON.stringify(params.range)}`);
+  if (range !== null && range !== 'H4' && range !== 'D' && range !== 'W' && range !== 'M') {
+    throw new Error(`ema_trend: range must be 'H4', 'D', 'W' or 'M', got ${JSON.stringify(params.range)}`);
   }
   return {
     scan(w, meta, asset, ctx) {

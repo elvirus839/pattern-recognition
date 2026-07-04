@@ -1,6 +1,6 @@
 'use strict';
-// Wave-6 pre-registration: prior-COMPLETED-period (Day/ISO-Week/Month)
-// high-low range context for premium/discount conditioning.
+// Wave-6 pre-registration: prior-COMPLETED-period (4h-bucket/Day/ISO-Week/
+// Month) high-low range context for premium/discount conditioning.
 // docs/superpowers/plans/2026-07-05-phase1-wave6-range-context.md
 const test = require('node:test');
 const assert = require('node:assert');
@@ -83,21 +83,60 @@ test('buildRangeLookup: M resolves the prior calendar month', () => {
   assert.deepStrictEqual(lk(t).M, { high: 200, low: 90 });
 });
 
-test('buildRangeLookup: returns null for D/W/M before any completed period exists', () => {
+test('buildRangeLookup: returns null for H4/D/W/M before any completed period exists', () => {
   const lk = buildRangeLookup(buildFixtureBars());
   // Query at the very first bar (A) - nothing precedes it.
   const t = Date.UTC(2026, 0, 5, 10, 0) / 1000;
   const r = lk(t);
+  assert.strictEqual(r.H4, null);
   assert.strictEqual(r.D, null);
   assert.strictEqual(r.W, null);
   assert.strictEqual(r.M, null);
 });
 
-test('buildRangeLookup: a single lookup(time) call resolves D, W and M independently in one shot', () => {
+// H4 (spec amendment): prior completed UTC 4-hour bucket, same bucket
+// convention as truth/load.js's resampleBars (bucket = floor(time/14400)).
+// M15-granularity fixture spanning three 4h buckets:
+//   bucket 1 [00:00,04:00): 16 M15 bars, high max 110, low min 90
+//   bucket 2 [04:00,08:00): 16 M15 bars with EXTREME highs/lows (200/50)
+//     that would corrupt any assertion below if the in-progress bucket
+//     ever leaked into its own lookups
+//   bucket 3 [08:00,12:00): 2 M15 bars
+test('buildRangeLookup: H4 - middle bucket\'s bars see the first bucket\'s range; the in-progress bucket never leaks', () => {
+  const B0 = Date.UTC(2026, 5, 29, 0, 0) / 1000; // Monday 00:00 UTC, 4h-aligned
+  const M15 = 900;
+  const bars = [];
+  for (let k = 0; k < 16; k++) {           // bucket 1: flat 100, one high spike (110) + one low spike (90)
+    bars.push({ time: B0 + k * M15, open: 100, high: k === 5 ? 110 : 100, low: k === 9 ? 90 : 100, close: 100 });
+  }
+  for (let k = 0; k < 16; k++) {           // bucket 2: extreme values
+    bars.push({ time: B0 + 14400 + k * M15, open: 120, high: 200, low: 50, close: 120 });
+  }
+  bars.push({ time: B0 + 2 * 14400, open: 120, high: 121, low: 119, close: 120 });        // bucket 3
+  bars.push({ time: B0 + 2 * 14400 + M15, open: 120, high: 121, low: 119, close: 120 });
+  const lk = buildRangeLookup(bars);
+
+  // Every query inside bucket 2 - first bar, mid, and the LAST M15 slot
+  // (07:45, after all of bucket 2's own extreme bars chronologically
+  // precede it) - must return bucket 1's range, never bucket 2's own
+  // in-progress 200/50 extremes.
+  for (const off of [0, 8 * M15, 15 * M15]) {
+    assert.deepStrictEqual(lk(B0 + 14400 + off).H4, { high: 110, low: 90 },
+      `query at bucket-2 offset ${off}s must see bucket 1's completed range`);
+  }
+  // Bucket 3 sees bucket 2's (now completed) range.
+  assert.deepStrictEqual(lk(B0 + 2 * 14400).H4, { high: 200, low: 50 });
+  // Inside bucket 1 there is no prior completed bucket at all.
+  assert.strictEqual(lk(B0 + 5 * M15).H4, null);
+});
+
+test('buildRangeLookup: a single lookup(time) call resolves H4, D, W and M independently in one shot', () => {
   const lk = buildRangeLookup(buildFixtureBars());
   const t = Date.UTC(2026, 1, 2, 10, 0) / 1000; // Mon Feb 2 (bar D)
   const r = lk(t);
   assert.deepStrictEqual(r, {
+    H4: null,                    // 5-bucket walk-back (08:00 back to Feb 1
+                                 // 12:00) finds no bars - prior bar is Fri
     D: { high: 120, low: 95 },   // Friday alone
     W: { high: 120, low: 90 },   // Thu+Fri merged (prior ISO week)
     M: { high: 200, low: 90 },   // Jan A+B+C merged (prior month)
@@ -136,14 +175,15 @@ function scanAcross(strat, candles, startI, ctx) {
 }
 
 test('ema_trend.create throws on an unrecognized range value', () => {
-  assert.throws(() => emaTrend.create({ range: 'X' }), /range must be 'D', 'W' or 'M'/);
+  assert.throws(() => emaTrend.create({ range: 'X' }), /range must be 'H4', 'D', 'W' or 'M'/);
 });
 
 test('ema_trend.create throws on range=\'\' (explicitly empty)', () => {
-  assert.throws(() => emaTrend.create({ range: '' }), /range must be 'D', 'W' or 'M'/);
+  assert.throws(() => emaTrend.create({ range: '' }), /range must be 'H4', 'D', 'W' or 'M'/);
 });
 
-test('ema_trend.create accepts D/W/M and the unset (default null) case without throwing', () => {
+test('ema_trend.create accepts H4/D/W/M and the unset (default null) case without throwing', () => {
+  assert.doesNotThrow(() => emaTrend.create({ range: 'H4' }));
   assert.doesNotThrow(() => emaTrend.create({ range: 'D' }));
   assert.doesNotThrow(() => emaTrend.create({ range: 'W' }));
   assert.doesNotThrow(() => emaTrend.create({ range: 'M' }));
@@ -218,11 +258,15 @@ function buildFvgFillSell() {
 }
 
 test('fvg_fill.create throws on an unrecognized range value', () => {
-  assert.throws(() => fvgFill.create({ range: 'X' }), /range must be 'D', 'W' or 'M'/);
+  assert.throws(() => fvgFill.create({ range: 'X' }), /range must be 'H4', 'D', 'W' or 'M'/);
 });
 
 test('fvg_fill.create throws on range=\'\' (explicitly empty)', () => {
-  assert.throws(() => fvgFill.create({ range: '' }), /range must be 'D', 'W' or 'M'/);
+  assert.throws(() => fvgFill.create({ range: '' }), /range must be 'H4', 'D', 'W' or 'M'/);
+});
+
+test('fvg_fill.create accepts range=\'H4\' without throwing', () => {
+  assert.doesNotThrow(() => fvgFill.create({ range: 'H4' }));
 });
 
 test('fvg_fill range=D: BUY fires when close is in discount, suppressed when the same fixture\'s prior range shifts close into premium', () => {
