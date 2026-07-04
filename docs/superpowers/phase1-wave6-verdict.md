@@ -36,3 +36,27 @@ The pre-registered POSITIVE verdict requires ≥50% trade retention — none qua
 - One more comparison acknowledged: 7 paired cells; the D-cell's 4/5-fold improvement is the strongest and still post-hoc relative to the wave-5 selection.
 
 Artifacts: `truth_report/wave6/`, `wave6_analysis.json`, analyzer `truth/wave6_analyze.js`; range machinery commits 095cdb1 + 8b3f9da (159/159 tests).
+
+---
+
+## Wave 6b — discarded strategies inside the range structure (2026-07-05)
+
+All four pre-registered directional predictions confirmed (paired folds, same rule):
+
+| Family (type) | Class | Best range cell | Baseline → filtered net | Verdict |
+|---|---|---|---|---|
+| liq_sweep (reversal) | stocks M15 | **H4 (ladder): POSITIVE** | 1.194 → 1.215, 4/5 folds, 77% retention | improves ✓ (as predicted) |
+| liq_sweep (reversal) | fx H1 | W: POSITIVE | 0.936 → 0.950, 3/5, 67% | improves ✓ — still net-dead |
+| ob_retest (retracement) | stocks H1 | **D: POSITIVE — 1.068 → 1.311, improves 5/5 folds, 61% retention** | | improves ✓✓ (strongest cell of the wave) |
+| ob_retest (retracement) | fx H1 kz | W: 1.060 → 1.165 (4/5) but 44% retention; D hurts | | mixed ✓ |
+| ema_trend (trend) | fx H1 | both hurt | 1.080 → 0.956 (W) | worsens ✓ (as predicted) |
+| donchian (breakout) | fx H1 | both hurt | 0.882 → 0.737 (W) | worsens ✓ |
+| donchian (breakout) | stocks H1 | D range → **zero trades in 4 years** | | maximal contradiction ✓ (breakouts are never in discount) |
+
+**Mechanism now measured twice, from both sides: premium/discount range context systematically improves counter-trend entries (reversal/retracement) and systematically destroys with-trend entries (trend/breakout) — 6/6 family-class cells in the predicted direction.**
+
+**Does it help fx?** Directionally yes (both fx counter-trend families improve), materially no: fx stays under water after costs in every cell (best pooled net 1.165 on n=190, sub-bar retention; gross barely clears 1 anywhere). The fx cost floor, not the entry logic, remains the binding constraint. fx verdict unchanged: no strategy.
+
+**New paper-variant (meets the full pre-registered POSITIVE bar):** `ob_retest?range=D`, H1 trail, US stocks — net 1.311, improves all 5 folds, retention 61%. Joins the Phase-2 parallel-paper roster (no holdout remains; forward data decides). Secondary observation (post-hoc, no selection discipline): the discarded `liq_sweep-M15-trail` stocks baseline is itself net 1.194 over 2,810 trades full-window — worth a paper slot as an observation-only variant.
+
+Artifacts: `truth_report/wave6b/`, `wave6b_analysis.json` (gross PFs included for the fx cost-floor question); range param extended to liq_sweep/ob_retest/donchian in 17ac500 (168/168 tests, sentinel exact).
