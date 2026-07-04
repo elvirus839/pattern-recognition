@@ -28,6 +28,12 @@ function create(params = {}) {
   if (!(slow > 0)) throw new Error(`ema_trend: slow must be > 0, got ${params.slow}`);
   if (!(stopatr > 0)) throw new Error(`ema_trend: stopatr must be > 0, got ${params.stopatr}`);
   const gate = params.gate || null;
+  const volwin = Number(params.volwin ?? 100);
+  const volpct = Number(params.volpct ?? 0.6);
+  if (gate === 'volexp') {
+    if (!(volwin > 14)) throw new Error(`ema_trend: volwin must be > 14, got ${params.volwin}`);
+    if (!(volpct > 0 && volpct <= 1)) throw new Error(`ema_trend: volpct must be in (0,1], got ${params.volpct}`);
+  }
   return {
     scan(w, meta, asset, ctx) {
       const i = w.length - 2;                 // signal bar (last closed)
@@ -44,6 +50,27 @@ function create(params = {}) {
       if (gate === 'trend') {
         if (dir === 'BUY' && ctx.regime !== 'trend_up') return null;
         if (dir === 'SELL' && ctx.regime !== 'trend_down') return null;
+      }
+      if (gate === 'volexp') {
+        if (i < volwin + 14) return null;
+        // ATR14 at each of the trailing volwin bars (inclusive of signal bar),
+        // one rolling TR pass. Percentile rank of the signal bar's ATR must
+        // be >= volpct. Pre-registered: volwin=100, volpct=0.6, not tuned.
+        const tr = idx => Math.max(w[idx].high - w[idx].low,
+          Math.abs(w[idx].high - w[idx - 1].close),
+          Math.abs(w[idx].low - w[idx - 1].close));
+        const first = i - volwin - 13;              // TR range start (needs idx-1 >= first-1 >= 0)
+        let s = 0;
+        const atrs = [];
+        for (let k = first; k <= i; k++) {
+          s += tr(k);
+          if (k - first >= 14) s -= tr(k - 14);
+          if (k - first >= 13) atrs.push(s / 14);   // ATR14 ending at k
+        }
+        const cur = atrs[atrs.length - 1];
+        let le = 0;
+        for (const v of atrs) if (v <= cur) le++;
+        if (le / atrs.length < volpct) return null;
       }
       const a = atr14(w, i);
       if (!(a > 0)) return null;
