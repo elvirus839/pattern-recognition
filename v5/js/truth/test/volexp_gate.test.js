@@ -3,18 +3,21 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { create } = require('../strategies/ema_trend.js');
 
-// Build a series that forces an EMA cross at the last closed bar with
-// controllable recent range (ATR). `wideTail` controls whether the
-// final 14+ bars have wide TR (volexp should pass) or the same narrow TR
-// as history (volexp should block).
+// Flat closes at 100 with a single +5 jump at the signal bar (index n-2):
+// all-equal EMAs before the jump make fPrev == sPrev, and the jump pulls
+// EMA(fast) above EMA(slow) on the signal bar — a cross exactly where
+// scan() looks for it. `wideTail` controls the ATR contrast volexp sees:
+//   wideTail=true  -> last 16 bars have wide range (2.0 half-range), quiet
+//                     0.05 history => signal-bar ATR percentile ~1.0 (pass)
+//   wideTail=false -> quiet tail, WIDE history => signal-bar ATR percentile
+//                     near 0 (block). Uniform vol would rank 1.0 (ties count
+//                     as <=), which is why the block case needs wide history.
 function mkBars(n, { wideTail }) {
   const bars = [];
-  let px = 100;
   for (let i = 0; i < n; i++) {
-    const tail = i >= n - 16;
-    // long slow drift down, then sharp rise at the end to force a BUY cross
-    px += i < n - 20 ? -0.01 : 1.2;
-    const half = tail && wideTail ? 2.0 : 0.05;
+    const isTail = i >= n - 16;
+    const px = i === n - 2 ? 105 : 100;
+    const half = (wideTail === isTail) ? 2.0 : 0.05;
     bars.push({ time: 1000 + i * 3600, open: px, high: px + half, low: px - half,
       close: px, volume: 1, hour: 0, minute: 0, dow: 2 });
   }
