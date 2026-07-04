@@ -10,7 +10,7 @@ const { loadCosts, roundTripCostR } = require('./truth/costs.js');
 const { resolveEntryFill } = require('./truth/fills.js');
 const { simulateExits } = require('./truth/exits.js');
 const { splitMetrics, equityDD, bootstrapPF, basicMetrics } = require('./truth/metrics2.js');
-const { loadAsset } = require('./truth/load.js');
+const { loadAsset, filterEnd } = require('./truth/load.js');
 const { loadRegimeCSV, regimeLookup } = require('./truth/regimes.js');
 const { getEngine } = require('./truth/engines.js');
 
@@ -26,7 +26,8 @@ function maxConcurrent(trades) {
 function runAsset(asset, opts) {
   const meta = ASSETS[asset];
   if (!meta) throw new Error(`unknown asset ${asset}`);
-  const { m5, h1 } = loadAsset(opts.datadir, asset);
+  const { bars, h1 } = loadAsset(opts.datadir, asset, { tf: opts.tf || 'M5' });
+  const m5 = opts.end ? filterEnd(bars, opts.end) : bars;
   if (!m5 || m5.length < 200) return null;
   const cost = loadCosts(opts.costs || undefined)[asset];
   if (!cost) throw new Error(`no costs configured for ${asset}`);
@@ -114,6 +115,8 @@ function main() {
     maxbars: Number(arg('maxbars', '80')), regimedir: arg('regimedir', null),
     costs: arg('costs', null), // alternate cost-scenario JSON (same schema as truth/costs.json)
     engine: arg('engine', 'v6f'),
+    tf: arg('tf', 'M5'), // timeframe of the primary series ('M5' or 'H1')
+    end: arg('end', null), // 'YYYY-MM-DD' — freeze the screening window's right edge (UTC)
   };
   if (!opts.datadir) { console.error('need --datadir'); process.exit(1); }
   const requested = arg('assets', null);

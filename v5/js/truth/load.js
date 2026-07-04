@@ -34,7 +34,18 @@ function loadCSV(filePath, { dropWeekends }) {
   return bars;
 }
 
-function loadAsset(dataDir, asset) {
+// loadAsset(dataDir, asset, opts?) — opts.tf selects the timeframe of the
+// primary series (default 'M5'). Returns `bars` as the canonical key for
+// that primary series, always.
+//
+// `m5` alias: existing call sites (backtest_truth.js, null_baseline.js, and
+// 12+ tests) destructure `{ m5, h1 }` and are load-bearing on that shape.
+// In default M5 mode `m5` is kept as an alias for `bars` (same array,
+// identity-equal) so those call sites keep working unmodified. In non-M5
+// mode (tf:'H1') there is no separate M5 series loaded, so `m5` is null;
+// `h1` is also null in that mode — the H1 series IS `bars`, so loading it
+// again under the `h1` key would be redundant/misleading.
+function loadAsset(dataDir, asset, opts = {}) {
   const meta = ASSETS[asset];
   if (!meta) throw new Error(`unknown asset ${asset} — add it to truth/assets.js`);
   const dropWeekends = meta.type !== 'crypto';
@@ -42,7 +53,19 @@ function loadAsset(dataDir, asset) {
     const fp = path.join(dataDir, `${asset}_${tf}.csv`);
     return fs.existsSync(fp) ? loadCSV(fp, { dropWeekends }) : null;
   };
-  return { m5: read('M5'), h1: read('H1') };
+  const tf = opts.tf || 'M5';
+  const bars = read(tf);
+  if (tf === 'M5') return { bars, m5: bars, h1: read('H1') };
+  return { bars, m5: null, h1: null };
 }
 
-module.exports = { loadCSV, loadAsset };
+// filterEnd(bars, endDate) — drops bars at/after the UTC calendar date
+// `endDate` ('YYYY-MM-DD'). Used by --end to freeze a screening window's
+// right edge. Passes `bars` through unchanged when `endDate` is falsy.
+function filterEnd(bars, endDate) {
+  if (!bars || !endDate) return bars;
+  const endUtc = Date.parse(`${endDate}T00:00:00Z`) / 1000;
+  return bars.filter(b => b.time < endUtc);
+}
+
+module.exports = { loadCSV, loadAsset, filterEnd };
