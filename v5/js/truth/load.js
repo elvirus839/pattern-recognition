@@ -56,6 +56,7 @@ function loadAsset(dataDir, asset, opts = {}) {
   const tf = opts.tf || 'M5';
   if (tf === 'M5') { const bars = read('M5'); return { bars, m5: bars, h1: read('H1') }; }
   if (tf === 'H4') { const h1 = read('H1'); return { bars: h1 ? resampleH4(h1) : null, m5: null, h1: null }; }
+  if (tf === 'M15') { const m5 = read('M5'); return { bars: m5 ? resampleBars(m5, 900) : null, m5: null, h1: null }; }
   return { bars: read(tf), m5: null, h1: null };
 }
 
@@ -68,21 +69,22 @@ function filterEnd(bars, endDate) {
   return bars.filter(b => b.time < endUtc);
 }
 
-// resampleH4(h1bars) — UTC-aligned 4h buckets (bucket = floor(time/14400)).
-// Input must be time-sorted (loadCSV output is). Partial buckets (session
-// edges, gaps) aggregate whatever H1 bars exist; bucket `time` is the
-// bucket start even when the first hour is missing.
-function resampleH4(h1bars) {
+// resampleBars(bars, bucketSec) — UTC-aligned buckets (bucket =
+// floor(time/bucketSec)). Input must be time-sorted (loadCSV output is).
+// Partial buckets (session edges, gaps) aggregate whatever source bars
+// exist; bucket `time` is the bucket start even when its first sub-bar is
+// missing.
+function resampleBars(bars, bucketSec) {
   const out = [];
   let cur = null;
-  for (const b of h1bars) {
-    const bucket = Math.floor(b.time / 14400) * 14400;
+  for (const b of bars) {
+    const bucket = Math.floor(b.time / bucketSec) * bucketSec;
     if (!cur || cur.time !== bucket) {
       if (cur) out.push(cur);
       const d = new Date(bucket * 1000);
       cur = { time: bucket, open: b.open, high: b.high, low: b.low,
         close: b.close, volume: b.volume,
-        hour: d.getUTCHours(), minute: 0, dow: d.getUTCDay() };
+        hour: d.getUTCHours(), minute: d.getUTCMinutes(), dow: d.getUTCDay() };
     } else {
       if (b.high > cur.high) cur.high = b.high;
       if (b.low < cur.low) cur.low = b.low;
@@ -94,6 +96,9 @@ function resampleH4(h1bars) {
   return out;
 }
 
+// resampleH4(h1bars) — kept as the named export existing tests/callers pin.
+function resampleH4(h1bars) { return resampleBars(h1bars, 14400); }
+
 // filterStart(bars, startDate) — keeps bars at/after the UTC calendar date.
 // Mirror of filterEnd; passthrough on falsy.
 function filterStart(bars, startDate) {
@@ -102,4 +107,4 @@ function filterStart(bars, startDate) {
   return bars.filter(b => b.time >= s);
 }
 
-module.exports = { loadCSV, loadAsset, filterEnd, filterStart, resampleH4 };
+module.exports = { loadCSV, loadAsset, filterEnd, filterStart, resampleH4, resampleBars };
