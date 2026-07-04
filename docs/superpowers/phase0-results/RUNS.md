@@ -87,3 +87,8 @@ The 13 extended instruments (4 more indices + 7 US stocks). Git commit: **67d233
 - Walk-forward re-analysis of wave-2 archive: v5/js/truth/wave3_analyze.js -> wave3_analysis.json (6/8 cells pass)
 - Holdout unseal (single, pre-frozen selections): v5/js/truth/wave3_holdout.js; runs in truth_report/wave3_holdout/; nulls wave3_holdout_nulls.log (--minbars amendment)
 - Verdicts: B:crypto + A:stocks CONFIRMED (candidate); A:indices + B:fxmetals REFUTED; rest INCONCLUSIVE. See phase1-wave3-verdict.md
+
+## Waves 4-5 (2026-07-04/05)
+- W4: M15 fx screen (12 cfg) FAIL; prop MC tooling (truth/prop_mc.js, extract_pool.js)
+- W5: ICT primitives grid (24 cfg x 36 assets, truth_report/wave5); holdout in truth_report/wave5_holdout
+- Verdict: phase1-wave45-verdict.md - fvg_fill-M15-trail stocks = 3rd candidate; ob_retest fx refuted; kz no help

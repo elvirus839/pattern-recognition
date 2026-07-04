@@ -1,0 +1,90 @@
+=== tf=M15 bracket=trail seed=42 ===
+AAPL: NULL gross PF 0.965 net PF 0.818 wr 27.2% n=3000 outcomes {"sl":1780,"trail":1162,"eod":46,"timeout":12}
+MSFT: NULL gross PF 2.575 net PF 2.285 wr 33.9% n=3000 outcomes {"sl":1668,"trail":1310,"eod":11,"timeout":11}
+TSLA: NULL gross PF 1.431 net PF 1.315 wr 30.1% n=3000 outcomes {"trail":1240,"sl":1760}
+GOOG: NULL gross PF 1.026 net PF 0.895 wr 26.4% n=3000 outcomes {"trail":1211,"sl":1763,"timeout":25,"eod":1}
+NVDA: NULL gross PF 1.053 net PF 0.940 wr 29.4% n=3000 outcomes {"sl":1668,"trail":1323,"timeout":9}
+AMZN: NULL gross PF 1.120 net PF 0.977 wr 30.7% n=3000 outcomes {"trail":1233,"sl":1767}
+META: NULL gross PF 1.494 net PF 1.322 wr 30.2% n=3000 outcomes {"trail":1252,"sl":1731,"timeout":17}
+=== tf=H1 bracket=trail seed=42 ===
+NVDA: NULL gross PF 1.034 net PF 0.985 wr 28.5% n=3000 outcomes {"sl":1617,"trail":1355,"eod":28}
+META: NULL gross PF 0.816 net PF 0.757 wr 32.1% n=3000 outcomes {"trail":1426,"sl":1574}
+AMZN: NULL gross PF 0.752 net PF 0.702 wr 26.4% n=3000 outcomes {"sl":1759,"trail":1241}
+GBPJPY: NULL gross PF 0.856 net PF 0.728 wr 28.8% n=3000 outcomes {"sl":1701,"trail":1291,"timeout":8}
+USDJPY: NULL gross PF 0.831 net PF 0.702 wr 26.9% n=3000 outcomes {"trail":1205,"sl":1714,"timeout":81}
+EURUSD: NULL gross PF 0.861 net PF 0.749 wr 26.6% n=3000 outcomes {"sl":1698,"trail":1297,"timeout":5}
+GBPUSD: NULL gross PF 0.876 net PF 0.768 wr 27.3% n=3000 outcomes {"sl":1706,"trail":1247,"eod":38,"timeout":9}
+XAUUSD: NULL gross PF 0.981 net PF 0.952 wr 28.2% n=3000 outcomes {"sl":1614,"trail":1386}
+XAGUSD: NULL gross PF 0.974 net PF 0.934 wr 28.7% n=3000 outcomes {"sl":1648,"trail":1325,"eod":22,"timeout":5}
+=== tf=M15 bracket=trail seed=1337 ===
+AAPL: NULL gross PF 1.021 net PF 0.859 wr 30.4% n=3000 outcomes {"trail":1246,"sl":1703,"timeout":11,"eod":40}
+MSFT: NULL gross PF 2.482 net PF 2.195 wr 33.7% n=3000 outcomes {"sl":1644,"trail":1334,"eod":9,"timeout":13}
+TSLA: NULL gross PF 1.466 net PF 1.347 wr 30.0% n=3000 outcomes {"sl":1787,"trail":1213}
+GOOG: NULL gross PF 1.176 net PF 1.026 wr 27.8% n=3000 outcomes {"trail":1240,"sl":1737,"timeout":21,"eod":2}
+NVDA: NULL gross PF 1.161 net PF 1.038 wr 29.7% n=3000 outcomes {"trail":1279,"sl":1707,"timeout":14}
+AMZN: NULL gross PF 1.190 net PF 1.038 wr 31.3% n=3000 outcomes {"trail":1269,"sl":1731}
+META: NULL gross PF 1.477 net PF 1.305 wr 29.9% n=3000 outcomes {"sl":1692,"trail":1292,"timeout":16}
+=== tf=H1 bracket=trail seed=1337 ===
+NVDA: NULL gross PF 1.132 net PF 1.078 wr 30.4% n=3000 outcomes {"sl":1587,"eod":38,"trail":1375}
+META: NULL gross PF 0.745 net PF 0.692 wr 29.5% n=3000 outcomes {"sl":1654,"trail":1346}
+AMZN: NULL gross PF 0.739 net PF 0.691 wr 25.9% n=3000 outcomes {"trail":1196,"sl":1804}
+GBPJPY: NULL gross PF 0.830 net PF 0.705 wr 29.0% n=3000 outcomes {"sl":1745,"trail":1246,"timeout":9}
+USDJPY: NULL gross PF 0.844 net PF 0.715 wr 27.0% n=3000 outcomes {"trail":1189,"sl":1726,"timeout":85}
+EURUSD: NULL gross PF 0.849 net PF 0.737 wr 26.3% n=3000 outcomes {"sl":1661,"trail":1336,"timeout":3}
+GBPUSD: NULL gross PF 0.997 net PF 0.876 wr 28.5% n=3000 outcomes {"sl":1687,"trail":1253,"eod":48,"timeout":12}
+XAUUSD: NULL gross PF 0.927 net PF 0.900 wr 28.5% n=3000 outcomes {"sl":1640,"trail":1360}
+XAGUSD: NULL gross PF 0.883 net PF 0.847 wr 27.7% n=3000 outcomes {"sl":1681,"trail":1279,"eod":30,"timeout":10}
+=== tf=M15 bracket=trail seed=7 ===
+AAPL: NULL gross PF 1.031 net PF 0.876 wr 27.2% n=3000 outcomes {"trail":1186,"sl":1762,"eod":47,"timeout":5}
+MSFT: NULL gross PF 2.332 net PF 2.066 wr 32.1% n=3000 outcomes {"sl":1656,"trail":1323,"eod":12,"timeout":9}
+TSLA: NULL gross PF 1.458 net PF 1.342 wr 30.1% n=3000 outcomes {"sl":1742,"trail":1258}
+GOOG: NULL gross PF 1.119 net PF 0.974 wr 28.1% n=3000 outcomes {"sl":1702,"trail":1269,"timeout":26,"eod":3}
+NVDA: NULL gross PF 1.190 net PF 1.065 wr 30.5% n=3000 outcomes {"timeout":29,"trail":1308,"sl":1663}
+AMZN: NULL gross PF 1.245 net PF 1.090 wr 31.2% n=3000 outcomes {"trail":1267,"sl":1733}
+META: NULL gross PF 1.632 net PF 1.446 wr 30.7% n=3000 outcomes {"sl":1737,"trail":1243,"timeout":20}
+=== tf=H1 bracket=trail seed=7 ===
+NVDA: NULL gross PF 1.029 net PF 0.980 wr 28.2% n=3000 outcomes {"sl":1623,"trail":1335,"eod":42}
+META: NULL gross PF 0.799 net PF 0.742 wr 30.7% n=3000 outcomes {"sl":1587,"trail":1413}
+AMZN: NULL gross PF 0.789 net PF 0.736 wr 27.8% n=3000 outcomes {"trail":1268,"sl":1732}
+GBPJPY: NULL gross PF 0.908 net PF 0.772 wr 29.9% n=3000 outcomes {"sl":1657,"trail":1333,"timeout":10}
+USDJPY: NULL gross PF 0.801 net PF 0.680 wr 25.5% n=3000 outcomes {"sl":1772,"timeout":96,"trail":1132}
+EURUSD: NULL gross PF 0.882 net PF 0.766 wr 26.4% n=3000 outcomes {"sl":1654,"trail":1342,"timeout":4}
+GBPUSD: NULL gross PF 1.043 net PF 0.917 wr 29.4% n=3000 outcomes {"timeout":14,"sl":1653,"trail":1291,"eod":42}
+XAUUSD: NULL gross PF 0.904 net PF 0.878 wr 27.3% n=3000 outcomes {"trail":1345,"sl":1655}
+XAGUSD: NULL gross PF 0.933 net PF 0.895 wr 28.1% n=3000 outcomes {"trail":1307,"sl":1666,"eod":23,"timeout":4}
+=== tf=M15 bracket=trail seed=2024 ===
+AAPL: NULL gross PF 0.973 net PF 0.820 wr 28.4% n=3000 outcomes {"sl":1751,"trail":1194,"eod":42,"timeout":13}
+MSFT: NULL gross PF 2.462 net PF 2.185 wr 32.8% n=3000 outcomes {"sl":1640,"trail":1335,"timeout":17,"eod":8}
+TSLA: NULL gross PF 1.540 net PF 1.416 wr 30.7% n=3000 outcomes {"sl":1745,"trail":1255}
+GOOG: NULL gross PF 1.160 net PF 1.009 wr 27.7% n=3000 outcomes {"sl":1702,"trail":1278,"timeout":13,"eod":7}
+NVDA: NULL gross PF 1.055 net PF 0.941 wr 28.4% n=3000 outcomes {"sl":1685,"trail":1298,"timeout":17}
+AMZN: NULL gross PF 1.254 net PF 1.096 wr 31.5% n=3000 outcomes {"sl":1694,"trail":1306}
+META: NULL gross PF 1.477 net PF 1.305 wr 29.7% n=3000 outcomes {"sl":1705,"trail":1284,"timeout":11}
+=== tf=H1 bracket=trail seed=2024 ===
+NVDA: NULL gross PF 1.108 net PF 1.056 wr 28.7% n=3000 outcomes {"trail":1358,"sl":1594,"eod":48}
+META: NULL gross PF 0.770 net PF 0.716 wr 29.6% n=3000 outcomes {"sl":1657,"trail":1343}
+AMZN: NULL gross PF 0.704 net PF 0.656 wr 27.0% n=3000 outcomes {"trail":1245,"sl":1755}
+GBPJPY: NULL gross PF 0.875 net PF 0.742 wr 29.9% n=3000 outcomes {"sl":1671,"trail":1320,"timeout":9}
+USDJPY: NULL gross PF 0.822 net PF 0.697 wr 26.4% n=3000 outcomes {"sl":1766,"timeout":83,"trail":1151}
+EURUSD: NULL gross PF 0.853 net PF 0.741 wr 26.2% n=3000 outcomes {"sl":1668,"trail":1329,"timeout":3}
+GBPUSD: NULL gross PF 0.962 net PF 0.843 wr 28.7% n=3000 outcomes {"sl":1638,"trail":1314,"timeout":10,"eod":38}
+XAUUSD: NULL gross PF 0.894 net PF 0.868 wr 28.4% n=3000 outcomes {"sl":1643,"trail":1357}
+XAGUSD: NULL gross PF 0.894 net PF 0.858 wr 27.5% n=3000 outcomes {"sl":1680,"trail":1289,"eod":26,"timeout":5}
+=== tf=M15 bracket=trail seed=555 ===
+AAPL: NULL gross PF 0.981 net PF 0.830 wr 27.7% n=3000 outcomes {"trail":1193,"sl":1757,"eod":40,"timeout":10}
+MSFT: NULL gross PF 2.433 net PF 2.156 wr 33.5% n=3000 outcomes {"sl":1638,"trail":1339,"timeout":14,"eod":9}
+TSLA: NULL gross PF 1.288 net PF 1.183 wr 28.6% n=3000 outcomes {"sl":1804,"trail":1196}
+GOOG: NULL gross PF 1.169 net PF 1.020 wr 28.5% n=3000 outcomes {"sl":1709,"trail":1263,"eod":4,"timeout":24}
+NVDA: NULL gross PF 1.199 net PF 1.074 wr 30.1% n=3000 outcomes {"trail":1299,"sl":1686,"timeout":15}
+AMZN: NULL gross PF 1.263 net PF 1.104 wr 31.9% n=3000 outcomes {"sl":1730,"trail":1270}
+META: NULL gross PF 1.445 net PF 1.278 wr 29.5% n=3000 outcomes {"trail":1238,"sl":1741,"timeout":21}
+=== tf=H1 bracket=trail seed=555 ===
+NVDA: NULL gross PF 1.100 net PF 1.048 wr 29.4% n=3000 outcomes {"trail":1350,"sl":1613,"eod":37}
+META: NULL gross PF 0.737 net PF 0.683 wr 30.8% n=3000 outcomes {"sl":1596,"trail":1404}
+AMZN: NULL gross PF 0.802 net PF 0.749 wr 27.8% n=3000 outcomes {"sl":1720,"trail":1280}
+GBPJPY: NULL gross PF 0.771 net PF 0.653 wr 27.8% n=3000 outcomes {"sl":1730,"trail":1255,"timeout":15}
+USDJPY: NULL gross PF 0.704 net PF 0.594 wr 25.1% n=3000 outcomes {"timeout":77,"trail":1119,"sl":1804}
+EURUSD: NULL gross PF 0.888 net PF 0.774 wr 26.2% n=3000 outcomes {"sl":1669,"trail":1329,"timeout":2}
+GBPUSD: NULL gross PF 1.018 net PF 0.895 wr 29.1% n=3000 outcomes {"sl":1648,"trail":1298,"eod":45,"timeout":9}
+XAUUSD: NULL gross PF 0.935 net PF 0.908 wr 28.3% n=3000 outcomes {"sl":1659,"trail":1341}
+XAGUSD: NULL gross PF 0.905 net PF 0.868 wr 28.1% n=3000 outcomes {"trail":1285,"sl":1691,"eod":16,"timeout":8}

@@ -1,0 +1,53 @@
+{
+  "A:stocks": {
+    "AAPL": {
+      "slug": "fvg_fill-M15-trail-kz",
+      "trainNet": 1.2017007465066738,
+      "trainN": 464
+    },
+    "MSFT": {
+      "slug": "liq_sweep-M15-trail-none",
+      "trainNet": 1.2865553094153763,
+      "trainN": 844
+    },
+    "NVDA": {
+      "slug": "ob_retest-H1-trail-none",
+      "trainNet": 2.2477840707642796,
+      "trainN": 69
+    },
+    "TSLA": {
+      "slug": "fvg_fill-M15-trail-none",
+      "trainNet": 1.4431310534874402,
+      "trainN": 986
+    },
+    "AMZN": {
+      "slug": "ob_retest-H1-trail-kz",
+      "trainNet": 1.6649048265658235,
+      "trainN": 34
+    },
+    "META": {
+      "slug": "ob_retest-H1-trail-none",
+      "trainNet": 1.5343629819870226,
+      "trainN": 75
+    },
+    "GOOG": {
+      "slug": "fvg_fill-M15-trail-none",
+      "trainNet": 1.4378118794178003,
+      "trainN": 1033
+    }
+  },
+  "B:fxmetals": {
+    "ALL": {
+      "slug": "ob_retest-H1-trail-kz",
+      "trainNet": 1.0428709221624939,
+      "trainN": 923
+    }
+  },
+  "B:stocks": {
+    "ALL": {
+      "slug": "fvg_fill-M15-trail-none",
+      "trainNet": 1.2413399614894831,
+      "trainN": 6880
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "A:stocks": {
+    "pooledNet": 0.8496474094547674,
+    "pooledGross": 1.5250869029685659,
+    "grossCovered": 1.5250869029685659,
+    "coverage": 1,
+    "pooledNullMean": 1.4418608695652175,
+    "n": 184,
+    "coveredN": 184,
+    "verdict": "REFUTED",
+    "detail": {
+      "AAPL": {
+        "slug": "fvg_fill-M15-trail-kz",
+        "n": 32,
+        "net": 1.2096163980924879,
+        "gross": 1.3730177884410626,
+        "nullMean": 0.9941999999999999
+      },
+      "MSFT": {
+        "slug": "liq_sweep-M15-trail-none",
+        "n": 36,
+        "net": 0.7865009706331834,
+        "gross": 3.964257034274988,
+        "nullMean": 2.4568000000000003
+      },
+      "NVDA": {
+        "slug": "ob_retest-H1-trail-none",
+        "n": 5,
+        "net": 1.4327440182913085,
+        "gross": 1.5041,
+        "nullMean": 1.0806
+      },
+      "TSLA": {
+        "slug": "fvg_fill-M15-trail-none",
+        "n": 51,
+        "net": 0.8176363420333482,
+        "gross": 0.9068956948123186,
+        "nullMean": 1.4366
+      },
+      "AMZN": {
+        "slug": "ob_retest-H1-trail-kz",
+        "n": 0,
+        "net": null,
+        "gross": null,
+        "nullMean": 0.7572
+      },
+      "META": {
+        "slug": "ob_retest-H1-trail-none",
+        "n": 4,
+        "net": 0.36832466181061396,
+        "gross": 0.40087780288545105,
+        "nullMean": 0.7734
+      },
+      "GOOG": {
+        "slug": "fvg_fill-M15-trail-none",
+        "n": 56,
+        "net": 0.8048876450370059,
+        "gross": 0.9309477525643979,
+        "nullMean": 1.1300000000000001
+      }
+    }
+  },
+  "B:fxmetals": {
+    "pooledNet": 0.42287443968919486,
+    "pooledGross": 0.4880601252346178,
+    "grossCovered": 0.4880601252346178,
+    "coverage": 1,
+    "pooledNullMean": 0.8771833333333334,
+    "n": 36,
+    "coveredN": 36,
+    "verdict": "REFUTED",
+    "detail": {
+      "GBPJPY": {
+        "slug": "ob_retest-H1-trail-kz",
+        "n": 8,
+        "net": 0.3585116908816331,
+        "gross": 0.41171428571428575,
+        "nullMean": 0.8480000000000001
+      },
+      "USDJPY": {
+        "slug": "ob_retest-H1-trail-kz",
+        "n": 5,
+        "net": 0,
+        "gross": 0,
+        "nullMean": 0.8004
+      },
+      "EURUSD": {
+        "slug": "ob_retest-H1-trail-kz",
+        "n": 12,
+        "net": 0.3169468530643544,
+        "gross": 0.386872131147541,
+        "nullMean": 0.8666
+      },
+      "GBPUSD": {
+        "slug": "ob_retest-H1-trail-kz",
+        "n": 4,
+        "net": 6.137530742744713,
+        "gross": 6.984101579172002,
+        "nullMean": 0.9792
+      },
+      "XAUUSD": {
+        "slug": "ob_retest-H1-trail-kz",
+        "n": 5,
+        "net": 0,
+        "gross": 0,
+        "nullMean": 0.9282
+      },
+      "XAGUSD": {
+        "slug": "ob_retest-H1-trail-kz",
+        "n": 2,
+        "net": 0,
+        "gross": 0,
+        "nullMean": 0.9178000000000001
+      }
+    }
+  },
+  "B:stocks": {
+    "pooledNet": 1.4008405607306806,
+    "pooledGross": 1.585912687429689,
+    "grossCovered": 1.585912687429689,
+    "coverage": 1,
+    "pooledNullMean": 1.420628871391076,
+    "n": 381,
+    "coveredN": 381,
+    "verdict": "CONFIRMED (candidate)",
+    "detail": {
+      "AAPL": {
+        "slug": "fvg_fill-M15-trail-none",
+        "n": 51,
+        "net": 1.7244097684538695,
+        "gross": 1.9851566828412959,
+        "nullMean": 0.9941999999999999
+      },
+      "MSFT": {
+        "slug": "fvg_fill-M15-trail-none",
+        "n": 58,
+        "net": 2.271717547937992,
+        "gross": 2.576267413286755,
+        "nullMean": 2.4568000000000003
+      },
+      "NVDA": {
+        "slug": "fvg_fill-M15-trail-none",
+        "n": 55,
+        "net": 1.5913221135905666,
+        "gross": 1.788867627615788,
+        "nullMean": 1.1316
+      },
+      "TSLA": {
+        "slug": "fvg_fill-M15-trail-none",
+        "n": 51,
+        "net": 0.8176363420333482,
+        "gross": 0.9068956948123186,
+        "nullMean": 1.4366
+      },
+      "AMZN": {
+        "slug": "fvg_fill-M15-trail-none",
+        "n": 56,
+        "net": 1.1891590504109903,
+        "gross": 1.3267251076665605,
+        "nullMean": 1.2144
+      },
+      "META": {
+        "slug": "fvg_fill-M15-trail-none",
+        "n": 54,
+        "net": 1.4513959096844855,
+        "gross": 1.6619295194885062,
+        "nullMean": 1.5050000000000001
+      },
+      "GOOG": {
+        "slug": "fvg_fill-M15-trail-none",
+        "n": 56,
+        "net": 0.8048876450370059,
+        "gross": 0.9309477525643979,
+        "nullMean": 1.1300000000000001
+      }
+    }
+  }
+}

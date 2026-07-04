@@ -1,0 +1,420 @@
+{
+  "modeA": {
+    "crypto": {
+      "pooledNet": null,
+      "n": 0,
+      "foldsAbove": 0,
+      "counted": 0,
+      "excluded": 5,
+      "verdict": "INCONCLUSIVE",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F2",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F3",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F4",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F5",
+          "n": 0,
+          "net": null
+        }
+      ]
+    },
+    "fxmetals": {
+      "pooledNet": 0.8935910132237147,
+      "n": 1272,
+      "foldsAbove": 1,
+      "counted": 5,
+      "excluded": 0,
+      "verdict": "FAIL",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 382,
+          "net": 0.8067170690104014
+        },
+        {
+          "fold": "F2",
+          "n": 301,
+          "net": 0.9186900402238661
+        },
+        {
+          "fold": "F3",
+          "n": 271,
+          "net": 0.8594199249503437
+        },
+        {
+          "fold": "F4",
+          "n": 211,
+          "net": 1.106814022472639
+        },
+        {
+          "fold": "F5",
+          "n": 107,
+          "net": 0.8080496888105013
+        }
+      ]
+    },
+    "indices": {
+      "pooledNet": null,
+      "n": 0,
+      "foldsAbove": 0,
+      "counted": 0,
+      "excluded": 5,
+      "verdict": "INCONCLUSIVE",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F2",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F3",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F4",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F5",
+          "n": 0,
+          "net": null
+        }
+      ]
+    },
+    "stocks": {
+      "pooledNet": null,
+      "n": 0,
+      "foldsAbove": 0,
+      "counted": 0,
+      "excluded": 5,
+      "verdict": "INCONCLUSIVE",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F2",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F3",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F4",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F5",
+          "n": 0,
+          "net": null
+        }
+      ]
+    }
+  },
+  "modeB": {
+    "crypto": {
+      "pooledNet": null,
+      "n": 0,
+      "foldsAbove": 0,
+      "counted": 0,
+      "excluded": 5,
+      "verdict": "INCONCLUSIVE",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F2",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F3",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F4",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F5",
+          "n": 0,
+          "net": null
+        }
+      ]
+    },
+    "fxmetals": {
+      "pooledNet": null,
+      "n": 0,
+      "foldsAbove": 0,
+      "counted": 0,
+      "excluded": 5,
+      "verdict": "INCONCLUSIVE",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F2",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F3",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F4",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F5",
+          "n": 0,
+          "net": null
+        }
+      ]
+    },
+    "indices": {
+      "pooledNet": null,
+      "n": 0,
+      "foldsAbove": 0,
+      "counted": 0,
+      "excluded": 5,
+      "verdict": "INCONCLUSIVE",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F2",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F3",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F4",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F5",
+          "n": 0,
+          "net": null
+        }
+      ]
+    },
+    "stocks": {
+      "pooledNet": null,
+      "n": 0,
+      "foldsAbove": 0,
+      "counted": 0,
+      "excluded": 5,
+      "verdict": "INCONCLUSIVE",
+      "perFold": [
+        {
+          "fold": "F1",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F2",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F3",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F4",
+          "n": 0,
+          "net": null
+        },
+        {
+          "fold": "F5",
+          "n": 0,
+          "net": null
+        }
+      ]
+    }
+  },
+  "arm2": {},
+  "selections": {
+    "A": {
+      "GBPJPY": {
+        "F1": {
+          "slug": "ema10_40-M15-trail-volexp",
+          "trainNet": 1.144884358184373,
+          "trainN": 524,
+          "oosN": 134,
+          "oosNet": 0.5938477912168492
+        },
+        "F2": {
+          "slug": "ema20_50-M15-trail-volexp",
+          "trainNet": 1.0252111281466325,
+          "trainN": 494,
+          "oosN": 96,
+          "oosNet": 1.390287607527785
+        },
+        "F3": {
+          "slug": "ema20_50-M15-trail-volexp",
+          "trainNet": 1.0774119904979285,
+          "trainN": 590,
+          "oosN": 98,
+          "oosNet": 0.749621166777129
+        },
+        "F4": {
+          "slug": "ema20_50-M15-trail-volexp",
+          "trainNet": 1.0290066402768732,
+          "trainN": 688,
+          "oosN": 100,
+          "oosNet": 1.060258676813537
+        },
+        "F5": {
+          "slug": "ema20_50-M15-trail-volexp",
+          "trainNet": 1.0331143262606832,
+          "trainN": 788,
+          "oosN": 57,
+          "oosNet": 0.656183265385362
+        }
+      },
+      "USDJPY": {
+        "F1": {
+          "slug": "ema10_40-M15-trail-volexp",
+          "trainNet": 1.2064411021259964,
+          "trainN": 484,
+          "oosN": 117,
+          "oosNet": 0.8790172897868005
+        },
+        "F2": {
+          "slug": "ema10_40-M15-trail-volexp",
+          "trainNet": 1.1427896280428356,
+          "trainN": 601,
+          "oosN": 78,
+          "oosNet": 1.2723032328619424
+        },
+        "F3": {
+          "slug": "ema10_40-M15-trail-volexp",
+          "trainNet": 1.1591865466702562,
+          "trainN": 679,
+          "oosN": 133,
+          "oosNet": 1.0178075621920508
+        },
+        "F4": {
+          "slug": "ema10_40-M15-trail-volexp",
+          "trainNet": 1.1355385496460575,
+          "trainN": 812,
+          "oosN": 111,
+          "oosNet": 1.1488924741289734
+        },
+        "F5": {
+          "slug": "ema10_40-M15-trail-volexp",
+          "trainNet": 1.1371753476055435,
+          "trainN": 923,
+          "oosN": 50,
+          "oosNet": 0.9929295117621076
+        }
+      },
+      "EURUSD": {
+        "F1": {
+          "slug": "ema10_40-M15-trail-volexp",
+          "trainNet": 1.0393657108462055,
+          "trainN": 493,
+          "oosN": 131,
+          "oosNet": 0.9900748733783176
+        },
+        "F2": {
+          "slug": "ema10_40-M15-trail-volexp",
+          "trainNet": 1.0288480912029445,
+          "trainN": 624,
+          "oosN": 127,
+          "oosNet": 0.4822554990776158
+        }
+      },
+      "GBPUSD": {
+        "F3": {
+          "slug": "ema50_200-M15-trail-volexp",
+          "trainNet": 1.0073209405506878,
+          "trainN": 259,
+          "oosN": 40,
+          "oosNet": 0.6015690118373465
+        }
+      }
+    },
+    "B": {
+      "crypto": {
+        "F1": null,
+        "F2": null,
+        "F3": null,
+        "F4": null,
+        "F5": null
+      },
+      "fxmetals": {
+        "F1": null,
+        "F2": null,
+        "F3": null,
+        "F4": null,
+        "F5": null
+      },
+      "indices": {
+        "F1": null,
+        "F2": null,
+        "F3": null,
+        "F4": null,
+        "F5": null
+      },
+      "stocks": {
+        "F1": null,
+        "F2": null,
+        "F3": null,
+        "F4": null,
+        "F5": null
+      }
+    }
+  }
+}
