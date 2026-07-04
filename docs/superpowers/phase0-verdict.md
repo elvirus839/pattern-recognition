@@ -56,7 +56,7 @@ Random entries (seeded RNG, 1-ATR stop, same PropTP ladder, exits, and cost mode
 | NVDA | 0.787 | 0.854 |
 
 Two implications:
-1. **v6 ≈ random.** Years of engine development produced a signal indistinguishable from coin flips under identical exits.
+1. **v6 ≈ random where it trades most.** On crypto (97% of trades) the signal sits at or below the matched null; the small non-crypto residual (+0.04–0.13 gross) is far below what costs require. Years of engine development produced no tradeable information.
 2. **The conservative floor is a strong function of stop width, not a fixed offset.** Random-entry gross PF floor ≈ 0.50 at 0.5-ATR stops, 0.74–0.84 at 1-ATR (the table above), ≈ 0.96 at 2-ATR — tighter stops surrender more of each favorable excursion to worst-case intrabar resolution (SL-before-TP, same-bar BE booking), so the gap to 1.0 shrinks as stops widen. There is no fixed "gross PF > X is genuinely strong" threshold in this harness. Every Phase-1 candidate must be judged against a null baseline **re-run with matched stop/exit geometry**, not a fixed threshold.
 
 ## Data provenance
