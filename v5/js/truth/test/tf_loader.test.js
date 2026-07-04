@@ -4,6 +4,9 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { loadAsset, filterEnd } = require('../load.js');
+const { runAsset } = require('../../backtest_truth.js');
+
+const FROZEN = path.join(__dirname, '..', '..', '..', 'data_pipeline', 'data');
 
 const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'tfload-'));
 let seq = 0;
@@ -77,5 +80,24 @@ test('filterEnd passes bars through unchanged when no end date given', () => {
   assert.strictEqual(filterEnd(bars, null), bars);
   assert.strictEqual(filterEnd(bars, undefined), bars);
 });
+
+// M5-mode --end regression (folded in from Task 4's review): pins the
+// emergent invariant that no post-end data leaks into results via the H1
+// merge guard (`h1[hPtr].time <= m5[i].time`) - every trade timestamp must
+// stay strictly before the end cutoff.
+test('M5 --end regression: no post-end data leaks into any trade timestamp (h1w merge guard)',
+  { timeout: 120000 }, () => {
+    const endCutoff = Date.UTC(2026, 1, 1) / 1000; // 2026-02-01 00:00 UTC
+    const r = runAsset('XAGUSD', {
+      datadir: FROZEN, end: '2026-02-01', window: 0, validity: 12, maxbars: 80,
+    });
+    assert.ok(r, 'runAsset should return a result for frozen XAGUSD');
+    assert.ok(r.trades.length > 0, 'expect at least one trade before the end cutoff');
+    for (const t of r.trades) {
+      assert.ok(t.signalTime < endCutoff, `signalTime ${t.signalTime} must be < end cutoff`);
+      assert.ok(t.fillTime < endCutoff, `fillTime ${t.fillTime} must be < end cutoff`);
+      assert.ok(t.exitTime < endCutoff, `exitTime ${t.exitTime} must be < end cutoff`);
+    }
+  });
 
 test.after(() => fs.rmSync(tmpRoot, { recursive: true, force: true }));

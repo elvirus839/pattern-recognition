@@ -14,6 +14,20 @@ const { loadAsset, filterEnd } = require('./truth/load.js');
 const { loadRegimeCSV, regimeLookup } = require('./truth/regimes.js');
 const { getEngine } = require('./truth/engines.js');
 
+// ATR14 anchored at absolute bar index `idx` (used for ctx.atr, independent
+// of any strategy's own internal ATR calc over its windowed slice).
+function atr14At(bars, idx) {
+  if (idx < 14) return null;
+  let s = 0;
+  for (let k = idx - 13; k <= idx; k++) {
+    const tr = Math.max(bars[k].high - bars[k].low,
+      Math.abs(bars[k].high - bars[k - 1].close),
+      Math.abs(bars[k].low - bars[k - 1].close));
+    s += tr;
+  }
+  return s / 14;
+}
+
 function maxConcurrent(trades) {
   const ev = [];
   for (const t of trades) { ev.push([t.fillTime, 1], [t.exitTime, -1]); }
@@ -31,6 +45,10 @@ function runAsset(asset, opts) {
   if (!m5 || m5.length < 200) return null;
   const cost = loadCosts(opts.costs || undefined)[asset];
   if (!cost) throw new Error(`no costs configured for ${asset}`);
+  // --bracket=1,1.5,2 (default = current PropTP ladder multiples) - keeps
+  // exit geometry a CLI variable for all engines/strategies (Task 5).
+  const bracket = Array.isArray(opts.bracket) && opts.bracket.length === 3
+    ? opts.bracket : [1, 1.5, 2];
 
   let lookup = () => 'unknown';
   if (opts.regimedir) {
@@ -56,7 +74,10 @@ function runAsset(asset, opts) {
     while (h1 && hPtr < h1.length && h1[hPtr].time <= m5[i].time) h1w.push(h1[hPtr++]);
     const start = winCap > 0 ? Math.max(0, i + 1 - winCap) : 0;
     const w = m5.slice(start, i + 1);
-    const sigs = eng.scan(st, w, meta, asset, h1w);
+    // ctx: extra trailing arg for strategy modules (Task 5) - legacy engines
+    // ignore it (fewer declared params than arguments passed).
+    const ctx = { regime: lookup(m5[i - 1].time), atr: atr14At(m5, i - 1) };
+    const sigs = eng.scan(st, w, meta, asset, h1w, ctx);
     if (!sigs || !sigs.length || sigs[0].bar !== w.length - 2) continue;
     const sig = sigs[0];
     cooldownUntil = i + 6;
@@ -70,12 +91,14 @@ function runAsset(asset, opts) {
     const sgn = sig.dir === 'BUY' ? 1 : -1;
     const risk = sgn * (fill.fillPrice - sig.sl);
     if (!(risk > 0)) { invalidFills++; continue; }
-    // PropTP ladder rebased to actual fill price (what a live EA would do)
+    // PropTP ladder rebased to actual fill price (what a live EA would do);
+    // multiples come from --bracket (default 1,1.5,2 - byte-identical to the
+    // previous hardcoded ladder).
     const trade = {
       dir: sig.dir, entry: fill.fillPrice, sl: sig.sl,
-      tp1: fill.fillPrice + sgn * risk,
-      tp2: fill.fillPrice + sgn * 1.5 * risk,
-      tp3: fill.fillPrice + sgn * 2 * risk,
+      tp1: fill.fillPrice + sgn * bracket[0] * risk,
+      tp2: fill.fillPrice + sgn * bracket[1] * risk,
+      tp3: fill.fillPrice + sgn * bracket[2] * risk,
     };
     const ex = simulateExits(trade, m5, fill.fillBarIdx, { maxBars: opts.maxbars });
     ambiguity += ex.ambiguity;
@@ -117,6 +140,7 @@ function main() {
     engine: arg('engine', 'v6f'),
     tf: arg('tf', 'M5'), // timeframe of the primary series ('M5' or 'H1')
     end: arg('end', null), // 'YYYY-MM-DD' — freeze the screening window's right edge (UTC)
+    bracket: arg('bracket', '1,1.5,2').split(',').map(Number), // tp1/tp2/tp3 multiples
   };
   if (!opts.datadir) { console.error('need --datadir'); process.exit(1); }
   const requested = arg('assets', null);

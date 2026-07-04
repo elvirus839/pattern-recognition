@@ -37,13 +37,46 @@ const ENGINES = {
     createState: () => ({ sw: new v6f.SwingTracker(), zo: new v6f.ZoneTracker() }),
     scan: (st, w, meta, asset, h1w) => scanV9(w, meta.type, meta.minGrade, st.sw, st.zo, asset, h1w),
   },
-  // strategy:<name> added in Task 5
 };
 
-function getEngine(name) {
-  if (name && name.startsWith('strategy:')) {
-    throw new Error(`unknown engine ${name} (strategy adapters not wired until Task 5)`);
+// strategy:<name>?k=v&k=v — loads truth/strategies/<name>.js and adapts its
+// `{create(params) -> {scan(w, meta, asset, ctx)}}` contract to the registry's
+// uniform `{createState, scan(st, w, meta, asset, h1w, ctx)}` shape. `ctx` is
+// the harness's extra trailing arg (Task 5); legacy adapters above ignore it,
+// strategy adapters ignore `h1w` and forward `ctx` straight through.
+function parseStrategyParams(qs) {
+  const params = {};
+  if (!qs) return params;
+  for (const pair of qs.split('&')) {
+    if (!pair) continue;
+    const eq = pair.indexOf('=');
+    if (eq === -1) { params[pair] = ''; continue; }
+    params[pair.slice(0, eq)] = pair.slice(eq + 1);
   }
+  return params;
+}
+
+function getStrategyEngine(name) {
+  const rest = name.slice('strategy:'.length);
+  const qIdx = rest.indexOf('?');
+  const modName = qIdx === -1 ? rest : rest.slice(0, qIdx);
+  const qs = qIdx === -1 ? '' : rest.slice(qIdx + 1);
+  let mod;
+  try {
+    mod = require(`./strategies/${modName}.js`);
+  } catch (e) {
+    if (e && e.code === 'MODULE_NOT_FOUND') throw new Error(`unknown engine ${name}`);
+    throw e;
+  }
+  const strat = mod.create(parseStrategyParams(qs));
+  return {
+    createState: () => ({}),
+    scan: (st, w, meta, asset, h1w, ctx) => strat.scan(w, meta, asset, ctx),
+  };
+}
+
+function getEngine(name) {
+  if (name && name.startsWith('strategy:')) return getStrategyEngine(name);
   if (ENGINES[name]) return ENGINES[name];
   throw new Error(`unknown engine ${name}`);
 }

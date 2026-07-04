@@ -1,0 +1,48 @@
+'use strict';
+// EMA(fast/slow) trend-follow: BUY when fast crosses above slow on the signal
+// bar and close > fast; SELL mirror. Stop = stopatr * ATR14. No pattern
+// detection - this is a CONTROL-CLASS candidate per the Phase 0 verdict.
+const { calcEMA } = require('../../engine_v4.js');   // verified export name in engine_v4.js
+
+function atr14(bars, i) {
+  let s = 0;
+  for (let k = i - 13; k <= i; k++) {
+    const tr = Math.max(bars[k].high - bars[k].low,
+      Math.abs(bars[k].high - bars[k - 1].close),
+      Math.abs(bars[k].low - bars[k - 1].close));
+    s += tr;
+  }
+  return s / 14;
+}
+
+function create(params = {}) {
+  const fast = Number(params.fast ?? 20);
+  const slow = Number(params.slow ?? 50);
+  const stopatr = Number(params.stopatr ?? 2);
+  const gate = params.gate || null;
+  return {
+    scan(w, meta, asset, ctx) {
+      const i = w.length - 2;                 // signal bar (last closed)
+      if (i < slow + 15) return null;
+      const closes = w.slice(0, i + 1).map(c => c.close);
+      const prev = closes.slice(0, -1);
+      const fNow = calcEMA(closes, fast), sNow = calcEMA(closes, slow);
+      const fPrev = calcEMA(prev, fast), sPrev = calcEMA(prev, slow);
+      const c = w[i];
+      let dir = null;
+      if (fPrev <= sPrev && fNow > sNow && c.close > fNow) dir = 'BUY';
+      if (fPrev >= sPrev && fNow < sNow && c.close < fNow) dir = 'SELL';
+      if (!dir) return null;
+      if (gate === 'trend') {
+        if (dir === 'BUY' && ctx.regime !== 'trend_up') return null;
+        if (dir === 'SELL' && ctx.regime !== 'trend_down') return null;
+      }
+      const a = atr14(w, i);
+      if (!(a > 0)) return null;
+      const sgn = dir === 'BUY' ? 1 : -1;
+      return [{ dir, entry: c.close, sl: c.close - sgn * stopatr * a,
+        isLimit: false, grade: 'A', patterns: ['ema_trend'], bar: i }];
+    },
+  };
+}
+module.exports = { create };
