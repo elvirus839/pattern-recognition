@@ -95,6 +95,52 @@ test('liq_sweep: near-miss (sweeps the pivot low but does NOT close back above i
   assert.strictEqual(sig, null);
 });
 
+// Strict-pivot tie: bar 75 dips to low=99.0, but bar 80 (inside bar 75's
+// own ±pivot=10 neighborhood [65,85], and vice versa) ties that exact low.
+// isPivotLow's "<=" check disqualifies BOTH candidates on a tie (not just
+// the later one - the check is symmetric), and every other bar in range is
+// baseline (99.7, itself tied many times over), so no confirmed pivot low
+// exists anywhere within `look` of the signal bar -> the sweep-fixture
+// signal bar 95 (unchanged from buildLiqSweepBuy) must NOT fire.
+function buildLiqSweepTiedPivot() {
+  const bars = baseline(97, 100.2, 100.7, 99.7, 100.2);
+  bars[75] = bar(100.2, 100.7, 99.0, 100.2);
+  bars[80] = bar(100.2, 100.7, 99.0, 100.2); // ties bar 75's low -> both disqualified
+  bars[95] = bar(100.0, 100.2, 98.5, 99.5);
+  return stamp(bars);
+}
+
+test('liq_sweep: strict-pivot tie disqualifies the pivot candidate - no signal', () => {
+  const bars = buildLiqSweepTiedPivot();
+  const w = bars.slice(0, 97);
+  const sig = liqSweep.create({}).scan(w, META, ASSET, {});
+  assert.strictEqual(sig, null);
+});
+
+// Simultaneous BUY+SELL on one signal bar: a pivot LOW at 70 (low=99.0,
+// high left at baseline) and a pivot HIGH at 80 (high=101.4, low left at
+// baseline) are both confirmed (k+pivot<=95) and within look=50 of signal
+// bar 95. Bar 95 sweeps below the pivot low (98.5<99.0) AND above the pivot
+// high (101.6>101.4) while closing between them (100.2) - satisfying BOTH
+// the BUY reclaim (100.2>99.0) and the SELL reclaim (100.2<101.4)
+// simultaneously. Per the ratified semantics, this must return null, not
+// pick either direction (prevents a systematic first-checked-direction bias
+// in the harness's sigs[0]).
+function buildLiqSweepBothDirections() {
+  const bars = baseline(97, 100.2, 100.7, 99.7, 100.2);
+  bars[70] = bar(100.2, 100.7, 99.0, 100.2); // pivot low candidate (high untouched)
+  bars[80] = bar(100.2, 101.4, 99.7, 100.2); // pivot high candidate (low untouched)
+  bars[95] = bar(100.2, 101.6, 98.5, 100.2); // sweeps both sides, closes between them
+  return stamp(bars);
+}
+
+test('liq_sweep: simultaneous BUY+SELL conditions on the same bar -> null (ambiguous)', () => {
+  const bars = buildLiqSweepBothDirections();
+  const w = bars.slice(0, 97);
+  const sig = liqSweep.create({}).scan(w, META, ASSET, {});
+  assert.strictEqual(sig, null);
+});
+
 test('liq_sweep: param validation is loud (non-positive/garbage pivot/look)', () => {
   assert.throws(() => liqSweep.create({ pivot: 0 }), /pivot must be > 0/);
   assert.throws(() => liqSweep.create({ pivot: -3 }), /pivot must be > 0/);
@@ -239,6 +285,121 @@ test('ob_retest: param validation is loud (non-positive/garbage disp/expiry)', (
   assert.doesNotThrow(() => obRetest.create({}));
 });
 
+// ─── no-lookahead: same in-place-mutation-of-w[i+1] technique as the
+// liq_sweep no-lookahead test above (see its header comment for the full
+// rationale). Fixture: buildObRetestBuy, i=90, w[91] is the one bar beyond
+// the signal bar. ───────────────────────────────────────────────────────
+test('ob_retest: scan never reads the bar beyond the signal bar (index i+1)', () => {
+  const bars = buildObRetestBuy();
+  const w = bars.slice(0, 92); // i = 90, w[91] is the one bar beyond i
+  const truncated = w.map((b, k) => (k === 91
+    ? { ...b, open: 1e9, high: 1e9, low: -1e9, close: -1e9, hour: 8, minute: 0 }
+    : b));
+
+  const ungatedPresent = obRetest.create({}).scan(w, META, ASSET, {});
+  const ungatedTruncated = obRetest.create({}).scan(truncated, META, ASSET, {});
+  assert.ok(ungatedPresent, 'sanity: the fixture must fire ungated');
+  assert.deepStrictEqual(ungatedPresent, ungatedTruncated,
+    'zone/ATR result must be identical regardless of the bar beyond i');
+
+  const gatedPresent = obRetest.create({ gate: 'kz' }).scan(w, META, ASSET, {});
+  const gatedTruncated = obRetest.create({ gate: 'kz' }).scan(truncated, META, ASSET, {});
+  assert.strictEqual(gatedPresent, null, 'sanity: signal bar hour=0 is outside every kz window');
+  assert.strictEqual(gatedTruncated, null,
+    'gate=kz must key off the signal bar, not the bar beyond it - must stay blocked');
+});
+
+// Consume-on-any-touch: the zone from the bar-70 displacement is first
+// touched at bar 75 (low=100.3 <= zone high 100.6) but closes back INSIDE
+// the zone (100.3, not > 100.6) - a failed tap that still retires the zone
+// per the ratified semantics. Bars 76-89 sit above the zone again (no new
+// displacement - they're doji, body=0). Bar 90 then touches the same zone
+// bounds a second time and closes back out correctly (101.0 > 100.6) - the
+// exact shape that would fire per buildObRetestBuy - but must NOT fire here
+// because the zone was already consumed by the failed tap at bar 75.
+function buildObRetestConsumed() {
+  const bars = baseline(92, 100.2, 100.7, 99.7, 100.2);
+  bars[60] = bar(100.5, 100.6, 99.9, 100.0); // OB: bearish body
+  bars[70] = bar(100.2, 105.3, 100.1, 105.2); // displacement: bullish
+  for (let k = 71; k <= 74; k++) bars[k] = bar(103, 103.5, 102.5, 103); // above zone, no touch
+  bars[75] = bar(103, 103.2, 100.3, 100.3); // FIRST touch: low<=100.6, close NOT >100.6 -> consumed
+  for (let k = 76; k <= 89; k++) bars[k] = bar(103, 103.5, 102.5, 103); // above zone again, no touch
+  bars[90] = bar(103, 103.2, 100.0, 101.0); // SECOND touch: would reclaim, but zone is gone
+  return stamp(bars);
+}
+
+test('ob_retest: zone consumed by a failed first tap - later correct-touch bar does NOT fire', () => {
+  const bars = buildObRetestConsumed();
+  const w = bars.slice(0, 92);
+  const sig = obRetest.create({}).scan(w, META, ASSET, {});
+  assert.strictEqual(sig, null);
+});
+
+// SELL mirror: bearish displacement at 70 (nearest prior bullish-bodied bar
+// at 60 is the OB, zone=[102.8,103.5]); signal bar 90 sweeps up into the
+// zone (high=103.4>=102.8) and closes back below it (102.4<102.8) -> SELL.
+// This fixture is the exact price-reflection of buildObRetestBuy (every
+// price P replaced by 203.4-P, which flips high<->low and bull<->bear
+// while preserving every ATR/displacement/gap magnitude exactly), so it
+// exercises the identical code path as the pinned BUY fixture, just mirrored.
+function buildObRetestSell() {
+  const bars = baseline(92, 103.2, 103.7, 102.7, 103.2);
+  bars[60] = bar(102.9, 103.5, 102.8, 103.4); // OB: bullish body
+  bars[70] = bar(103.2, 103.3, 98.1, 98.2); // displacement: bearish, |body|=5
+  for (let k = 71; k <= 89; k++) bars[k] = bar(100.4, 100.9, 99.9, 100.4); // below zone, no touch
+  bars[90] = bar(100.4, 103.4, 100.2, 102.4); // signal: touch + reclaim down
+  return stamp(bars);
+}
+
+test('ob_retest: SELL mirror on a bearish-displacement retest fires with correct entry/sl/bar', () => {
+  const bars = buildObRetestSell();
+  const i = 90;
+  const w = bars.slice(0, i + 2);
+  const sig = obRetest.create({}).scan(w, META, ASSET, {});
+  assert.ok(sig, 'expected a signal');
+  const s = sig[0];
+  assert.strictEqual(s.dir, 'SELL');
+  assert.strictEqual(s.entry, 102.4);
+  const expectedAtr = atr14(w, i);
+  assert.strictEqual(s.sl, 102.4 + 2 * expectedAtr, 'sl must be close + 2*ATR14 for SELL');
+  assert.strictEqual(s.bar, i);
+  assert.deepStrictEqual(s.patterns, ['ob_retest']);
+});
+
+// Expiry boundary: the module's own inequality is `k - active.d > expiry`
+// (strict), so k-d==60 must still fire and k-d==61 must not. Displacement
+// fixed at bar 20 (OB at bar 10); filler bars between the displacement and
+// the signal bar sit above the zone (no touch, no new displacement) so the
+// zone survives untouched until the signal bar itself, isolating the
+// expiry check as the only variable between the two fixtures.
+function buildObRetestExpiry(offset) {
+  const dispIdx = 20;
+  const k = dispIdx + offset;
+  const bars = baseline(k + 2, 100.2, 100.7, 99.7, 100.2);
+  bars[10] = bar(100.5, 100.6, 99.9, 100.0); // OB: bearish body
+  bars[dispIdx] = bar(100.2, 105.3, 100.1, 105.2); // displacement: bullish
+  for (let j = dispIdx + 1; j < k; j++) bars[j] = bar(103, 103.5, 102.5, 103); // above zone, no touch
+  bars[k] = bar(103, 103.2, 100.0, 101.0); // signal: touch + reclaim
+  return stamp(bars);
+}
+
+test('ob_retest: expiry boundary - exactly 60 bars after displacement still fires', () => {
+  const bars = buildObRetestExpiry(60);
+  const k = 80;
+  const w = bars.slice(0, k + 2);
+  const sig = obRetest.create({}).scan(w, META, ASSET, {});
+  assert.ok(sig, 'k-d==60 is not > expiry=60, so the zone must still be active');
+  assert.strictEqual(sig[0].dir, 'BUY');
+});
+
+test('ob_retest: expiry boundary - 61 bars after displacement does NOT fire (expired)', () => {
+  const bars = buildObRetestExpiry(61);
+  const k = 81;
+  const w = bars.slice(0, k + 2);
+  const sig = obRetest.create({}).scan(w, META, ASSET, {});
+  assert.strictEqual(sig, null, 'k-d==61 is > expiry=60, so the zone must have expired');
+});
+
 // ═══════════════════════════════════════════════════════════════════════
 // fvg_fill
 // ═══════════════════════════════════════════════════════════════════════
@@ -300,6 +461,87 @@ test('fvg_fill: param validation is loud (non-positive/garbage mingap/expiry)', 
   assert.throws(() => fvgFill.create({ expiry: 'abc' }), /expiry must be > 0/);
   assert.doesNotThrow(() => fvgFill.create());
   assert.doesNotThrow(() => fvgFill.create({}));
+});
+
+// ─── no-lookahead: same in-place-mutation-of-w[i+1] technique as the
+// liq_sweep/ob_retest no-lookahead tests above. Fixture: buildFvgFillBuy,
+// i=90, w[91] is the one bar beyond the signal bar. ──────────────────────
+test('fvg_fill: scan never reads the bar beyond the signal bar (index i+1)', () => {
+  const bars = buildFvgFillBuy();
+  const w = bars.slice(0, 92); // i = 90, w[91] is the one bar beyond i
+  const truncated = w.map((b, k) => (k === 91
+    ? { ...b, open: 1e9, high: 1e9, low: -1e9, close: -1e9, hour: 8, minute: 0 }
+    : b));
+
+  const ungatedPresent = fvgFill.create({}).scan(w, META, ASSET, {});
+  const ungatedTruncated = fvgFill.create({}).scan(truncated, META, ASSET, {});
+  assert.ok(ungatedPresent, 'sanity: the fixture must fire ungated');
+  assert.deepStrictEqual(ungatedPresent, ungatedTruncated,
+    'gap/ATR result must be identical regardless of the bar beyond i');
+
+  const gatedPresent = fvgFill.create({ gate: 'kz' }).scan(w, META, ASSET, {});
+  const gatedTruncated = fvgFill.create({ gate: 'kz' }).scan(truncated, META, ASSET, {});
+  assert.strictEqual(gatedPresent, null, 'sanity: signal bar hour=0 is outside every kz window');
+  assert.strictEqual(gatedTruncated, null,
+    'gate=kz must key off the signal bar, not the bar beyond it - must stay blocked');
+});
+
+// Consume-on-any-touch: the gap from the bar-70 FVG is first entered at bar
+// 75 (low=102.0 <= gap top 102.2) but closes back INSIDE the gap (102.0,
+// not > 102.2) - a failed tap that still retires the gap per the ratified
+// semantics. Bars 76-89 sit above the gap again (plateau, no new gap). Bar
+// 90 then re-enters the same gap bounds and closes back out correctly
+// (102.5 > 102.2) - the exact shape that would fire per buildFvgFillBuy -
+// but must NOT fire here because the gap was already consumed at bar 75.
+function buildFvgFillConsumed() {
+  const bars = baseline(92, 100.2, 100.7, 99.7, 100.2);
+  bars[68] = bar(100.2, 100.7, 99.7, 100.2); // k-2 anchor, high=100.7
+  bars[69] = bar(103, 103.5, 102.9, 103);
+  bars[70] = bar(103, 103.5, 102.2, 103); // k anchor, low=102.2 -> gap=1.5
+  for (let k = 71; k <= 74; k++) bars[k] = bar(103, 103.5, 102.9, 103); // plateau, no touch
+  bars[75] = bar(103, 103.1, 102.0, 102.0); // FIRST touch: low<=102.2, close NOT >102.2 -> consumed
+  for (let k = 76; k <= 89; k++) bars[k] = bar(103, 103.5, 102.9, 103); // plateau again, no touch
+  bars[90] = bar(103, 103.1, 101.9, 102.5); // SECOND touch: would reclaim, but gap is gone
+  return stamp(bars);
+}
+
+test('fvg_fill: gap consumed by a failed first tap - later correct-touch bar does NOT fire', () => {
+  const bars = buildFvgFillConsumed();
+  const w = bars.slice(0, 92);
+  const sig = fvgFill.create({}).scan(w, META, ASSET, {});
+  assert.strictEqual(sig, null);
+});
+
+// SELL mirror: bear FVG anchored at 70 (anchor 68 low=102.5 > gap-bar-70
+// high=101.0, gap=1.5); signal bar 90 retraces up into the gap
+// (high=101.3>=101.0) and closes back below it (100.7<101.0) -> SELL. This
+// fixture is the exact price-reflection of buildFvgFillBuy (every price P
+// replaced by 203.2-P, flipping high<->low and the gap direction while
+// preserving every gap/ATR magnitude exactly), so it exercises the
+// identical code path as the pinned BUY fixture, just mirrored.
+function buildFvgFillSell() {
+  const bars = baseline(92, 103.0, 103.5, 102.5, 103.0);
+  bars[68] = bar(103.0, 103.5, 102.5, 103.0); // k-2 anchor, low=102.5
+  bars[69] = bar(100.2, 100.3, 99.7, 100.2);
+  bars[70] = bar(100.2, 101.0, 99.7, 100.2); // k anchor, high=101.0 -> gap=1.5
+  for (let k = 71; k <= 89; k++) bars[k] = bar(100.2, 100.3, 99.7, 100.2); // plateau, no touch
+  bars[90] = bar(100.2, 101.3, 100.1, 100.7); // signal: retrace up + reclaim down
+  return stamp(bars);
+}
+
+test('fvg_fill: SELL mirror on a bear-FVG retrace fires with correct entry/sl/bar', () => {
+  const bars = buildFvgFillSell();
+  const i = 90;
+  const w = bars.slice(0, i + 2);
+  const sig = fvgFill.create({}).scan(w, META, ASSET, {});
+  assert.ok(sig, 'expected a signal');
+  const s = sig[0];
+  assert.strictEqual(s.dir, 'SELL');
+  assert.strictEqual(s.entry, 100.7);
+  const expectedAtr = atr14(w, i);
+  assert.strictEqual(s.sl, 100.7 + 2 * expectedAtr, 'sl must be close + 2*ATR14 for SELL');
+  assert.strictEqual(s.bar, i);
+  assert.deepStrictEqual(s.patterns, ['fvg_fill']);
 });
 
 // ═══════════════════════════════════════════════════════════════════════
