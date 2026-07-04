@@ -1,0 +1,3500 @@
+{
+  "screen": {
+    "ema10_40-H1-222-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 8,
+        "beatFrac": 0.5333333333333333,
+        "pooledNet": 0.9596856314537415,
+        "pooledGross": 1.097573936852687,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 2,
+        "beatFrac": 0.3333333333333333,
+        "pooledNet": 0.9060623029552245,
+        "pooledGross": 1.0111968167430732,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 2,
+        "beatFrac": 0.25,
+        "pooledNet": 0.9456192773091893,
+        "pooledGross": 1.0176400651447364,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 6,
+        "beatFrac": 0.8571428571428571,
+        "pooledNet": 1.1686546883841675,
+        "pooledGross": 1.2459899470435252,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      }
+    },
+    "ema10_40-H1-222-volexp": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 9,
+        "beatFrac": 0.6,
+        "pooledNet": 1.0040027843654526,
+        "pooledGross": 1.1133348284601159,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 0.8959138387154271,
+        "pooledGross": 0.9766800879661073,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 3,
+        "beatFrac": 0.375,
+        "pooledNet": 0.9655984466299472,
+        "pooledGross": 1.0246554370165153,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 5,
+        "beatFrac": 0.7142857142857143,
+        "pooledNet": 1.161794935827843,
+        "pooledGross": 1.2303014236133707,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      }
+    },
+    "ema10_40-H1-333-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 9,
+        "beatFrac": 0.6,
+        "pooledNet": 1.009637854458221,
+        "pooledGross": 1.13649862259826,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 3,
+        "beatFrac": 0.5,
+        "pooledNet": 0.9680607307012009,
+        "pooledGross": 1.0662391019199473,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 3,
+        "beatFrac": 0.375,
+        "pooledNet": 0.9794873237826026,
+        "pooledGross": 1.0449651083013196,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 6,
+        "beatFrac": 0.8571428571428571,
+        "pooledNet": 1.180561549740684,
+        "pooledGross": 1.249382920797459,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      }
+    },
+    "ema10_40-H1-333-volexp": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 11,
+        "beatFrac": 0.7333333333333333,
+        "pooledNet": 1.079083168916243,
+        "pooledGross": 1.1828947705223198,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 1,
+        "beatFrac": 0.16666666666666666,
+        "pooledNet": 0.9309769224058679,
+        "pooledGross": 1.0049205265519434,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 3,
+        "beatFrac": 0.375,
+        "pooledNet": 1.0125153870316959,
+        "pooledGross": 1.0672064460079174,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 6,
+        "beatFrac": 0.8571428571428571,
+        "pooledNet": 1.2379138917260932,
+        "pooledGross": 1.3022410450486253,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      }
+    },
+    "ema10_40-H1-trail-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 10,
+        "beatFrac": 0.6666666666666666,
+        "pooledNet": 1.051398176646595,
+        "pooledGross": 1.2004451150071687,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 2,
+        "beatFrac": 0.3333333333333333,
+        "pooledNet": 0.9936799319881814,
+        "pooledGross": 1.1085414310874082,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 5,
+        "beatFrac": 0.625,
+        "pooledNet": 1.0932057766884142,
+        "pooledGross": 1.175519663827399,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 5,
+        "beatFrac": 0.7142857142857143,
+        "pooledNet": 1.2877883960374987,
+        "pooledGross": 1.3741359707828842,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      }
+    },
+    "ema10_40-H1-trail-volexp": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 11,
+        "beatFrac": 0.7333333333333333,
+        "pooledNet": 1.119632071033877,
+        "pooledGross": 1.2401595455219308,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 0.8988476544618405,
+        "pooledGross": 0.9828625914250464,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 5,
+        "beatFrac": 0.625,
+        "pooledNet": 1.1138024753872673,
+        "pooledGross": 1.1818860321150089,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 4,
+        "beatFrac": 0.5714285714285714,
+        "pooledNet": 1.1408975554604988,
+        "pooledGross": 1.2126719239777932,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema10_40-H4-222-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 11,
+        "beatFrac": 0.7333333333333333,
+        "pooledNet": 1.1102914564724709,
+        "pooledGross": 1.1822784323573672,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 3,
+        "beatFrac": 0.5,
+        "pooledNet": 1.0346880739519844,
+        "pooledGross": 1.0900934718551745,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 2,
+        "beatFrac": 0.25,
+        "pooledNet": 1.022382721519144,
+        "pooledGross": 1.058227848101266,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 2,
+        "beatFrac": 0.2857142857142857,
+        "pooledNet": 1.1438171106421389,
+        "pooledGross": 1.187030136350045,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema10_40-H4-222-volexp": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 8,
+        "beatFrac": 0.5333333333333333,
+        "pooledNet": 1.1325097274767275,
+        "pooledGross": 1.1872789180415573,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 4,
+        "beatFrac": 0.6666666666666666,
+        "pooledNet": 1.0816577566202739,
+        "pooledGross": 1.1325819716897418,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 3,
+        "beatFrac": 0.375,
+        "pooledNet": 1.022990520007479,
+        "pooledGross": 1.0562347188264058,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 1,
+        "total": 7,
+        "beats": 1,
+        "beatFrac": 1,
+        "pooledNet": 1.5803413249502212,
+        "pooledGross": 1.6328481922518827,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema10_40-H4-333-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 12,
+        "beatFrac": 0.8,
+        "pooledNet": 1.182243446254483,
+        "pooledGross": 1.2500574052666622,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 3,
+        "beatFrac": 0.5,
+        "pooledNet": 1.0566444742085446,
+        "pooledGross": 1.1065761792530833,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 1,
+        "beatFrac": 0.125,
+        "pooledNet": 0.9770275459256282,
+        "pooledGross": 1.0073432044198896,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 3,
+        "beatFrac": 0.42857142857142855,
+        "pooledNet": 1.0419438370475769,
+        "pooledGross": 1.0767927225697824,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema10_40-H4-333-volexp": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 9,
+        "beatFrac": 0.6,
+        "pooledNet": 1.2174990194065645,
+        "pooledGross": 1.2703267704908108,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 4,
+        "beatFrac": 0.6666666666666666,
+        "pooledNet": 1.1092641382667914,
+        "pooledGross": 1.1552392289033857,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 3,
+        "beatFrac": 0.375,
+        "pooledNet": 1.0153995904325999,
+        "pooledGross": 1.0446626349892008,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 1,
+        "total": 7,
+        "beats": 1,
+        "beatFrac": 1,
+        "pooledNet": 1.4394650324558678,
+        "pooledGross": 1.481768711132653,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema10_40-H4-trail-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 11,
+        "beatFrac": 0.7333333333333333,
+        "pooledNet": 1.2523682700627907,
+        "pooledGross": 1.3330853756352898,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 3,
+        "beatFrac": 0.5,
+        "pooledNet": 1.10722081533854,
+        "pooledGross": 1.1670904835919986,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 4,
+        "beatFrac": 0.5,
+        "pooledNet": 1.0637084546816082,
+        "pooledGross": 1.1021666556793461,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 4,
+        "beatFrac": 0.5714285714285714,
+        "pooledNet": 1.4177482576904885,
+        "pooledGross": 1.470629514181954,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema10_40-H4-trail-volexp": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 7,
+        "beatFrac": 0.4666666666666667,
+        "pooledNet": 1.1962821268280213,
+        "pooledGross": 1.2548503450545265,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 4,
+        "beatFrac": 0.6666666666666666,
+        "pooledNet": 1.106065083299686,
+        "pooledGross": 1.1594013256360916,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 4,
+        "beatFrac": 0.5,
+        "pooledNet": 0.9941473667923103,
+        "pooledGross": 1.0284646926797798,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 1,
+        "total": 7,
+        "beats": 1,
+        "beatFrac": 1,
+        "pooledNet": 2.0281816368984225,
+        "pooledGross": 2.0966199984876948,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema20_50-H1-222-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 10,
+        "beatFrac": 0.6666666666666666,
+        "pooledNet": 0.9797281247485854,
+        "pooledGross": 1.1193179263411817,
+        "passA": true,
+        "passB": false,
+        "pass": false
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 4,
+        "beatFrac": 0.6666666666666666,
+        "pooledNet": 0.9826676862247794,
+        "pooledGross": 1.0941888064253686,
+        "passA": true,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 1,
+        "beatFrac": 0.125,
+        "pooledNet": 0.9380427491477279,
+        "pooledGross": 1.0086141915726772,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 6,
+        "beatFrac": 0.8571428571428571,
+        "pooledNet": 1.1063569866497462,
+        "pooledGross": 1.1779011787819254,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      }
+    },
+    "ema20_50-H1-222-volexp": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 10,
+        "beatFrac": 0.6666666666666666,
+        "pooledNet": 1.057156295300973,
+        "pooledGross": 1.1747932407196464,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 2,
+        "beatFrac": 0.3333333333333333,
+        "pooledNet": 0.9725800126178652,
+        "pooledGross": 1.0613559278350515,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 3,
+        "beatFrac": 0.375,
+        "pooledNet": 0.9682385768809338,
+        "pooledGross": 1.026370732208495,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 4,
+        "beatFrac": 0.5714285714285714,
+        "pooledNet": 1.0418407538715413,
+        "pooledGross": 1.10254125,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema20_50-H1-333-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 11,
+        "beatFrac": 0.7333333333333333,
+        "pooledNet": 1.0286407057952718,
+        "pooledGross": 1.156892442397217,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 4,
+        "beatFrac": 0.6666666666666666,
+        "pooledNet": 1.0747189908192671,
+        "pooledGross": 1.1814024444766345,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 1,
+        "beatFrac": 0.125,
+        "pooledNet": 0.9831529168534324,
+        "pooledGross": 1.0482597491416197,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 4,
+        "beatFrac": 0.5714285714285714,
+        "pooledNet": 1.1154850558310903,
+        "pooledGross": 1.1790907056798623,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema20_50-H1-333-volexp": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 11,
+        "beatFrac": 0.7333333333333333,
+        "pooledNet": 1.1203086429839342,
+        "pooledGross": 1.2304842139837542,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 2,
+        "beatFrac": 0.3333333333333333,
+        "pooledNet": 0.9963782698360408,
+        "pooledGross": 1.0767548023107911,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 5,
+        "beatFrac": 0.625,
+        "pooledNet": 1.0560970588151897,
+        "pooledGross": 1.11238354048339,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 5,
+        "beatFrac": 0.7142857142857143,
+        "pooledNet": 1.224937738729741,
+        "pooledGross": 1.2877773946360151,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      }
+    },
+    "ema20_50-H1-trail-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 11,
+        "beatFrac": 0.7333333333333333,
+        "pooledNet": 1.0783955237889709,
+        "pooledGross": 1.2306904032739312,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 4,
+        "beatFrac": 0.6666666666666666,
+        "pooledNet": 1.0889848777412425,
+        "pooledGross": 1.2117587855009624,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 3,
+        "beatFrac": 0.375,
+        "pooledNet": 1.0771084713847208,
+        "pooledGross": 1.157223675527707,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 6,
+        "beatFrac": 0.8571428571428571,
+        "pooledNet": 1.3088547215329935,
+        "pooledGross": 1.3937930956444269,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      }
+    },
+    "ema20_50-H1-trail-volexp": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 10,
+        "beatFrac": 0.6666666666666666,
+        "pooledNet": 1.147544515598469,
+        "pooledGross": 1.2753111332481786,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 2,
+        "beatFrac": 0.3333333333333333,
+        "pooledNet": 1.0468467237680708,
+        "pooledGross": 1.1437870041855707,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 6,
+        "beatFrac": 0.75,
+        "pooledNet": 1.0919260518311624,
+        "pooledGross": 1.157498746734801,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 6,
+        "beatFrac": 0.8571428571428571,
+        "pooledNet": 1.3583153772469776,
+        "pooledGross": 1.436077951094524,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      }
+    },
+    "ema20_50-H4-222-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 11,
+        "beatFrac": 0.7333333333333333,
+        "pooledNet": 1.1103218713924932,
+        "pooledGross": 1.1816699999234541,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 2,
+        "beatFrac": 0.3333333333333333,
+        "pooledNet": 0.9493284276200427,
+        "pooledGross": 1.000146627328605,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 0.9085591618898097,
+        "pooledGross": 0.9403508771929825,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 3,
+        "beatFrac": 0.42857142857142855,
+        "pooledNet": 1.027912331665901,
+        "pooledGross": 1.0671089989187525,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema20_50-H4-222-volexp": {
+      "crypto": {
+        "eligible": 13,
+        "total": 15,
+        "beats": 10,
+        "beatFrac": 0.7692307692307693,
+        "pooledNet": 1.2538639696920861,
+        "pooledGross": 1.3165375362339853,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 3,
+        "beatFrac": 0.5,
+        "pooledNet": 1.0823599107291213,
+        "pooledGross": 1.1331226834008443,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 2,
+        "beatFrac": 0.25,
+        "pooledNet": 0.9089532731262375,
+        "pooledGross": 0.9379562043795621,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 0,
+        "total": 7,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.0887434636615974,
+        "pooledGross": 1.1268194673015164,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema20_50-H4-333-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 12,
+        "beatFrac": 0.8,
+        "pooledNet": 1.2005445015268714,
+        "pooledGross": 1.2687368783640887,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 3,
+        "beatFrac": 0.5,
+        "pooledNet": 1.0867997192931902,
+        "pooledGross": 1.1378815793011139,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 3,
+        "beatFrac": 0.375,
+        "pooledNet": 0.9724191702292398,
+        "pooledGross": 1.0023851030110935,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 3,
+        "beatFrac": 0.42857142857142855,
+        "pooledNet": 1.1420020179388988,
+        "pooledGross": 1.18083857391694,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema20_50-H4-333-volexp": {
+      "crypto": {
+        "eligible": 13,
+        "total": 15,
+        "beats": 11,
+        "beatFrac": 0.8461538461538461,
+        "pooledNet": 1.38606433848864,
+        "pooledGross": 1.4480050777224671,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 4,
+        "beatFrac": 0.6666666666666666,
+        "pooledNet": 1.2598084726145748,
+        "pooledGross": 1.3117078055998255,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 3,
+        "beatFrac": 0.375,
+        "pooledNet": 0.9422972983822401,
+        "pooledGross": 0.9688524590163935,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 0,
+        "total": 7,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.2281846007548074,
+        "pooledGross": 1.2666373543927,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema20_50-H4-trail-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 9,
+        "beatFrac": 0.6,
+        "pooledNet": 1.2308745681764814,
+        "pooledGross": 1.3096666340143326,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 3,
+        "beatFrac": 0.5,
+        "pooledNet": 1.0846040327703366,
+        "pooledGross": 1.1419450764431835,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 3,
+        "beatFrac": 0.375,
+        "pooledNet": 1.0050602810662144,
+        "pooledGross": 1.0406593206721895,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 7,
+        "total": 7,
+        "beats": 3,
+        "beatFrac": 0.42857142857142855,
+        "pooledNet": 1.2657723097870681,
+        "pooledGross": 1.3138081392618215,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema20_50-H4-trail-volexp": {
+      "crypto": {
+        "eligible": 13,
+        "total": 15,
+        "beats": 8,
+        "beatFrac": 0.6153846153846154,
+        "pooledNet": 1.3589510482894183,
+        "pooledGross": 1.4267574083667063,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 4,
+        "beatFrac": 0.6666666666666666,
+        "pooledNet": 1.1929026387625117,
+        "pooledGross": 1.2494273287462088,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 2,
+        "beatFrac": 0.25,
+        "pooledNet": 0.8592489917457886,
+        "pooledGross": 0.8885620196231986,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 0,
+        "total": 7,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.387922168391029,
+        "pooledGross": 1.4389105699913587,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema50_200-H1-222-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 10,
+        "beatFrac": 0.6666666666666666,
+        "pooledNet": 1.0322227396446788,
+        "pooledGross": 1.1693838905019696,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 0.8666521866474483,
+        "pooledGross": 0.9616765845070423,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 4,
+        "beatFrac": 0.5,
+        "pooledNet": 0.9797414736804498,
+        "pooledGross": 1.0497737556561086,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 6,
+        "total": 7,
+        "beats": 2,
+        "beatFrac": 0.3333333333333333,
+        "pooledNet": 1.0593735815383343,
+        "pooledGross": 1.1335533783783782,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema50_200-H1-222-volexp": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 12,
+        "beatFrac": 0.8,
+        "pooledNet": 1.1093208031152564,
+        "pooledGross": 1.229118323483391,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 2,
+        "beatFrac": 0.3333333333333333,
+        "pooledNet": 0.9355004648480894,
+        "pooledGross": 1.0179188356164384,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 3,
+        "beatFrac": 0.375,
+        "pooledNet": 0.9901560895627316,
+        "pooledGross": 1.048048048048048,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 0,
+        "total": 7,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.092807939070766,
+        "pooledGross": 1.147478082191781,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema50_200-H1-333-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 10,
+        "beatFrac": 0.6666666666666666,
+        "pooledNet": 1.0771390310451099,
+        "pooledGross": 1.202790287112363,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 1,
+        "beatFrac": 0.16666666666666666,
+        "pooledNet": 0.9304175374122022,
+        "pooledGross": 1.0194470681458,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 5,
+        "beatFrac": 0.625,
+        "pooledNet": 1.041226592904701,
+        "pooledGross": 1.1064601615074026,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "stocks": {
+        "eligible": 6,
+        "total": 7,
+        "beats": 3,
+        "beatFrac": 0.5,
+        "pooledNet": 1.151730777692096,
+        "pooledGross": 1.2228236363636362,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema50_200-H1-333-volexp": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 12,
+        "beatFrac": 0.8,
+        "pooledNet": 1.1874751672008097,
+        "pooledGross": 1.3009839884577596,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 3,
+        "beatFrac": 0.5,
+        "pooledNet": 1.026849713138318,
+        "pooledGross": 1.1064816770186336,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 3,
+        "beatFrac": 0.375,
+        "pooledNet": 1.0004993105919815,
+        "pooledGross": 1.0522664,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 0,
+        "total": 7,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.3188263032896281,
+        "pooledGross": 1.3767835443037975,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema50_200-H1-trail-none": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 7,
+        "beatFrac": 0.4666666666666667,
+        "pooledNet": 1.0415267301888382,
+        "pooledGross": 1.1819918095354316,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 2,
+        "beatFrac": 0.3333333333333333,
+        "pooledNet": 0.9368488717921143,
+        "pooledGross": 1.0400128374459328,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 4,
+        "beatFrac": 0.5,
+        "pooledNet": 1.0623558765531558,
+        "pooledGross": 1.1393249429101509,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 6,
+        "total": 7,
+        "beats": 2,
+        "beatFrac": 0.3333333333333333,
+        "pooledNet": 1.348358081087004,
+        "pooledGross": 1.4409794507043532,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema50_200-H1-trail-volexp": {
+      "crypto": {
+        "eligible": 15,
+        "total": 15,
+        "beats": 12,
+        "beatFrac": 0.8,
+        "pooledNet": 1.176635767142805,
+        "pooledGross": 1.3043998160106454,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "fxmetals": {
+        "eligible": 6,
+        "total": 6,
+        "beats": 3,
+        "beatFrac": 0.5,
+        "pooledNet": 0.986247623820522,
+        "pooledGross": 1.0757941672224054,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 8,
+        "total": 8,
+        "beats": 3,
+        "beatFrac": 0.375,
+        "pooledNet": 1.0502147610314532,
+        "pooledGross": 1.1131617194127743,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 0,
+        "total": 7,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.6074382213020877,
+        "pooledGross": 1.6846711906653937,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema50_200-H4-222-none": {
+      "crypto": {
+        "eligible": 13,
+        "total": 15,
+        "beats": 6,
+        "beatFrac": 0.46153846153846156,
+        "pooledNet": 0.99083961000633,
+        "pooledGross": 1.050812253594449,
+        "passA": false,
+        "passB": false,
+        "pass": false
+      },
+      "fxmetals": {
+        "eligible": 4,
+        "total": 6,
+        "beats": 4,
+        "beatFrac": 1,
+        "pooledNet": 1.4615977617899962,
+        "pooledGross": 1.5462962962962963,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "indices": {
+        "eligible": 5,
+        "total": 8,
+        "beats": 2,
+        "beatFrac": 0.4,
+        "pooledNet": 1.0970974491651213,
+        "pooledGross": 1.135619512195122,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 0,
+        "total": 7,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.700619238517151,
+        "pooledGross": 1.7654203605396062,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema50_200-H4-222-volexp": {
+      "crypto": {
+        "eligible": 12,
+        "total": 15,
+        "beats": 5,
+        "beatFrac": 0.4166666666666667,
+        "pooledNet": 1.0052120514101412,
+        "pooledGross": 1.0549763960538288,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "fxmetals": {
+        "eligible": 0,
+        "total": 6,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.3306976001487651,
+        "pooledGross": 1.3958333333333333,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 0,
+        "total": 8,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.0719347780225388,
+        "pooledGross": 1.1030200000000001,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 0,
+        "total": 7,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.249258408188845,
+        "pooledGross": 1.2886125437094043,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema50_200-H4-333-none": {
+      "crypto": {
+        "eligible": 13,
+        "total": 15,
+        "beats": 7,
+        "beatFrac": 0.5384615384615384,
+        "pooledNet": 1.05444174179329,
+        "pooledGross": 1.111360771749357,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "fxmetals": {
+        "eligible": 4,
+        "total": 6,
+        "beats": 3,
+        "beatFrac": 0.75,
+        "pooledNet": 1.4954519169871587,
+        "pooledGross": 1.5722166666666666,
+        "passA": true,
+        "passB": true,
+        "pass": true
+      },
+      "indices": {
+        "eligible": 5,
+        "total": 8,
+        "beats": 2,
+        "beatFrac": 0.4,
+        "pooledNet": 1.176888728763707,
+        "pooledGross": 1.2132695652173913,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 0,
+        "total": 7,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 2.2554868423897756,
+        "pooledGross": 2.332799285965734,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema50_200-H4-333-volexp": {
+      "crypto": {
+        "eligible": 12,
+        "total": 15,
+        "beats": 5,
+        "beatFrac": 0.4166666666666667,
+        "pooledNet": 1.0266116112715178,
+        "pooledGross": 1.0723911675188178,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "fxmetals": {
+        "eligible": 0,
+        "total": 6,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.364192833564088,
+        "pooledGross": 1.423898181818182,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 0,
+        "total": 8,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.2438548084172398,
+        "pooledGross": 1.2754727272727273,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 0,
+        "total": 7,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.5929253776354653,
+        "pooledGross": 1.6379123691493744,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema50_200-H4-trail-none": {
+      "crypto": {
+        "eligible": 13,
+        "total": 15,
+        "beats": 7,
+        "beatFrac": 0.5384615384615384,
+        "pooledNet": 1.122482217340548,
+        "pooledGross": 1.189302931428405,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "fxmetals": {
+        "eligible": 4,
+        "total": 6,
+        "beats": 1,
+        "beatFrac": 0.25,
+        "pooledNet": 1.2382428083511865,
+        "pooledGross": 1.3163939719727344,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 5,
+        "total": 8,
+        "beats": 2,
+        "beatFrac": 0.4,
+        "pooledNet": 1.0950236729337015,
+        "pooledGross": 1.1365375883764675,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 0,
+        "total": 7,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 2.5564904551718723,
+        "pooledGross": 2.644330577184597,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    },
+    "ema50_200-H4-trail-volexp": {
+      "crypto": {
+        "eligible": 12,
+        "total": 15,
+        "beats": 4,
+        "beatFrac": 0.3333333333333333,
+        "pooledNet": 1.077399481555334,
+        "pooledGross": 1.1302015806825452,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "fxmetals": {
+        "eligible": 0,
+        "total": 6,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.2606947574817315,
+        "pooledGross": 1.3250636598170031,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "indices": {
+        "eligible": 0,
+        "total": 8,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.0288934933604383,
+        "pooledGross": 1.0611569741822195,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      },
+      "stocks": {
+        "eligible": 0,
+        "total": 7,
+        "beats": 0,
+        "beatFrac": 0,
+        "pooledNet": 1.7136286862580885,
+        "pooledGross": 1.7636404507279373,
+        "passA": false,
+        "passB": true,
+        "pass": false
+      }
+    }
+  },
+  "pathA": {
+    "ema10_40-H1-222-none": {
+      "stocks": {
+        "half1Net": 1.128539051106041,
+        "half2Net": 1.2431704063554427,
+        "n1": 774,
+        "n2": 435,
+        "hold": true
+      }
+    },
+    "ema10_40-H1-222-volexp": {
+      "crypto": {
+        "half1Net": 1.0036982924435864,
+        "half2Net": 1.0047369332108635,
+        "n1": 4430,
+        "n2": 1833,
+        "hold": true
+      },
+      "stocks": {
+        "half1Net": 1.0972604112316906,
+        "half2Net": 1.2767166491985011,
+        "n1": 341,
+        "n2": 205,
+        "hold": true
+      }
+    },
+    "ema10_40-H1-333-none": {
+      "crypto": {
+        "half1Net": 1.0084991855078014,
+        "half2Net": 1.0126759004252657,
+        "n1": 13138,
+        "n2": 4926,
+        "hold": true
+      },
+      "stocks": {
+        "half1Net": 1.1743464533663397,
+        "half2Net": 1.191683942794234,
+        "n1": 774,
+        "n2": 435,
+        "hold": true
+      }
+    },
+    "ema10_40-H1-333-volexp": {
+      "crypto": {
+        "half1Net": 1.0717986967657256,
+        "half2Net": 1.096716819480009,
+        "n1": 4430,
+        "n2": 1833,
+        "hold": true
+      },
+      "stocks": {
+        "half1Net": 1.2239538045868879,
+        "half2Net": 1.2614297363039269,
+        "n1": 341,
+        "n2": 205,
+        "hold": true
+      }
+    },
+    "ema10_40-H1-trail-none": {
+      "crypto": {
+        "half1Net": 1.011058902757218,
+        "half2Net": 1.1595524408836895,
+        "n1": 13138,
+        "n2": 4926,
+        "hold": true
+      },
+      "indices": {
+        "half1Net": 1.174173995810647,
+        "half2Net": 0.9593699561532926,
+        "n1": 2727,
+        "n2": 1577,
+        "hold": false
+      },
+      "stocks": {
+        "half1Net": 1.3628924232348638,
+        "half2Net": 1.1520981982252063,
+        "n1": 774,
+        "n2": 435,
+        "hold": true
+      }
+    },
+    "ema10_40-H1-trail-volexp": {
+      "crypto": {
+        "half1Net": 1.0940284571126753,
+        "half2Net": 1.1821558688628842,
+        "n1": 4430,
+        "n2": 1833,
+        "hold": true
+      },
+      "indices": {
+        "half1Net": 1.2080911252221016,
+        "half2Net": 0.9736813249598045,
+        "n1": 1200,
+        "n2": 765,
+        "hold": false
+      }
+    },
+    "ema10_40-H4-222-none": {
+      "crypto": {
+        "half1Net": 1.0909553012151099,
+        "half2Net": 1.1595710759796496,
+        "n1": 3211,
+        "n2": 1294,
+        "hold": true
+      }
+    },
+    "ema10_40-H4-222-volexp": {
+      "fxmetals": {
+        "half1Net": 1.0913485956423155,
+        "half2Net": 1.0649088543460032,
+        "n1": 290,
+        "n2": 166,
+        "hold": true
+      }
+    },
+    "ema10_40-H4-333-none": {
+      "crypto": {
+        "half1Net": 1.2022537544549026,
+        "half2Net": 1.1330753035838346,
+        "n1": 3211,
+        "n2": 1294,
+        "hold": true
+      }
+    },
+    "ema10_40-H4-333-volexp": {
+      "crypto": {
+        "half1Net": 1.2618871655505925,
+        "half2Net": 1.1217976111688879,
+        "n1": 980,
+        "n2": 440,
+        "hold": true
+      },
+      "fxmetals": {
+        "half1Net": 1.194956555378145,
+        "half2Net": 0.966190534236101,
+        "n1": 290,
+        "n2": 166,
+        "hold": false
+      }
+    },
+    "ema10_40-H4-trail-none": {
+      "crypto": {
+        "half1Net": 1.2790246802636813,
+        "half2Net": 1.183827044873649,
+        "n1": 3211,
+        "n2": 1294,
+        "hold": true
+      }
+    },
+    "ema10_40-H4-trail-volexp": {
+      "fxmetals": {
+        "half1Net": 1.2064431740633914,
+        "half2Net": 0.934358246786748,
+        "n1": 290,
+        "n2": 166,
+        "hold": false
+      }
+    },
+    "ema20_50-H1-222-none": {
+      "stocks": {
+        "half1Net": 1.1123114544904453,
+        "half2Net": 1.0967226171688789,
+        "n1": 504,
+        "n2": 310,
+        "hold": true
+      }
+    },
+    "ema20_50-H1-222-volexp": {
+      "crypto": {
+        "half1Net": 1.0747499365707915,
+        "half2Net": 1.0148409718165952,
+        "n1": 3215,
+        "n2": 1304,
+        "hold": true
+      }
+    },
+    "ema20_50-H1-333-none": {
+      "crypto": {
+        "half1Net": 1.0291411059335638,
+        "half2Net": 1.0273502108286865,
+        "n1": 8780,
+        "n2": 3397,
+        "hold": true
+      },
+      "fxmetals": {
+        "half1Net": 1.0575022089315897,
+        "half2Net": 1.1059909193797683,
+        "n1": 1609,
+        "n2": 903,
+        "hold": true
+      }
+    },
+    "ema20_50-H1-333-volexp": {
+      "crypto": {
+        "half1Net": 1.1314621061940233,
+        "half2Net": 1.0931536762192413,
+        "n1": 3215,
+        "n2": 1304,
+        "hold": true
+      },
+      "indices": {
+        "half1Net": 1.0844454965664798,
+        "half2Net": 1.0113809309176216,
+        "n1": 896,
+        "n2": 556,
+        "hold": true
+      },
+      "stocks": {
+        "half1Net": 1.362633712338307,
+        "half2Net": 1.029314499406524,
+        "n1": 228,
+        "n2": 149,
+        "hold": true
+      }
+    },
+    "ema20_50-H1-trail-none": {
+      "crypto": {
+        "half1Net": 1.03099965035195,
+        "half2Net": 1.2009987396976962,
+        "n1": 8780,
+        "n2": 3397,
+        "hold": true
+      },
+      "fxmetals": {
+        "half1Net": 1.0668009904777627,
+        "half2Net": 1.1291722161213262,
+        "n1": 1609,
+        "n2": 903,
+        "hold": true
+      },
+      "stocks": {
+        "half1Net": 1.382542223604105,
+        "half2Net": 1.1929286707237028,
+        "n1": 504,
+        "n2": 310,
+        "hold": true
+      }
+    },
+    "ema20_50-H1-trail-volexp": {
+      "crypto": {
+        "half1Net": 1.1413672560176622,
+        "half2Net": 1.1627443275719833,
+        "n1": 3215,
+        "n2": 1304,
+        "hold": true
+      },
+      "indices": {
+        "half1Net": 1.2390458212517035,
+        "half2Net": 0.8688654752865603,
+        "n1": 896,
+        "n2": 556,
+        "hold": false
+      },
+      "stocks": {
+        "half1Net": 1.4956781469323674,
+        "half2Net": 1.1553584114098199,
+        "n1": 228,
+        "n2": 149,
+        "hold": true
+      }
+    },
+    "ema20_50-H4-222-none": {
+      "crypto": {
+        "half1Net": 1.1351920734977696,
+        "half2Net": 1.0502854709686802,
+        "n1": 2175,
+        "n2": 872,
+        "hold": true
+      }
+    },
+    "ema20_50-H4-222-volexp": {
+      "crypto": {
+        "half1Net": 1.359855860298651,
+        "half2Net": 1.0276681213479741,
+        "n1": 696,
+        "n2": 291,
+        "hold": true
+      }
+    },
+    "ema20_50-H4-333-none": {
+      "crypto": {
+        "half1Net": 1.2440187219966077,
+        "half2Net": 1.096108601903595,
+        "n1": 2175,
+        "n2": 872,
+        "hold": true
+      }
+    },
+    "ema20_50-H4-333-volexp": {
+      "crypto": {
+        "half1Net": 1.5082130966811278,
+        "half2Net": 1.1231075499635144,
+        "n1": 696,
+        "n2": 291,
+        "hold": true
+      },
+      "fxmetals": {
+        "half1Net": 1.4313453706707027,
+        "half2Net": 0.95419866933946,
+        "n1": 202,
+        "n2": 102,
+        "hold": false
+      }
+    },
+    "ema20_50-H4-trail-none": {
+      "crypto": {
+        "half1Net": 1.3035839464901435,
+        "half2Net": 1.0551386552051685,
+        "n1": 2175,
+        "n2": 872,
+        "hold": true
+      }
+    },
+    "ema20_50-H4-trail-volexp": {
+      "crypto": {
+        "half1Net": 1.4747793329416823,
+        "half2Net": 1.1068722373127275,
+        "n1": 696,
+        "n2": 291,
+        "hold": true
+      },
+      "fxmetals": {
+        "half1Net": 1.327747069373794,
+        "half2Net": 0.9530417213390774,
+        "n1": 202,
+        "n2": 102,
+        "hold": false
+      }
+    },
+    "ema50_200-H1-222-none": {
+      "crypto": {
+        "half1Net": 1.041125164108631,
+        "half2Net": 1.0108440991554346,
+        "n1": 2887,
+        "n2": 1182,
+        "hold": true
+      }
+    },
+    "ema50_200-H1-222-volexp": {
+      "crypto": {
+        "half1Net": 1.159158386556213,
+        "half2Net": 0.995246310961034,
+        "n1": 1451,
+        "n2": 594,
+        "hold": false
+      }
+    },
+    "ema50_200-H1-333-none": {
+      "crypto": {
+        "half1Net": 1.0752245790780024,
+        "half2Net": 1.081781936569613,
+        "n1": 2887,
+        "n2": 1182,
+        "hold": true
+      },
+      "indices": {
+        "half1Net": 1.0069887823880252,
+        "half2Net": 1.101244957303101,
+        "n1": 643,
+        "n2": 377,
+        "hold": true
+      }
+    },
+    "ema50_200-H1-333-volexp": {
+      "crypto": {
+        "half1Net": 1.20905386597378,
+        "half2Net": 1.1363273495477146,
+        "n1": 1451,
+        "n2": 594,
+        "hold": true
+      }
+    },
+    "ema50_200-H1-trail-volexp": {
+      "crypto": {
+        "half1Net": 1.1752029366816834,
+        "half2Net": 1.1799730526683918,
+        "n1": 1451,
+        "n2": 594,
+        "hold": true
+      }
+    },
+    "ema50_200-H4-222-none": {
+      "fxmetals": {
+        "half1Net": 1.5065352383569164,
+        "half2Net": 1.378061425149272,
+        "n1": 127,
+        "n2": 66,
+        "hold": true
+      }
+    },
+    "ema50_200-H4-333-none": {
+      "fxmetals": {
+        "half1Net": 1.6379573408438268,
+        "half2Net": 1.2446451868959607,
+        "n1": 127,
+        "n2": 66,
+        "hold": true
+      }
+    }
+  },
+  "pathB": {
+    "selections": {
+      "BTCUSDT": {
+        "slug": "ema50_200-H4-trail-volexp",
+        "trainNet": 3.3216928281543034,
+        "trainN": 33,
+        "testN": 4,
+        "testNet": 0.47901304594441296,
+        "testGross": 0.5716677129106508,
+        "counted": false
+      },
+      "ETHUSDT": {
+        "slug": "ema20_50-H4-trail-none",
+        "trainNet": 1.7346261917187467,
+        "trainN": 202,
+        "testN": 27,
+        "testNet": 0.9844793133203141,
+        "testGross": 1.0539166844589944,
+        "counted": true
+      },
+      "SOLUSDT": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "trainNet": 2.4347798906688833,
+        "trainN": 85,
+        "testN": 12,
+        "testNet": 0.3738630460240731,
+        "testGross": 0.38889999999999997,
+        "counted": false
+      },
+      "WIFUSDT": {
+        "slug": "ema20_50-H4-trail-none",
+        "trainNet": 1.4925155176634932,
+        "trainN": 55,
+        "testN": 27,
+        "testNet": 1.1488664636238848,
+        "testGross": 1.2108105700381955,
+        "counted": true
+      },
+      "JUPUSDT": {
+        "slug": "ema10_40-H4-222-none",
+        "trainNet": 1.7186436777400906,
+        "trainN": 71,
+        "testN": 49,
+        "testNet": 0.6931111956411682,
+        "testGross": 0.7428571428571429,
+        "counted": true
+      },
+      "BNBUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "trainNet": 1.6407444535577222,
+        "trainN": 61,
+        "testN": 9,
+        "testNet": 1.4138918210024627,
+        "testGross": 1.5,
+        "counted": false
+      },
+      "XRPUSDT": {
+        "slug": "ema10_40-H4-333-volexp",
+        "trainNet": 1.5401561704294693,
+        "trainN": 91,
+        "testN": 14,
+        "testNet": 2.4742350052805553,
+        "testGross": 2.613571428571429,
+        "counted": false
+      },
+      "ADAUSDT": {
+        "slug": "ema20_50-H4-trail-volexp",
+        "trainNet": 2.8368530723957948,
+        "trainN": 64,
+        "testN": 9,
+        "testNet": 0.6296548521900635,
+        "testGross": 0.6650859990355247,
+        "counted": false
+      },
+      "DOGEUSDT": {
+        "slug": "ema50_200-H4-333-none",
+        "trainNet": 1.476038502338589,
+        "trainN": 50,
+        "testN": 10,
+        "testNet": 1.546595181066891,
+        "testGross": 1.6569333333333336,
+        "counted": false
+      },
+      "AVAXUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "trainNet": 1.9243032618785476,
+        "trainN": 45,
+        "testN": 10,
+        "testNet": 0.31908752127178336,
+        "testGross": 0.3333333333333333,
+        "counted": false
+      },
+      "LINKUSDT": {
+        "slug": "ema20_50-H4-trail-none",
+        "trainNet": 1.4187914507729884,
+        "trainN": 204,
+        "testN": 31,
+        "testNet": 0.9516814014741617,
+        "testGross": 1.0225409506447551,
+        "counted": true
+      },
+      "LTCUSDT": {
+        "slug": "ema20_50-H4-trail-volexp",
+        "trainNet": 1.29389324033737,
+        "trainN": 67,
+        "testN": 11,
+        "testNet": 0.12866213525898526,
+        "testGross": 0.14188965364937978,
+        "counted": false
+      },
+      "DOTUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "trainNet": 1.6856129170653642,
+        "trainN": 65,
+        "testN": 10,
+        "testNet": 0.9524534991620849,
+        "testGross": 0.9944142857142858,
+        "counted": false
+      },
+      "NEARUSDT": {
+        "slug": "ema50_200-H4-trail-none",
+        "trainNet": 1.8298929842388783,
+        "trainN": 41,
+        "testN": 12,
+        "testNet": 0.932928975339637,
+        "testGross": 0.9727168328800242,
+        "counted": false
+      },
+      "ATOMUSDT": {
+        "slug": "ema20_50-H1-333-volexp",
+        "trainNet": 1.3398947809445316,
+        "trainN": 312,
+        "testN": 48,
+        "testNet": 1.2435639410620842,
+        "testGross": 1.3735634815255713,
+        "counted": true
+      },
+      "GBPJPY": {
+        "slug": "ema20_50-H4-333-volexp",
+        "trainNet": 1.7815488775294055,
+        "trainN": 40,
+        "testN": 9,
+        "testNet": 0.4137653283708529,
+        "testGross": 0.4342428571428571,
+        "counted": false
+      },
+      "USDJPY": {
+        "slug": "ema10_40-H4-trail-none",
+        "trainNet": 1.4003707584233338,
+        "trainN": 127,
+        "testN": 36,
+        "testNet": 0.9209725560120939,
+        "testGross": 0.9715652404996014,
+        "counted": true
+      },
+      "EURUSD": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "trainNet": 1.4585300633936864,
+        "trainN": 70,
+        "testN": 13,
+        "testNet": 0.7187132303885296,
+        "testGross": 0.7599249999999999,
+        "counted": false
+      },
+      "GBPUSD": {
+        "slug": "ema20_50-H1-trail-volexp",
+        "trainNet": 1.282073891274945,
+        "trainN": 172,
+        "testN": 40,
+        "testNet": 0.7823148725932311,
+        "testGross": 0.8527771015556158,
+        "counted": true
+      },
+      "XAUUSD": {
+        "slug": "ema50_200-H1-trail-none",
+        "trainNet": 1.4593396348803604,
+        "trainN": 105,
+        "testN": 20,
+        "testNet": 1.1551601039968746,
+        "testGross": 1.1912191883143828,
+        "counted": true
+      },
+      "XAGUSD": {
+        "slug": "ema20_50-H4-333-volexp",
+        "trainNet": 1.8208967733941674,
+        "trainN": 43,
+        "testN": 5,
+        "testNet": 0.7329841650554346,
+        "testGross": 0.75,
+        "counted": false
+      },
+      "SPX500": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "trainNet": 2.0408216901565486,
+        "trainN": 75,
+        "testN": 20,
+        "testNet": 0.29088474052650604,
+        "testGross": 0.3091819980634025,
+        "counted": true
+      },
+      "NAS100": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "trainNet": 1.57766521849823,
+        "trainN": 84,
+        "testN": 21,
+        "testNet": 0.44783591610770807,
+        "testGross": 0.4662058020113232,
+        "counted": true
+      },
+      "US30": {
+        "slug": "ema50_200-H1-trail-volexp",
+        "trainNet": 1.8931431764361542,
+        "trainN": 64,
+        "testN": 12,
+        "testNet": 0.6148811465490935,
+        "testGross": 0.6673111111111112,
+        "counted": false
+      },
+      "DAX40": {
+        "slug": "ema50_200-H4-333-none",
+        "trainNet": 2.100340985600417,
+        "trainN": 31,
+        "testN": 9,
+        "testNet": 2.3235242394044198,
+        "testGross": 2.4,
+        "counted": false
+      },
+      "FTSE100": {
+        "slug": "ema20_50-H4-trail-none",
+        "trainNet": 1.207885434234868,
+        "trainN": 93,
+        "testN": 13,
+        "testNet": 1.8453193020944023,
+        "testGross": 1.9795844690337372,
+        "counted": false
+      },
+      "NIK225": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "trainNet": 1.6906268652423109,
+        "trainN": 47,
+        "testN": 19,
+        "testNet": 1.1198750731992972,
+        "testGross": 1.1491876158134577,
+        "counted": true
+      },
+      "STOXX50": {
+        "slug": "ema20_50-H1-trail-volexp",
+        "trainNet": 1.3020896700529554,
+        "trainN": 92,
+        "testN": 27,
+        "testNet": 1.9059347302209697,
+        "testGross": 2.012106143035249,
+        "counted": true
+      },
+      "CAC40": {
+        "slug": "ema20_50-H1-trail-volexp",
+        "trainNet": 1.2219234680322837,
+        "trainN": 94,
+        "testN": 23,
+        "testNet": 1.6883968517871033,
+        "testGross": 1.7767556918336818,
+        "counted": true
+      },
+      "AAPL": {
+        "slug": "ema10_40-H1-333-none",
+        "trainNet": 1.5627760572676042,
+        "trainN": 136,
+        "testN": 26,
+        "testNet": 1.2430914438591534,
+        "testGross": 1.3517176470588235,
+        "counted": true
+      },
+      "MSFT": {
+        "slug": "ema10_40-H1-trail-volexp",
+        "trainNet": 1.5708984798770795,
+        "trainN": 80,
+        "testN": 17,
+        "testNet": 1.2143875694546884,
+        "testGross": 1.3368599282762101,
+        "counted": true
+      },
+      "NVDA": {
+        "slug": "ema20_50-H4-trail-none",
+        "trainNet": 2.3856645513837473,
+        "trainN": 33,
+        "testN": 11,
+        "testNet": 0.012895650186004946,
+        "testGross": 0.016861577716351262,
+        "counted": false
+      },
+      "TSLA": {
+        "slug": "ema10_40-H4-trail-none",
+        "trainNet": 2.332457320335101,
+        "trainN": 39,
+        "testN": 8,
+        "testNet": 0.5276448226279816,
+        "testGross": 0.5475,
+        "counted": false
+      },
+      "AMZN": {
+        "slug": "ema10_40-H4-trail-none",
+        "trainNet": 2.303662044290624,
+        "trainN": 35,
+        "testN": 15,
+        "testNet": 0.42528041241265435,
+        "testGross": 0.45393507157998064,
+        "counted": true
+      },
+      "META": {
+        "slug": "ema10_40-H1-trail-none",
+        "trainNet": 1.7966316493903924,
+        "trainN": 129,
+        "testN": 33,
+        "testNet": 0.6374038443885511,
+        "testGross": 0.6957194630286387,
+        "counted": true
+      },
+      "GOOG": {
+        "slug": "ema50_200-H1-trail-none",
+        "trainNet": 3.5854172009279734,
+        "trainN": 31,
+        "testN": 1,
+        "testNet": 99,
+        "testGross": 99,
+        "counted": false
+      }
+    },
+    "classTest": {
+      "crypto": {
+        "pooledTestNet": 0.9916538281092746,
+        "pooledTestGross": 1.0689100528402238,
+        "n": 182,
+        "pass": false
+      },
+      "fxmetals": {
+        "pooledTestNet": 0.9084467903578548,
+        "pooledTestGross": 0.9670258620689655,
+        "n": 96,
+        "pass": false
+      },
+      "indices": {
+        "pooledTestNet": 1.126102141601811,
+        "pooledTestGross": 1.1756946682009972,
+        "n": 110,
+        "pass": true
+      },
+      "stocks": {
+        "pooledTestNet": 0.8825623606977462,
+        "pooledTestGross": 0.9590985814139301,
+        "n": 91,
+        "pass": false
+      }
+    },
+    "pooledAll": {
+      "net": 0.9821322187797054,
+      "n": 479
+    }
+  },
+  "seedSpreads": {
+    "H1|222|BTCUSDT": {
+      "mean": 0.9715999999999999,
+      "spread": 0.07899999999999985,
+      "n": 5
+    },
+    "H1|222|ETHUSDT": {
+      "mean": 0.9831999999999999,
+      "spread": 0.05799999999999994,
+      "n": 5
+    },
+    "H1|222|SOLUSDT": {
+      "mean": 0.9526,
+      "spread": 0.16999999999999993,
+      "n": 5
+    },
+    "H1|222|WIFUSDT": {
+      "mean": 1.0142,
+      "spread": 0.14,
+      "n": 5
+    },
+    "H1|222|JUPUSDT": {
+      "mean": 0.9694,
+      "spread": 0.08999999999999986,
+      "n": 5
+    },
+    "H1|222|BNBUSDT": {
+      "mean": 1.012,
+      "spread": 0.04200000000000004,
+      "n": 5
+    },
+    "H1|222|XRPUSDT": {
+      "mean": 1.016,
+      "spread": 0.09200000000000008,
+      "n": 5
+    },
+    "H1|222|ADAUSDT": {
+      "mean": 1.0143999999999997,
+      "spread": 0.09599999999999997,
+      "n": 5
+    },
+    "H1|222|DOGEUSDT": {
+      "mean": 0.9874,
+      "spread": 0.11399999999999999,
+      "n": 5
+    },
+    "H1|222|AVAXUSDT": {
+      "mean": 1.0028000000000001,
+      "spread": 0.051000000000000045,
+      "n": 5
+    },
+    "H1|222|LINKUSDT": {
+      "mean": 0.9655999999999999,
+      "spread": 0.10099999999999987,
+      "n": 5
+    },
+    "H1|222|LTCUSDT": {
+      "mean": 0.9655999999999999,
+      "spread": 0.04400000000000004,
+      "n": 5
+    },
+    "H1|222|DOTUSDT": {
+      "mean": 0.9614,
+      "spread": 0.040999999999999925,
+      "n": 5
+    },
+    "H1|222|NEARUSDT": {
+      "mean": 0.9863999999999999,
+      "spread": 0.10599999999999987,
+      "n": 5
+    },
+    "H1|222|ATOMUSDT": {
+      "mean": 0.9994,
+      "spread": 0.09799999999999998,
+      "n": 5
+    },
+    "H1|222|GBPJPY": {
+      "mean": 0.9965999999999999,
+      "spread": 0.08799999999999997,
+      "n": 5
+    },
+    "H1|222|USDJPY": {
+      "mean": 0.9696,
+      "spread": 0.08199999999999985,
+      "n": 5
+    },
+    "H1|222|EURUSD": {
+      "mean": 1.0122,
+      "spread": 0.06599999999999995,
+      "n": 5
+    },
+    "H1|222|GBPUSD": {
+      "mean": 0.9872,
+      "spread": 0.07200000000000006,
+      "n": 5
+    },
+    "H1|222|XAUUSD": {
+      "mean": 0.9926,
+      "spread": 0.02200000000000002,
+      "n": 5
+    },
+    "H1|222|XAGUSD": {
+      "mean": 0.9324,
+      "spread": 0.07499999999999996,
+      "n": 5
+    },
+    "H1|222|SPX500": {
+      "mean": 0.9608000000000001,
+      "spread": 0.07899999999999985,
+      "n": 5
+    },
+    "H1|222|NAS100": {
+      "mean": 0.9532,
+      "spread": 0.11299999999999999,
+      "n": 5
+    },
+    "H1|222|US30": {
+      "mean": 0.9766,
+      "spread": 0.11599999999999999,
+      "n": 5
+    },
+    "H1|222|DAX40": {
+      "mean": 1.004,
+      "spread": 0.08200000000000007,
+      "n": 5
+    },
+    "H1|222|NIK225": {
+      "mean": 1.001,
+      "spread": 0.08700000000000008,
+      "n": 5
+    },
+    "H1|222|STOXX50": {
+      "mean": 1.025,
+      "spread": 0.09200000000000008,
+      "n": 5
+    },
+    "H1|222|CAC40": {
+      "mean": 0.9894000000000001,
+      "spread": 0.1070000000000001,
+      "n": 5
+    },
+    "H1|222|AAPL": {
+      "mean": 1.0303999999999998,
+      "spread": 0.07900000000000007,
+      "n": 5
+    },
+    "H1|222|MSFT": {
+      "mean": 1.0404,
+      "spread": 0.15500000000000003,
+      "n": 5
+    },
+    "H1|222|NVDA": {
+      "mean": 1.0226,
+      "spread": 0.07399999999999995,
+      "n": 5
+    },
+    "H1|222|TSLA": {
+      "mean": 1.0588,
+      "spread": 0.09600000000000009,
+      "n": 5
+    },
+    "H1|222|AMZN": {
+      "mean": 1.0333999999999999,
+      "spread": 0.14400000000000013,
+      "n": 5
+    },
+    "H1|222|META": {
+      "mean": 1.0370000000000001,
+      "spread": 0.15699999999999992,
+      "n": 5
+    },
+    "H1|222|GOOG": {
+      "mean": 1.0599999999999998,
+      "spread": 0.09099999999999997,
+      "n": 5
+    },
+    "H1|333|BTCUSDT": {
+      "mean": 1.0033999999999998,
+      "spread": 0.09300000000000008,
+      "n": 5
+    },
+    "H1|333|ETHUSDT": {
+      "mean": 0.9902,
+      "spread": 0.061999999999999944,
+      "n": 5
+    },
+    "H1|333|SOLUSDT": {
+      "mean": 1.0012,
+      "spread": 0.18000000000000005,
+      "n": 5
+    },
+    "H1|333|WIFUSDT": {
+      "mean": 1.0676,
+      "spread": 0.13400000000000012,
+      "n": 5
+    },
+    "H1|333|JUPUSDT": {
+      "mean": 1.0003999999999997,
+      "spread": 0.07100000000000006,
+      "n": 5
+    },
+    "H1|333|BNBUSDT": {
+      "mean": 1.068,
+      "spread": 0.02499999999999991,
+      "n": 5
+    },
+    "H1|333|XRPUSDT": {
+      "mean": 1.0543999999999998,
+      "spread": 0.11700000000000021,
+      "n": 5
+    },
+    "H1|333|ADAUSDT": {
+      "mean": 1.0396,
+      "spread": 0.10200000000000009,
+      "n": 5
+    },
+    "H1|333|DOGEUSDT": {
+      "mean": 1.0346,
+      "spread": 0.07800000000000007,
+      "n": 5
+    },
+    "H1|333|AVAXUSDT": {
+      "mean": 1.0368,
+      "spread": 0.10999999999999999,
+      "n": 5
+    },
+    "H1|333|LINKUSDT": {
+      "mean": 0.9957999999999998,
+      "spread": 0.11699999999999999,
+      "n": 5
+    },
+    "H1|333|LTCUSDT": {
+      "mean": 0.9488,
+      "spread": 0.05599999999999994,
+      "n": 5
+    },
+    "H1|333|DOTUSDT": {
+      "mean": 0.9586,
+      "spread": 0.04299999999999993,
+      "n": 5
+    },
+    "H1|333|NEARUSDT": {
+      "mean": 1.0070000000000001,
+      "spread": 0.07199999999999995,
+      "n": 5
+    },
+    "H1|333|ATOMUSDT": {
+      "mean": 1.0102,
+      "spread": 0.128,
+      "n": 5
+    },
+    "H1|333|GBPJPY": {
+      "mean": 1.0497999999999998,
+      "spread": 0.07600000000000007,
+      "n": 5
+    },
+    "H1|333|USDJPY": {
+      "mean": 1.0332000000000001,
+      "spread": 0.123,
+      "n": 5
+    },
+    "H1|333|EURUSD": {
+      "mean": 1.0473999999999999,
+      "spread": 0.07299999999999995,
+      "n": 5
+    },
+    "H1|333|GBPUSD": {
+      "mean": 1.0096,
+      "spread": 0.06599999999999995,
+      "n": 5
+    },
+    "H1|333|XAUUSD": {
+      "mean": 1.0438,
+      "spread": 0.07400000000000007,
+      "n": 5
+    },
+    "H1|333|XAGUSD": {
+      "mean": 0.9826,
+      "spread": 0.09199999999999997,
+      "n": 5
+    },
+    "H1|333|SPX500": {
+      "mean": 0.9862,
+      "spread": 0.1319999999999999,
+      "n": 5
+    },
+    "H1|333|NAS100": {
+      "mean": 0.9736,
+      "spread": 0.09899999999999987,
+      "n": 5
+    },
+    "H1|333|US30": {
+      "mean": 1.0022,
+      "spread": 0.135,
+      "n": 5
+    },
+    "H1|333|DAX40": {
+      "mean": 1.033,
+      "spread": 0.10100000000000009,
+      "n": 5
+    },
+    "H1|333|NIK225": {
+      "mean": 1.0088,
+      "spread": 0.10099999999999998,
+      "n": 5
+    },
+    "H1|333|STOXX50": {
+      "mean": 1.0582,
+      "spread": 0.09800000000000009,
+      "n": 5
+    },
+    "H1|333|CAC40": {
+      "mean": 1.0208,
+      "spread": 0.127,
+      "n": 5
+    },
+    "H1|333|AAPL": {
+      "mean": 1.0792,
+      "spread": 0.09299999999999997,
+      "n": 5
+    },
+    "H1|333|MSFT": {
+      "mean": 1.0406,
+      "spread": 0.19499999999999995,
+      "n": 5
+    },
+    "H1|333|NVDA": {
+      "mean": 1.0036,
+      "spread": 0.14500000000000002,
+      "n": 5
+    },
+    "H1|333|TSLA": {
+      "mean": 1.1098000000000001,
+      "spread": 0.123,
+      "n": 5
+    },
+    "H1|333|AMZN": {
+      "mean": 1.0292000000000001,
+      "spread": 0.19899999999999995,
+      "n": 5
+    },
+    "H1|333|META": {
+      "mean": 1.0536,
+      "spread": 0.21799999999999997,
+      "n": 5
+    },
+    "H1|333|GOOG": {
+      "mean": 1.0186,
+      "spread": 0.10699999999999998,
+      "n": 5
+    },
+    "H1|trail|BTCUSDT": {
+      "mean": 1.1578,
+      "spread": 0.17300000000000004,
+      "n": 5
+    },
+    "H1|trail|ETHUSDT": {
+      "mean": 1.1558,
+      "spread": 0.08299999999999996,
+      "n": 5
+    },
+    "H1|trail|SOLUSDT": {
+      "mean": 1.0362,
+      "spread": 0.20999999999999996,
+      "n": 5
+    },
+    "H1|trail|WIFUSDT": {
+      "mean": 1.0574,
+      "spread": 0.13300000000000012,
+      "n": 5
+    },
+    "H1|trail|JUPUSDT": {
+      "mean": 0.9822,
+      "spread": 0.1459999999999999,
+      "n": 5
+    },
+    "H1|trail|BNBUSDT": {
+      "mean": 1.0770000000000002,
+      "spread": 0.09299999999999997,
+      "n": 5
+    },
+    "H1|trail|XRPUSDT": {
+      "mean": 1.1168,
+      "spread": 0.19100000000000006,
+      "n": 5
+    },
+    "H1|trail|ADAUSDT": {
+      "mean": 1.1368,
+      "spread": 0.10299999999999998,
+      "n": 5
+    },
+    "H1|trail|DOGEUSDT": {
+      "mean": 1.0844,
+      "spread": 0.11499999999999999,
+      "n": 5
+    },
+    "H1|trail|AVAXUSDT": {
+      "mean": 1.0619999999999998,
+      "spread": 0.125,
+      "n": 5
+    },
+    "H1|trail|LINKUSDT": {
+      "mean": 0.9814,
+      "spread": 0.124,
+      "n": 5
+    },
+    "H1|trail|LTCUSDT": {
+      "mean": 0.9178,
+      "spread": 0.09899999999999998,
+      "n": 5
+    },
+    "H1|trail|DOTUSDT": {
+      "mean": 0.9412,
+      "spread": 0.10999999999999999,
+      "n": 5
+    },
+    "H1|trail|NEARUSDT": {
+      "mean": 1.0244,
+      "spread": 0.09899999999999998,
+      "n": 5
+    },
+    "H1|trail|ATOMUSDT": {
+      "mean": 0.9776,
+      "spread": 0.16800000000000004,
+      "n": 5
+    },
+    "H1|trail|GBPJPY": {
+      "mean": 1.0656,
+      "spread": 0.08800000000000008,
+      "n": 5
+    },
+    "H1|trail|USDJPY": {
+      "mean": 1.2288,
+      "spread": 0.11999999999999988,
+      "n": 5
+    },
+    "H1|trail|EURUSD": {
+      "mean": 1.0577999999999999,
+      "spread": 0.08000000000000007,
+      "n": 5
+    },
+    "H1|trail|GBPUSD": {
+      "mean": 0.9705999999999999,
+      "spread": 0.15100000000000002,
+      "n": 5
+    },
+    "H1|trail|XAUUSD": {
+      "mean": 1.1385999999999998,
+      "spread": 0.06800000000000006,
+      "n": 5
+    },
+    "H1|trail|XAGUSD": {
+      "mean": 1.0314,
+      "spread": 0.12300000000000011,
+      "n": 5
+    },
+    "H1|trail|SPX500": {
+      "mean": 1.0164,
+      "spread": 0.06399999999999995,
+      "n": 5
+    },
+    "H1|trail|NAS100": {
+      "mean": 1.0302,
+      "spread": 0.11199999999999999,
+      "n": 5
+    },
+    "H1|trail|US30": {
+      "mean": 1.068,
+      "spread": 0.10899999999999999,
+      "n": 5
+    },
+    "H1|trail|DAX40": {
+      "mean": 1.1364,
+      "spread": 0.08299999999999996,
+      "n": 5
+    },
+    "H1|trail|NIK225": {
+      "mean": 1.0892,
+      "spread": 0.10400000000000009,
+      "n": 5
+    },
+    "H1|trail|STOXX50": {
+      "mean": 1.1295999999999997,
+      "spread": 0.16100000000000003,
+      "n": 5
+    },
+    "H1|trail|CAC40": {
+      "mean": 1.0546,
+      "spread": 0.13600000000000012,
+      "n": 5
+    },
+    "H1|trail|AAPL": {
+      "mean": 1.1134,
+      "spread": 0.09699999999999998,
+      "n": 5
+    },
+    "H1|trail|MSFT": {
+      "mean": 1.0398,
+      "spread": 0.23199999999999987,
+      "n": 5
+    },
+    "H1|trail|NVDA": {
+      "mean": 1.1784000000000001,
+      "spread": 0.1489999999999998,
+      "n": 5
+    },
+    "H1|trail|TSLA": {
+      "mean": 1.401,
+      "spread": 0.1279999999999999,
+      "n": 5
+    },
+    "H1|trail|AMZN": {
+      "mean": 0.9596,
+      "spread": 0.267,
+      "n": 5
+    },
+    "H1|trail|META": {
+      "mean": 1.2429999999999999,
+      "spread": 0.2510000000000001,
+      "n": 5
+    },
+    "H1|trail|GOOG": {
+      "mean": 1.2408000000000001,
+      "spread": 0.19599999999999995,
+      "n": 5
+    },
+    "H4|222|BTCUSDT": {
+      "mean": 1.0455999999999999,
+      "spread": 0.134,
+      "n": 5
+    },
+    "H4|222|ETHUSDT": {
+      "mean": 1.0084,
+      "spread": 0.16700000000000004,
+      "n": 5
+    },
+    "H4|222|SOLUSDT": {
+      "mean": 1.0044,
+      "spread": 0.08800000000000008,
+      "n": 5
+    },
+    "H4|222|WIFUSDT": {
+      "mean": 1.0708,
+      "spread": 0.05400000000000005,
+      "n": 5
+    },
+    "H4|222|JUPUSDT": {
+      "mean": 0.9785999999999998,
+      "spread": 0.07199999999999995,
+      "n": 5
+    },
+    "H4|222|BNBUSDT": {
+      "mean": 1.0277999999999998,
+      "spread": 0.03100000000000014,
+      "n": 5
+    },
+    "H4|222|XRPUSDT": {
+      "mean": 1.0268,
+      "spread": 0.20999999999999985,
+      "n": 5
+    },
+    "H4|222|ADAUSDT": {
+      "mean": 1.0234,
+      "spread": 0.14800000000000002,
+      "n": 5
+    },
+    "H4|222|DOGEUSDT": {
+      "mean": 1.0256,
+      "spread": 0.18100000000000005,
+      "n": 5
+    },
+    "H4|222|AVAXUSDT": {
+      "mean": 1.0346,
+      "spread": 0.16600000000000004,
+      "n": 5
+    },
+    "H4|222|LINKUSDT": {
+      "mean": 1.0206,
+      "spread": 0.17100000000000004,
+      "n": 5
+    },
+    "H4|222|LTCUSDT": {
+      "mean": 0.9894000000000001,
+      "spread": 0.16499999999999992,
+      "n": 5
+    },
+    "H4|222|DOTUSDT": {
+      "mean": 0.952,
+      "spread": 0.07899999999999985,
+      "n": 5
+    },
+    "H4|222|NEARUSDT": {
+      "mean": 1.0218,
+      "spread": 0.17700000000000005,
+      "n": 5
+    },
+    "H4|222|ATOMUSDT": {
+      "mean": 1.014,
+      "spread": 0.1250000000000001,
+      "n": 5
+    },
+    "H4|222|GBPJPY": {
+      "mean": 1.0312000000000001,
+      "spread": 0.10300000000000009,
+      "n": 5
+    },
+    "H4|222|USDJPY": {
+      "mean": 1.0124,
+      "spread": 0.09899999999999998,
+      "n": 5
+    },
+    "H4|222|EURUSD": {
+      "mean": 0.9571999999999999,
+      "spread": 0.07299999999999995,
+      "n": 5
+    },
+    "H4|222|GBPUSD": {
+      "mean": 0.9635999999999999,
+      "spread": 0.08699999999999986,
+      "n": 5
+    },
+    "H4|222|XAUUSD": {
+      "mean": 1.0375999999999999,
+      "spread": 0.08799999999999997,
+      "n": 5
+    },
+    "H4|222|XAGUSD": {
+      "mean": 0.9780000000000001,
+      "spread": 0.11899999999999988,
+      "n": 5
+    },
+    "H4|222|SPX500": {
+      "mean": 1.0026,
+      "spread": 0.13,
+      "n": 5
+    },
+    "H4|222|NAS100": {
+      "mean": 0.9724,
+      "spread": 0.1419999999999999,
+      "n": 5
+    },
+    "H4|222|US30": {
+      "mean": 0.9914000000000002,
+      "spread": 0.09899999999999987,
+      "n": 5
+    },
+    "H4|222|DAX40": {
+      "mean": 0.9792,
+      "spread": 0.132,
+      "n": 5
+    },
+    "H4|222|NIK225": {
+      "mean": 0.9972,
+      "spread": 0.11099999999999988,
+      "n": 5
+    },
+    "H4|222|STOXX50": {
+      "mean": 0.9848000000000001,
+      "spread": 0.15800000000000003,
+      "n": 5
+    },
+    "H4|222|CAC40": {
+      "mean": 1.02,
+      "spread": 0.07400000000000007,
+      "n": 5
+    },
+    "H4|222|AAPL": {
+      "mean": 1.076,
+      "spread": 0.1050000000000002,
+      "n": 5
+    },
+    "H4|222|MSFT": {
+      "mean": 1.0328,
+      "spread": 0.08699999999999997,
+      "n": 5
+    },
+    "H4|222|NVDA": {
+      "mean": 1.0859999999999999,
+      "spread": 0.15000000000000002,
+      "n": 5
+    },
+    "H4|222|TSLA": {
+      "mean": 1.0581999999999998,
+      "spread": 0.04700000000000015,
+      "n": 5
+    },
+    "H4|222|AMZN": {
+      "mean": 1.0732,
+      "spread": 0.1080000000000001,
+      "n": 5
+    },
+    "H4|222|META": {
+      "mean": 1.0786,
+      "spread": 0.08200000000000007,
+      "n": 5
+    },
+    "H4|222|GOOG": {
+      "mean": 1.0324000000000002,
+      "spread": 0.14600000000000013,
+      "n": 5
+    },
+    "H4|333|BTCUSDT": {
+      "mean": 1.0238,
+      "spread": 0.10200000000000009,
+      "n": 5
+    },
+    "H4|333|ETHUSDT": {
+      "mean": 1.0686,
+      "spread": 0.119,
+      "n": 5
+    },
+    "H4|333|SOLUSDT": {
+      "mean": 1.0546,
+      "spread": 0.07100000000000017,
+      "n": 5
+    },
+    "H4|333|WIFUSDT": {
+      "mean": 0.9953999999999998,
+      "spread": 0.16399999999999992,
+      "n": 5
+    },
+    "H4|333|JUPUSDT": {
+      "mean": 0.9534,
+      "spread": 0.07899999999999996,
+      "n": 5
+    },
+    "H4|333|BNBUSDT": {
+      "mean": 1.0492,
+      "spread": 0.05700000000000016,
+      "n": 5
+    },
+    "H4|333|XRPUSDT": {
+      "mean": 1.0158,
+      "spread": 0.19100000000000006,
+      "n": 5
+    },
+    "H4|333|ADAUSDT": {
+      "mean": 1.0746,
+      "spread": 0.123,
+      "n": 5
+    },
+    "H4|333|DOGEUSDT": {
+      "mean": 1.1138,
+      "spread": 0.19600000000000006,
+      "n": 5
+    },
+    "H4|333|AVAXUSDT": {
+      "mean": 1.065,
+      "spread": 0.08899999999999997,
+      "n": 5
+    },
+    "H4|333|LINKUSDT": {
+      "mean": 1.0426,
+      "spread": 0.132,
+      "n": 5
+    },
+    "H4|333|LTCUSDT": {
+      "mean": 1.018,
+      "spread": 0.125,
+      "n": 5
+    },
+    "H4|333|DOTUSDT": {
+      "mean": 0.9534,
+      "spread": 0.08599999999999997,
+      "n": 5
+    },
+    "H4|333|NEARUSDT": {
+      "mean": 1.0722,
+      "spread": 0.17400000000000015,
+      "n": 5
+    },
+    "H4|333|ATOMUSDT": {
+      "mean": 1.043,
+      "spread": 0.15900000000000003,
+      "n": 5
+    },
+    "H4|333|GBPJPY": {
+      "mean": 1.0521999999999998,
+      "spread": 0.05800000000000005,
+      "n": 5
+    },
+    "H4|333|USDJPY": {
+      "mean": 1.0236,
+      "spread": 0.1110000000000001,
+      "n": 5
+    },
+    "H4|333|EURUSD": {
+      "mean": 0.9734,
+      "spread": 0.07499999999999996,
+      "n": 5
+    },
+    "H4|333|GBPUSD": {
+      "mean": 0.9646000000000001,
+      "spread": 0.07400000000000007,
+      "n": 5
+    },
+    "H4|333|XAUUSD": {
+      "mean": 1.1064,
+      "spread": 0.18100000000000005,
+      "n": 5
+    },
+    "H4|333|XAGUSD": {
+      "mean": 0.9752000000000001,
+      "spread": 0.122,
+      "n": 5
+    },
+    "H4|333|SPX500": {
+      "mean": 1.0315999999999999,
+      "spread": 0.18500000000000005,
+      "n": 5
+    },
+    "H4|333|NAS100": {
+      "mean": 0.9549999999999998,
+      "spread": 0.135,
+      "n": 5
+    },
+    "H4|333|US30": {
+      "mean": 1.0455999999999999,
+      "spread": 0.17299999999999993,
+      "n": 5
+    },
+    "H4|333|DAX40": {
+      "mean": 0.9832000000000001,
+      "spread": 0.20700000000000007,
+      "n": 5
+    },
+    "H4|333|NIK225": {
+      "mean": 1.0152,
+      "spread": 0.19199999999999995,
+      "n": 5
+    },
+    "H4|333|STOXX50": {
+      "mean": 0.9296,
+      "spread": 0.15600000000000003,
+      "n": 5
+    },
+    "H4|333|CAC40": {
+      "mean": 1.0413999999999999,
+      "spread": 0.07700000000000007,
+      "n": 5
+    },
+    "H4|333|AAPL": {
+      "mean": 1.1241999999999999,
+      "spread": 0.09000000000000008,
+      "n": 5
+    },
+    "H4|333|MSFT": {
+      "mean": 1.0070000000000001,
+      "spread": 0.08900000000000008,
+      "n": 5
+    },
+    "H4|333|NVDA": {
+      "mean": 1.1172,
+      "spread": 0.19100000000000006,
+      "n": 5
+    },
+    "H4|333|TSLA": {
+      "mean": 1.191,
+      "spread": 0.09299999999999997,
+      "n": 5
+    },
+    "H4|333|AMZN": {
+      "mean": 1.096,
+      "spread": 0.137,
+      "n": 5
+    },
+    "H4|333|META": {
+      "mean": 1.1741999999999997,
+      "spread": 0.0970000000000002,
+      "n": 5
+    },
+    "H4|333|GOOG": {
+      "mean": 1.1224,
+      "spread": 0.13200000000000012,
+      "n": 5
+    },
+    "H4|trail|BTCUSDT": {
+      "mean": 1.3446,
+      "spread": 0.08699999999999997,
+      "n": 5
+    },
+    "H4|trail|ETHUSDT": {
+      "mean": 1.3190000000000002,
+      "spread": 0.19599999999999995,
+      "n": 5
+    },
+    "H4|trail|SOLUSDT": {
+      "mean": 1.168,
+      "spread": 0.03200000000000003,
+      "n": 5
+    },
+    "H4|trail|WIFUSDT": {
+      "mean": 0.9899999999999999,
+      "spread": 0.06800000000000006,
+      "n": 5
+    },
+    "H4|trail|JUPUSDT": {
+      "mean": 0.8946,
+      "spread": 0.128,
+      "n": 5
+    },
+    "H4|trail|BNBUSDT": {
+      "mean": 1.1724,
+      "spread": 0.03699999999999992,
+      "n": 5
+    },
+    "H4|trail|XRPUSDT": {
+      "mean": 1.1194,
+      "spread": 0.2430000000000001,
+      "n": 5
+    },
+    "H4|trail|ADAUSDT": {
+      "mean": 1.2006000000000001,
+      "spread": 0.18399999999999994,
+      "n": 5
+    },
+    "H4|trail|DOGEUSDT": {
+      "mean": 1.3371999999999997,
+      "spread": 0.264,
+      "n": 5
+    },
+    "H4|trail|AVAXUSDT": {
+      "mean": 1.1078,
+      "spread": 0.16300000000000003,
+      "n": 5
+    },
+    "H4|trail|LINKUSDT": {
+      "mean": 1.0598,
+      "spread": 0.16700000000000004,
+      "n": 5
+    },
+    "H4|trail|LTCUSDT": {
+      "mean": 0.9974000000000001,
+      "spread": 0.1489999999999999,
+      "n": 5
+    },
+    "H4|trail|DOTUSDT": {
+      "mean": 0.9366,
+      "spread": 0.08299999999999996,
+      "n": 5
+    },
+    "H4|trail|NEARUSDT": {
+      "mean": 1.1306,
+      "spread": 0.248,
+      "n": 5
+    },
+    "H4|trail|ATOMUSDT": {
+      "mean": 0.9692000000000001,
+      "spread": 0.1329999999999999,
+      "n": 5
+    },
+    "H4|trail|GBPJPY": {
+      "mean": 0.9568,
+      "spread": 0.08899999999999997,
+      "n": 5
+    },
+    "H4|trail|USDJPY": {
+      "mean": 1.1728,
+      "spread": 0.13800000000000012,
+      "n": 5
+    },
+    "H4|trail|EURUSD": {
+      "mean": 0.8629999999999999,
+      "spread": 0.08700000000000008,
+      "n": 5
+    },
+    "H4|trail|GBPUSD": {
+      "mean": 0.9363999999999999,
+      "spread": 0.122,
+      "n": 5
+    },
+    "H4|trail|XAUUSD": {
+      "mean": 1.382,
+      "spread": 0.10299999999999998,
+      "n": 5
+    },
+    "H4|trail|XAGUSD": {
+      "mean": 1.0168,
+      "spread": 0.15499999999999992,
+      "n": 5
+    },
+    "H4|trail|SPX500": {
+      "mean": 0.9048,
+      "spread": 0.18699999999999994,
+      "n": 5
+    },
+    "H4|trail|NAS100": {
+      "mean": 0.8618,
+      "spread": 0.16300000000000003,
+      "n": 5
+    },
+    "H4|trail|US30": {
+      "mean": 1.0375999999999999,
+      "spread": 0.20699999999999996,
+      "n": 5
+    },
+    "H4|trail|DAX40": {
+      "mean": 1.1583999999999999,
+      "spread": 0.258,
+      "n": 5
+    },
+    "H4|trail|NIK225": {
+      "mean": 1.0064,
+      "spread": 0.17000000000000004,
+      "n": 5
+    },
+    "H4|trail|STOXX50": {
+      "mean": 0.9560000000000001,
+      "spread": 0.129,
+      "n": 5
+    },
+    "H4|trail|CAC40": {
+      "mean": 1.0526,
+      "spread": 0.18900000000000006,
+      "n": 5
+    },
+    "H4|trail|AAPL": {
+      "mean": 1.264,
+      "spread": 0.131,
+      "n": 5
+    },
+    "H4|trail|MSFT": {
+      "mean": 0.9916,
+      "spread": 0.10499999999999998,
+      "n": 5
+    },
+    "H4|trail|NVDA": {
+      "mean": 1.5988,
+      "spread": 0.30800000000000005,
+      "n": 5
+    },
+    "H4|trail|TSLA": {
+      "mean": 1.5606000000000002,
+      "spread": 0.16500000000000004,
+      "n": 5
+    },
+    "H4|trail|AMZN": {
+      "mean": 1.0710000000000002,
+      "spread": 0.15700000000000003,
+      "n": 5
+    },
+    "H4|trail|META": {
+      "mean": 1.7576,
+      "spread": 0.1140000000000001,
+      "n": 5
+    },
+    "H4|trail|GOOG": {
+      "mean": 1.3735999999999997,
+      "spread": 0.30499999999999994,
+      "n": 5
+    },
+    "H1|222|FTSE100": {
+      "mean": 0.9706000000000001,
+      "spread": 0.10699999999999987,
+      "n": 10
+    },
+    "H1|333|FTSE100": {
+      "mean": 0.9722,
+      "spread": 0.06799999999999995,
+      "n": 10
+    },
+    "H1|trail|FTSE100": {
+      "mean": 0.9442000000000002,
+      "spread": 0.11299999999999999,
+      "n": 10
+    },
+    "H4|222|FTSE100": {
+      "mean": 1.0135999999999998,
+      "spread": 0.13000000000000012,
+      "n": 10
+    },
+    "H4|333|FTSE100": {
+      "mean": 1.0412000000000003,
+      "spread": 0.14900000000000002,
+      "n": 10
+    },
+    "H4|trail|FTSE100": {
+      "mean": 1.0218,
+      "spread": 0.15500000000000014,
+      "n": 10
+    }
+  }
+}

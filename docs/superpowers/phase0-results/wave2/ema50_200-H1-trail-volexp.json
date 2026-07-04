@@ -1,0 +1,2820 @@
+{
+  "config": {
+    "datadir": "../data_pipeline/data_long",
+    "out": "truth_report/wave2/ema50_200-H1-trail-volexp",
+    "window": 512,
+    "validity": 12,
+    "maxbars": 240,
+    "regimedir": null,
+    "costs": null,
+    "engine": "strategy:ema_trend?fast=50&slow=200&stopatr=2&gate=volexp",
+    "tf": "H1",
+    "end": "2026-03-31",
+    "bracket": "trail"
+  },
+  "results": [
+    {
+      "asset": "BTCUSDT",
+      "bars": 54713,
+      "dateRange": [
+        1577833200,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 161,
+          "pf": 1.043677031652483,
+          "wr": 0.2919254658385093,
+          "avgR": 0.030592137705150218,
+          "netR": 4.925334170529185,
+          "maxConsecLoss": 15,
+          "outcomeDist": {
+            "trail": 71,
+            "sl": 87,
+            "timeout": 3
+          }
+        },
+        "long": {
+          "trades": 76,
+          "pf": 1.0287587458492324,
+          "wr": 0.3026315789473684,
+          "avgR": 0.020668462066718338,
+          "netR": 1.5708031170705936,
+          "maxConsecLoss": 11,
+          "outcomeDist": {
+            "sl": 44,
+            "trail": 31,
+            "timeout": 1
+          }
+        },
+        "short": {
+          "trades": 85,
+          "pf": 1.0576903970376277,
+          "wr": 0.2823529411764706,
+          "avgR": 0.03946507121715997,
+          "netR": 3.3545310534585973,
+          "maxConsecLoss": 12,
+          "outcomeDist": {
+            "trail": 40,
+            "sl": 43,
+            "timeout": 2
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 161,
+            "pf": 1.043677031652483,
+            "wr": 0.2919254658385093,
+            "avgR": 0.030592137705150218,
+            "netR": 4.925334170529185,
+            "maxConsecLoss": 15,
+            "outcomeDist": {
+              "trail": 71,
+              "sl": 87,
+              "timeout": 3
+            }
+          }
+        },
+        "longCount": 76,
+        "shortCount": 85
+      },
+      "grossPF": 1.1917176551181834,
+      "dd": {
+        "maxDDPct": 0.2008518423621865,
+        "endEquity": 1.009418807359945
+      },
+      "ci": {
+        "lo": 0.6013211010104932,
+        "hi": 1.6155563481421082,
+        "median": 1.0075517591726384
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 2
+    },
+    {
+      "asset": "ETHUSDT",
+      "bars": 54713,
+      "dateRange": [
+        1577833200,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 176,
+          "pf": 1.328401599769918,
+          "wr": 0.3693181818181818,
+          "avgR": 0.19475401833731654,
+          "netR": 34.27670722736771,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "sl": 86,
+            "trail": 86,
+            "timeout": 4
+          }
+        },
+        "long": {
+          "trades": 77,
+          "pf": 1.3800767666417864,
+          "wr": 0.37662337662337664,
+          "avgR": 0.22142350306580674,
+          "netR": 17.04960973606712,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "trail": 41,
+            "sl": 36
+          }
+        },
+        "short": {
+          "trades": 99,
+          "pf": 1.2894530709874876,
+          "wr": 0.36363636363636365,
+          "avgR": 0.17401108577071286,
+          "netR": 17.227097491300572,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "sl": 50,
+            "trail": 45,
+            "timeout": 4
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 176,
+            "pf": 1.328401599769918,
+            "wr": 0.3693181818181818,
+            "avgR": 0.19475401833731654,
+            "netR": 34.27670722736771,
+            "maxConsecLoss": 7,
+            "outcomeDist": {
+              "sl": 86,
+              "trail": 86,
+              "timeout": 4
+            }
+          }
+        },
+        "longCount": 77,
+        "shortCount": 99
+      },
+      "grossPF": 1.4839039996832022,
+      "dd": {
+        "maxDDPct": 0.10770699143247349,
+        "endEquity": 1.3521093111702476
+      },
+      "ci": {
+        "lo": 0.8040462800553398,
+        "hi": 2.028522759094048,
+        "median": 1.3215506623357627
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 2
+    },
+    {
+      "asset": "SOLUSDT",
+      "bars": 49366,
+      "dateRange": [
+        1597125600,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 129,
+          "pf": 1.4535275448595693,
+          "wr": 0.3643410852713178,
+          "avgR": 0.2729906147590006,
+          "netR": 35.21578930391108,
+          "maxConsecLoss": 8,
+          "outcomeDist": {
+            "sl": 65,
+            "trail": 62,
+            "timeout": 2
+          }
+        },
+        "long": {
+          "trades": 72,
+          "pf": 1.0865463847843366,
+          "wr": 0.3333333333333333,
+          "avgR": 0.05566628433337422,
+          "netR": 4.007972472002944,
+          "maxConsecLoss": 8,
+          "outcomeDist": {
+            "sl": 38,
+            "trail": 34
+          }
+        },
+        "short": {
+          "trades": 57,
+          "pf": 1.9958294916067705,
+          "wr": 0.40350877192982454,
+          "avgR": 0.5475055584545289,
+          "netR": 31.207816831908143,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "sl": 27,
+            "trail": 28,
+            "timeout": 2
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 129,
+            "pf": 1.4535275448595693,
+            "wr": 0.3643410852713178,
+            "avgR": 0.2729906147590006,
+            "netR": 35.21578930391108,
+            "maxConsecLoss": 8,
+            "outcomeDist": {
+              "sl": 65,
+              "trail": 62,
+              "timeout": 2
+            }
+          }
+        },
+        "longCount": 72,
+        "shortCount": 57
+      },
+      "grossPF": 1.5772254246242556,
+      "dd": {
+        "maxDDPct": 0.13400442731391723,
+        "endEquity": 1.3850683623431237
+      },
+      "ci": {
+        "lo": 0.9391980390883349,
+        "hi": 2.231937187427122,
+        "median": 1.4687036265887379
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "WIFUSDT",
+      "bars": 18130,
+      "dateRange": [
+        1709647200,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 51,
+          "pf": 1.5270755567667778,
+          "wr": 0.3333333333333333,
+          "avgR": 0.339818386107235,
+          "netR": 17.330737691468986,
+          "maxConsecLoss": 6,
+          "outcomeDist": {
+            "trail": 21,
+            "sl": 28,
+            "timeout": 2
+          }
+        },
+        "long": {
+          "trades": 33,
+          "pf": 1.4018167437564468,
+          "wr": 0.30303030303030304,
+          "avgR": 0.28140681665388434,
+          "netR": 9.286424949578183,
+          "maxConsecLoss": 5,
+          "outcomeDist": {
+            "trail": 14,
+            "sl": 19
+          }
+        },
+        "short": {
+          "trades": 18,
+          "pf": 1.8233821513098674,
+          "wr": 0.3888888888888889,
+          "avgR": 0.44690626343837814,
+          "netR": 8.044312741890806,
+          "maxConsecLoss": 3,
+          "outcomeDist": {
+            "sl": 9,
+            "trail": 7,
+            "timeout": 2
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 51,
+            "pf": 1.5270755567667778,
+            "wr": 0.3333333333333333,
+            "avgR": 0.339818386107235,
+            "netR": 17.330737691468986,
+            "maxConsecLoss": 6,
+            "outcomeDist": {
+              "trail": 21,
+              "sl": 28,
+              "timeout": 2
+            }
+          }
+        },
+        "longCount": 33,
+        "shortCount": 18
+      },
+      "grossPF": 1.641189194818225,
+      "dd": {
+        "maxDDPct": 0.07371120860233223,
+        "endEquity": 1.1749910632502845
+      },
+      "ci": {
+        "lo": 0.6967671908248485,
+        "hi": 2.6713868098395226,
+        "median": 1.525450383797839
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "JUPUSDT",
+      "bars": 18944,
+      "dateRange": [
+        1706716800,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 46,
+          "pf": 0.9986256693032776,
+          "wr": 0.30434782608695654,
+          "avgR": -0.0009127277372323944,
+          "netR": -0.04198547591269014,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "trail": 21,
+            "sl": 24,
+            "timeout": 1
+          }
+        },
+        "long": {
+          "trades": 24,
+          "pf": 1.2942516206378831,
+          "wr": 0.375,
+          "avgR": 0.1822457214693812,
+          "netR": 4.373897315265149,
+          "maxConsecLoss": 3,
+          "outcomeDist": {
+            "sl": 12,
+            "trail": 12
+          }
+        },
+        "short": {
+          "trades": 22,
+          "pf": 0.7184696626828336,
+          "wr": 0.22727272727272727,
+          "avgR": -0.20072194505353805,
+          "netR": -4.415882791177837,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "trail": 9,
+            "sl": 12,
+            "timeout": 1
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 46,
+            "pf": 0.9986256693032776,
+            "wr": 0.30434782608695654,
+            "avgR": -0.0009127277372323944,
+            "netR": -0.04198547591269014,
+            "maxConsecLoss": 9,
+            "outcomeDist": {
+              "trail": 21,
+              "sl": 24,
+              "timeout": 1
+            }
+          }
+        },
+        "longCount": 24,
+        "shortCount": 22
+      },
+      "grossPF": 1.1071149261921605,
+      "dd": {
+        "maxDDPct": 0.11176066321718219,
+        "endEquity": 0.9931947733465671
+      },
+      "ci": {
+        "lo": 0.4323633668679748,
+        "hi": 1.9408253862291212,
+        "median": 0.9938534541628038
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "BNBUSDT",
+      "bars": 54712,
+      "dateRange": [
+        1577836800,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 157,
+          "pf": 0.805115126401003,
+          "wr": 0.2929936305732484,
+          "avgR": -0.13513144815347974,
+          "netR": -21.21563736009632,
+          "maxConsecLoss": 11,
+          "outcomeDist": {
+            "sl": 88,
+            "trail": 64,
+            "timeout": 5
+          }
+        },
+        "long": {
+          "trades": 67,
+          "pf": 0.8232584753600886,
+          "wr": 0.3283582089552239,
+          "avgR": -0.11570009875085395,
+          "netR": -7.751906616307215,
+          "maxConsecLoss": 6,
+          "outcomeDist": {
+            "sl": 35,
+            "trail": 32
+          }
+        },
+        "short": {
+          "trades": 90,
+          "pf": 0.7928729452710284,
+          "wr": 0.26666666666666666,
+          "avgR": -0.14959700826432343,
+          "netR": -13.463730743789109,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "sl": 53,
+            "trail": 32,
+            "timeout": 5
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 157,
+            "pf": 0.805115126401003,
+            "wr": 0.2929936305732484,
+            "avgR": -0.13513144815347974,
+            "netR": -21.21563736009632,
+            "maxConsecLoss": 11,
+            "outcomeDist": {
+              "sl": 88,
+              "trail": 64,
+              "timeout": 5
+            }
+          }
+        },
+        "longCount": 67,
+        "shortCount": 90
+      },
+      "grossPF": 0.9296419400157881,
+      "dd": {
+        "maxDDPct": 0.2690360508006081,
+        "endEquity": 0.7917402799591068
+      },
+      "ci": {
+        "lo": 0.4865457736034906,
+        "hi": 1.2032468673158918,
+        "median": 0.8171561288314533
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 2
+    },
+    {
+      "asset": "XRPUSDT",
+      "bars": 54712,
+      "dateRange": [
+        1577836800,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 156,
+          "pf": 1.2567491162271782,
+          "wr": 0.32051282051282054,
+          "avgR": 0.16525203518304948,
+          "netR": 25.77931748855572,
+          "maxConsecLoss": 10,
+          "outcomeDist": {
+            "sl": 84,
+            "trail": 68,
+            "timeout": 4
+          }
+        },
+        "long": {
+          "trades": 87,
+          "pf": 1.3401710728218998,
+          "wr": 0.3103448275862069,
+          "avgR": 0.23287990119019747,
+          "netR": 20.26055140354718,
+          "maxConsecLoss": 12,
+          "outcomeDist": {
+            "trail": 37,
+            "sl": 50
+          }
+        },
+        "short": {
+          "trades": 69,
+          "pf": 1.135109041388968,
+          "wr": 0.3333333333333333,
+          "avgR": 0.07998211717403668,
+          "netR": 5.518766085008531,
+          "maxConsecLoss": 8,
+          "outcomeDist": {
+            "sl": 34,
+            "trail": 31,
+            "timeout": 4
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 156,
+            "pf": 1.2567491162271782,
+            "wr": 0.32051282051282054,
+            "avgR": 0.16525203518304948,
+            "netR": 25.77931748855572,
+            "maxConsecLoss": 10,
+            "outcomeDist": {
+              "sl": 84,
+              "trail": 68,
+              "timeout": 4
+            }
+          }
+        },
+        "longCount": 87,
+        "shortCount": 69
+      },
+      "grossPF": 1.389725243486059,
+      "dd": {
+        "maxDDPct": 0.11502179947513581,
+        "endEquity": 1.2493994927068408
+      },
+      "ci": {
+        "lo": 0.7809632523894798,
+        "hi": 1.880087297151268,
+        "median": 1.2521903317657141
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 2
+    },
+    {
+      "asset": "ADAUSDT",
+      "bars": 54712,
+      "dateRange": [
+        1577836800,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 145,
+          "pf": 1.3613987063485558,
+          "wr": 0.3310344827586207,
+          "avgR": 0.232524054550288,
+          "netR": 33.71598790979176,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "timeout": 5,
+            "trail": 62,
+            "sl": 78
+          }
+        },
+        "long": {
+          "trades": 76,
+          "pf": 1.220092894924254,
+          "wr": 0.27631578947368424,
+          "avgR": 0.14711366857605848,
+          "netR": 11.180638811780444,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "trail": 34,
+            "sl": 41,
+            "timeout": 1
+          }
+        },
+        "short": {
+          "trades": 69,
+          "pf": 1.530325670866239,
+          "wr": 0.391304347826087,
+          "avgR": 0.32659926229001884,
+          "netR": 22.5353490980113,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "timeout": 4,
+            "trail": 28,
+            "sl": 37
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 145,
+            "pf": 1.3613987063485558,
+            "wr": 0.3310344827586207,
+            "avgR": 0.232524054550288,
+            "netR": 33.71598790979176,
+            "maxConsecLoss": 9,
+            "outcomeDist": {
+              "timeout": 5,
+              "trail": 62,
+              "sl": 78
+            }
+          }
+        },
+        "longCount": 76,
+        "shortCount": 69
+      },
+      "grossPF": 1.492160369213952,
+      "dd": {
+        "maxDDPct": 0.16711872557474508,
+        "endEquity": 1.3198886292504324
+      },
+      "ci": {
+        "lo": 0.6955995822708361,
+        "hi": 2.3390568212913867,
+        "median": 1.3363576218640534
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 2
+    },
+    {
+      "asset": "DOGEUSDT",
+      "bars": 54712,
+      "dateRange": [
+        1577836800,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 137,
+          "pf": 1.2142544405740474,
+          "wr": 0.2773722627737226,
+          "avgR": 0.1473740270328515,
+          "netR": 20.190241703500654,
+          "maxConsecLoss": 16,
+          "outcomeDist": {
+            "timeout": 8,
+            "sl": 72,
+            "trail": 57
+          }
+        },
+        "long": {
+          "trades": 87,
+          "pf": 1.310863340592097,
+          "wr": 0.27586206896551724,
+          "avgR": 0.21589200880010012,
+          "netR": 18.78260476560871,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "timeout": 1,
+            "sl": 47,
+            "trail": 39
+          }
+        },
+        "short": {
+          "trades": 50,
+          "pf": 1.0416286932910688,
+          "wr": 0.28,
+          "avgR": 0.02815273875783906,
+          "netR": 1.4076369378919529,
+          "maxConsecLoss": 12,
+          "outcomeDist": {
+            "sl": 25,
+            "trail": 18,
+            "timeout": 7
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 137,
+            "pf": 1.2142544405740474,
+            "wr": 0.2773722627737226,
+            "avgR": 0.1473740270328515,
+            "netR": 20.190241703500654,
+            "maxConsecLoss": 16,
+            "outcomeDist": {
+              "timeout": 8,
+              "sl": 72,
+              "trail": 57
+            }
+          }
+        },
+        "longCount": 87,
+        "shortCount": 50
+      },
+      "grossPF": 1.3784395705169492,
+      "dd": {
+        "maxDDPct": 0.21901213584879292,
+        "endEquity": 1.1859767087904292
+      },
+      "ci": {
+        "lo": 0.7294249626330369,
+        "hi": 1.8309151842701754,
+        "median": 1.210959055024073
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 2
+    },
+    {
+      "asset": "AVAXUSDT",
+      "bars": 48358,
+      "dateRange": [
+        1600754400,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 121,
+          "pf": 1.2887053082942241,
+          "wr": 0.3305785123966942,
+          "avgR": 0.17490514020904907,
+          "netR": 21.163521965294937,
+          "maxConsecLoss": 10,
+          "outcomeDist": {
+            "sl": 58,
+            "trail": 62,
+            "timeout": 1
+          }
+        },
+        "long": {
+          "trades": 64,
+          "pf": 1.2757263563859575,
+          "wr": 0.34375,
+          "avgR": 0.1689628728830615,
+          "netR": 10.813623864515936,
+          "maxConsecLoss": 10,
+          "outcomeDist": {
+            "sl": 31,
+            "trail": 33
+          }
+        },
+        "short": {
+          "trades": 57,
+          "pf": 1.3036385261645846,
+          "wr": 0.3157894736842105,
+          "avgR": 0.1815771596627895,
+          "netR": 10.349898100779003,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "trail": 29,
+            "sl": 27,
+            "timeout": 1
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 121,
+            "pf": 1.2887053082942241,
+            "wr": 0.3305785123966942,
+            "avgR": 0.17490514020904907,
+            "netR": 21.163521965294937,
+            "maxConsecLoss": 10,
+            "outcomeDist": {
+              "sl": 58,
+              "trail": 62,
+              "timeout": 1
+            }
+          }
+        },
+        "longCount": 64,
+        "shortCount": 57
+      },
+      "grossPF": 1.408454063924163,
+      "dd": {
+        "maxDDPct": 0.13179571716712773,
+        "endEquity": 1.2083158936786669
+      },
+      "ci": {
+        "lo": 0.7751737346276746,
+        "hi": 2.0051596270732968,
+        "median": 1.2973348142095698
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "LINKUSDT",
+      "bars": 54712,
+      "dateRange": [
+        1577836800,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 143,
+          "pf": 1.1383625197465053,
+          "wr": 0.32167832167832167,
+          "avgR": 0.08864616393302632,
+          "netR": 12.676401442422764,
+          "maxConsecLoss": 10,
+          "outcomeDist": {
+            "sl": 68,
+            "trail": 71,
+            "timeout": 4
+          }
+        },
+        "long": {
+          "trades": 72,
+          "pf": 1.262310262056146,
+          "wr": 0.3333333333333333,
+          "avgR": 0.1718751158838877,
+          "netR": 12.375008343639914,
+          "maxConsecLoss": 10,
+          "outcomeDist": {
+            "sl": 33,
+            "trail": 39
+          }
+        },
+        "short": {
+          "trades": 71,
+          "pf": 1.0067819743998716,
+          "wr": 0.30985915492957744,
+          "avgR": 0.0042449732222935984,
+          "netR": 0.3013930987828455,
+          "maxConsecLoss": 10,
+          "outcomeDist": {
+            "sl": 35,
+            "trail": 32,
+            "timeout": 4
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 143,
+            "pf": 1.1383625197465053,
+            "wr": 0.32167832167832167,
+            "avgR": 0.08864616393302632,
+            "netR": 12.676401442422764,
+            "maxConsecLoss": 10,
+            "outcomeDist": {
+              "sl": 68,
+              "trail": 71,
+              "timeout": 4
+            }
+          }
+        },
+        "longCount": 72,
+        "shortCount": 71
+      },
+      "grossPF": 1.2509353092662692,
+      "dd": {
+        "maxDDPct": 0.19812387800963197,
+        "endEquity": 1.105315969408399
+      },
+      "ci": {
+        "lo": 0.7073329601422205,
+        "hi": 1.777561309703823,
+        "median": 1.130972511889245
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 2
+    },
+    {
+      "asset": "LTCUSDT",
+      "bars": 54712,
+      "dateRange": [
+        1577836800,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 186,
+          "pf": 0.7567278281118768,
+          "wr": 0.3010752688172043,
+          "avgR": -0.16291966287936943,
+          "netR": -30.303057295562713,
+          "maxConsecLoss": 12,
+          "outcomeDist": {
+            "trail": 77,
+            "sl": 105,
+            "timeout": 4
+          }
+        },
+        "long": {
+          "trades": 88,
+          "pf": 0.7303138173757274,
+          "wr": 0.3409090909090909,
+          "avgR": -0.16716072677766888,
+          "netR": -14.710143956434862,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "trail": 42,
+            "sl": 46
+          }
+        },
+        "short": {
+          "trades": 98,
+          "pf": 0.7773045702893812,
+          "wr": 0.2653061224489796,
+          "avgR": -0.15911136060334535,
+          "netR": -15.592913339127843,
+          "maxConsecLoss": 8,
+          "outcomeDist": {
+            "trail": 35,
+            "sl": 59,
+            "timeout": 4
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 186,
+            "pf": 0.7567278281118768,
+            "wr": 0.3010752688172043,
+            "avgR": -0.16291966287936943,
+            "netR": -30.303057295562713,
+            "maxConsecLoss": 12,
+            "outcomeDist": {
+              "trail": 77,
+              "sl": 105,
+              "timeout": 4
+            }
+          }
+        },
+        "longCount": 88,
+        "shortCount": 98
+      },
+      "grossPF": 0.852324946421129,
+      "dd": {
+        "maxDDPct": 0.33543698500623764,
+        "endEquity": 0.7220903040942607
+      },
+      "ci": {
+        "lo": 0.4657466165279342,
+        "hi": 1.1094448260186611,
+        "median": 0.7482042824222505
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "DOTUSDT",
+      "bars": 49181,
+      "dateRange": [
+        1597791600,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 139,
+          "pf": 1.32875373819309,
+          "wr": 0.3381294964028777,
+          "avgR": 0.21037390595134856,
+          "netR": 29.24197292723745,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "trail": 61,
+            "sl": 73,
+            "timeout": 5
+          }
+        },
+        "long": {
+          "trades": 68,
+          "pf": 1.451025651092747,
+          "wr": 0.3382352941176471,
+          "avgR": 0.27705232483439923,
+          "netR": 18.83955808873915,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "sl": 34,
+            "trail": 34
+          }
+        },
+        "short": {
+          "trades": 71,
+          "pf": 1.2204953691747422,
+          "wr": 0.3380281690140845,
+          "avgR": 0.14651288504927137,
+          "netR": 10.402414838498268,
+          "maxConsecLoss": 6,
+          "outcomeDist": {
+            "trail": 27,
+            "sl": 39,
+            "timeout": 5
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 139,
+            "pf": 1.32875373819309,
+            "wr": 0.3381294964028777,
+            "avgR": 0.21037390595134856,
+            "netR": 29.24197292723745,
+            "maxConsecLoss": 9,
+            "outcomeDist": {
+              "trail": 61,
+              "sl": 73,
+              "timeout": 5
+            }
+          }
+        },
+        "longCount": 68,
+        "shortCount": 71
+      },
+      "grossPF": 1.4551583046774808,
+      "dd": {
+        "maxDDPct": 0.12882108139037693,
+        "endEquity": 1.2959012482742336
+      },
+      "ci": {
+        "lo": 0.8293400128352543,
+        "hi": 2.085690940044427,
+        "median": 1.3331372976884621
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 2
+    },
+    {
+      "asset": "NEARUSDT",
+      "bars": 47831,
+      "dateRange": [
+        1602651600,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 131,
+          "pf": 1.6821301435536975,
+          "wr": 0.3511450381679389,
+          "avgR": 0.3996375018476829,
+          "netR": 52.35251274204646,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "sl": 59,
+            "trail": 68,
+            "timeout": 4
+          }
+        },
+        "long": {
+          "trades": 75,
+          "pf": 1.3737433985129897,
+          "wr": 0.29333333333333333,
+          "avgR": 0.2395686863309409,
+          "netR": 17.967651474820567,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "sl": 38,
+            "trail": 36,
+            "timeout": 1
+          }
+        },
+        "short": {
+          "trades": 56,
+          "pf": 2.1991761613550294,
+          "wr": 0.42857142857142855,
+          "avgR": 0.6140153797718911,
+          "netR": 34.3848612672259,
+          "maxConsecLoss": 6,
+          "outcomeDist": {
+            "sl": 21,
+            "trail": 32,
+            "timeout": 3
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 131,
+            "pf": 1.6821301435536975,
+            "wr": 0.3511450381679389,
+            "avgR": 0.3996375018476829,
+            "netR": 52.35251274204646,
+            "maxConsecLoss": 9,
+            "outcomeDist": {
+              "sl": 59,
+              "trail": 68,
+              "timeout": 4
+            }
+          }
+        },
+        "longCount": 75,
+        "shortCount": 56
+      },
+      "grossPF": 1.821665530095736,
+      "dd": {
+        "maxDDPct": 0.11422727364185074,
+        "endEquity": 1.6275278282177292
+      },
+      "ci": {
+        "lo": 0.9846821441239029,
+        "hi": 2.6177924607212586,
+        "median": 1.679243214464168
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "ATOMUSDT",
+      "bars": 54712,
+      "dateRange": [
+        1577836800,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 167,
+          "pf": 0.9891687431118223,
+          "wr": 0.2874251497005988,
+          "avgR": -0.007453652208822364,
+          "netR": -1.2447599188733347,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "sl": 99,
+            "trail": 64,
+            "timeout": 4
+          }
+        },
+        "long": {
+          "trades": 79,
+          "pf": 0.7790135242131628,
+          "wr": 0.25316455696202533,
+          "avgR": -0.15270370018387847,
+          "netR": -12.0635923145264,
+          "maxConsecLoss": 11,
+          "outcomeDist": {
+            "trail": 33,
+            "sl": 46
+          }
+        },
+        "short": {
+          "trades": 88,
+          "pf": 1.1793180250161233,
+          "wr": 0.3181818181818182,
+          "avgR": 0.12294127722333027,
+          "netR": 10.818832395653065,
+          "maxConsecLoss": 8,
+          "outcomeDist": {
+            "sl": 53,
+            "trail": 31,
+            "timeout": 4
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 167,
+            "pf": 0.9891687431118223,
+            "wr": 0.2874251497005988,
+            "avgR": -0.007453652208822364,
+            "netR": -1.2447599188733347,
+            "maxConsecLoss": 9,
+            "outcomeDist": {
+              "sl": 99,
+              "trail": 64,
+              "timeout": 4
+            }
+          }
+        },
+        "longCount": 79,
+        "shortCount": 88
+      },
+      "grossPF": 1.077987853910188,
+      "dd": {
+        "maxDDPct": 0.21700672146572494,
+        "endEquity": 0.9564152723246439
+      },
+      "ci": {
+        "lo": 0.6091606759206514,
+        "hi": 1.4452875232599178,
+        "median": 0.9789549121635245
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 2
+    },
+    {
+      "asset": "GBPJPY",
+      "bars": 25851,
+      "dateRange": [
+        1641168000,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 77,
+          "pf": 1.3097999041124668,
+          "wr": 0.38961038961038963,
+          "avgR": 0.1913527146374511,
+          "netR": 14.734159027083734,
+          "maxConsecLoss": 5,
+          "outcomeDist": {
+            "trail": 34,
+            "sl": 41,
+            "timeout": 1,
+            "eod": 1
+          }
+        },
+        "long": {
+          "trades": 35,
+          "pf": 1.2988388048384187,
+          "wr": 0.37142857142857144,
+          "avgR": 0.1984852206349667,
+          "netR": 6.946982722223835,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "timeout": 1,
+            "trail": 14,
+            "sl": 20
+          }
+        },
+        "short": {
+          "trades": 42,
+          "pf": 1.3202799474911748,
+          "wr": 0.40476190476190477,
+          "avgR": 0.18540895963952125,
+          "netR": 7.7871763048598925,
+          "maxConsecLoss": 5,
+          "outcomeDist": {
+            "trail": 20,
+            "sl": 21,
+            "eod": 1
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 77,
+            "pf": 1.3097999041124668,
+            "wr": 0.38961038961038963,
+            "avgR": 0.1913527146374511,
+            "netR": 14.734159027083734,
+            "maxConsecLoss": 5,
+            "outcomeDist": {
+              "trail": 34,
+              "sl": 41,
+              "timeout": 1,
+              "eod": 1
+            }
+          }
+        },
+        "longCount": 35,
+        "shortCount": 42
+      },
+      "grossPF": 1.4183501454839733,
+      "dd": {
+        "maxDDPct": 0.10385906926359968,
+        "endEquity": 1.143225993672358
+      },
+      "ci": {
+        "lo": 0.7132482144777059,
+        "hi": 2.1949818111335655,
+        "median": 1.3109898153041586
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "USDJPY",
+      "bars": 25851,
+      "dateRange": [
+        1641168000,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 73,
+          "pf": 1.1015729316748533,
+          "wr": 0.3287671232876712,
+          "avgR": 0.06337585918369913,
+          "netR": 4.626437720410037,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "trail": 34,
+            "sl": 39
+          }
+        },
+        "long": {
+          "trades": 33,
+          "pf": 1.4920841954344541,
+          "wr": 0.3939393939393939,
+          "avgR": 0.26125087450584245,
+          "netR": 8.6212788586928,
+          "maxConsecLoss": 4,
+          "outcomeDist": {
+            "trail": 18,
+            "sl": 15
+          }
+        },
+        "short": {
+          "trades": 40,
+          "pf": 0.8574696981579563,
+          "wr": 0.275,
+          "avgR": -0.09987102845706926,
+          "netR": -3.99484113828277,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "sl": 24,
+            "trail": 16
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 73,
+            "pf": 1.1015729316748533,
+            "wr": 0.3287671232876712,
+            "avgR": 0.06337585918369913,
+            "netR": 4.626437720410037,
+            "maxConsecLoss": 7,
+            "outcomeDist": {
+              "trail": 34,
+              "sl": 39
+            }
+          }
+        },
+        "longCount": 33,
+        "shortCount": 40
+      },
+      "grossPF": 1.1808592144359817,
+      "dd": {
+        "maxDDPct": 0.09417499098237844,
+        "endEquity": 1.0328367734768926
+      },
+      "ci": {
+        "lo": 0.48130048473689735,
+        "hi": 2.1397374509919014,
+        "median": 1.0689484261915616
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "EURUSD",
+      "bars": 25851,
+      "dateRange": [
+        1641168000,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 69,
+          "pf": 0.5672588595052713,
+          "wr": 0.2753623188405797,
+          "avgR": -0.2988589549353788,
+          "netR": -20.621267890541137,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "sl": 39,
+            "trail": 29,
+            "timeout": 1
+          }
+        },
+        "long": {
+          "trades": 33,
+          "pf": 0.45596602033032924,
+          "wr": 0.24242424242424243,
+          "avgR": -0.38835465942174424,
+          "netR": -12.81570376091756,
+          "maxConsecLoss": 6,
+          "outcomeDist": {
+            "trail": 14,
+            "sl": 19
+          }
+        },
+        "short": {
+          "trades": 36,
+          "pf": 0.6760619671912983,
+          "wr": 0.3055555555555556,
+          "avgR": -0.2168212258228771,
+          "netR": -7.805564129623575,
+          "maxConsecLoss": 6,
+          "outcomeDist": {
+            "sl": 20,
+            "trail": 15,
+            "timeout": 1
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 69,
+            "pf": 0.5672588595052713,
+            "wr": 0.2753623188405797,
+            "avgR": -0.2988589549353788,
+            "netR": -20.621267890541137,
+            "maxConsecLoss": 7,
+            "outcomeDist": {
+              "sl": 39,
+              "trail": 29,
+              "timeout": 1
+            }
+          }
+        },
+        "longCount": 33,
+        "shortCount": 36
+      },
+      "grossPF": 0.6218322001215691,
+      "dd": {
+        "maxDDPct": 0.20569049989829472,
+        "endEquity": 0.809157735112675
+      },
+      "ci": {
+        "lo": 0.25969512553709045,
+        "hi": 1.0086360068235398,
+        "median": 0.5502109650611583
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 2
+    },
+    {
+      "asset": "GBPUSD",
+      "bars": 25851,
+      "dateRange": [
+        1641168000,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 85,
+          "pf": 0.727765654092532,
+          "wr": 0.21176470588235294,
+          "avgR": -0.1936240198103771,
+          "netR": -16.458041683882055,
+          "maxConsecLoss": 11,
+          "outcomeDist": {
+            "trail": 36,
+            "sl": 49
+          }
+        },
+        "long": {
+          "trades": 40,
+          "pf": 0.9570722550812594,
+          "wr": 0.225,
+          "avgR": -0.02958298382788841,
+          "netR": -1.1833193531155364,
+          "maxConsecLoss": 5,
+          "outcomeDist": {
+            "sl": 24,
+            "trail": 16
+          }
+        },
+        "short": {
+          "trades": 45,
+          "pf": 0.5355822094288032,
+          "wr": 0.2,
+          "avgR": -0.3394382740170335,
+          "netR": -15.274722330766508,
+          "maxConsecLoss": 10,
+          "outcomeDist": {
+            "trail": 20,
+            "sl": 25
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 85,
+            "pf": 0.727765654092532,
+            "wr": 0.21176470588235294,
+            "avgR": -0.1936240198103771,
+            "netR": -16.458041683882055,
+            "maxConsecLoss": 11,
+            "outcomeDist": {
+              "trail": 36,
+              "sl": 49
+            }
+          }
+        },
+        "longCount": 40,
+        "shortCount": 45
+      },
+      "grossPF": 0.7914244034437605,
+      "dd": {
+        "maxDDPct": 0.22286429788002862,
+        "endEquity": 0.8388866801937983
+      },
+      "ci": {
+        "lo": 0.36947628994921566,
+        "hi": 1.2890787121520404,
+        "median": 0.7214482316302802
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 2
+    },
+    {
+      "asset": "XAUUSD",
+      "bars": 24722,
+      "dateRange": [
+        1641168000,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 64,
+          "pf": 1.2080148212015016,
+          "wr": 0.28125,
+          "avgR": 0.13924623216848314,
+          "netR": 8.911758858782921,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "sl": 37,
+            "trail": 27
+          }
+        },
+        "long": {
+          "trades": 30,
+          "pf": 2.3799910678574827,
+          "wr": 0.4,
+          "avgR": 0.7582281790248309,
+          "netR": 22.746845370744925,
+          "maxConsecLoss": 5,
+          "outcomeDist": {
+            "sl": 14,
+            "trail": 16
+          }
+        },
+        "short": {
+          "trades": 34,
+          "pf": 0.47512086127386427,
+          "wr": 0.17647058823529413,
+          "avgR": -0.4069143091753529,
+          "netR": -13.835086511961999,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "trail": 11,
+            "sl": 23
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 64,
+            "pf": 1.2080148212015016,
+            "wr": 0.28125,
+            "avgR": 0.13924623216848314,
+            "netR": 8.911758858782921,
+            "maxConsecLoss": 7,
+            "outcomeDist": {
+              "sl": 37,
+              "trail": 27
+            }
+          }
+        },
+        "longCount": 30,
+        "shortCount": 34
+      },
+      "grossPF": 1.2802275158967495,
+      "dd": {
+        "maxDDPct": 0.09182278221639961,
+        "endEquity": 1.0781247961152352
+      },
+      "ci": {
+        "lo": 0.5303438988602724,
+        "hi": 2.185451235417405,
+        "median": 1.1888757902077367
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 2
+    },
+    {
+      "asset": "XAGUSD",
+      "bars": 24722,
+      "dateRange": [
+        1641168000,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 77,
+          "pf": 1.0909369010279522,
+          "wr": 0.2597402597402597,
+          "avgR": 0.06148106357381442,
+          "netR": 4.734041895183711,
+          "maxConsecLoss": 11,
+          "outcomeDist": {
+            "trail": 36,
+            "sl": 38,
+            "timeout": 3
+          }
+        },
+        "long": {
+          "trades": 38,
+          "pf": 1.6102185205876474,
+          "wr": 0.2894736842105263,
+          "avgR": 0.3859465066772058,
+          "netR": 14.66596725373382,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "sl": 18,
+            "trail": 18,
+            "timeout": 2
+          }
+        },
+        "short": {
+          "trades": 39,
+          "pf": 0.6455994422386393,
+          "wr": 0.23076923076923078,
+          "avgR": -0.25466475278333606,
+          "netR": -9.931925358550107,
+          "maxConsecLoss": 8,
+          "outcomeDist": {
+            "trail": 18,
+            "sl": 20,
+            "timeout": 1
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 77,
+            "pf": 1.0909369010279522,
+            "wr": 0.2597402597402597,
+            "avgR": 0.06148106357381442,
+            "netR": 4.734041895183711,
+            "maxConsecLoss": 11,
+            "outcomeDist": {
+              "trail": 36,
+              "sl": 38,
+              "timeout": 3
+            }
+          }
+        },
+        "longCount": 38,
+        "shortCount": 39
+      },
+      "grossPF": 1.2505901630292902,
+      "dd": {
+        "maxDDPct": 0.13738901059240374,
+        "endEquity": 1.0340637624675877
+      },
+      "ci": {
+        "lo": 0.5524976206759687,
+        "hi": 1.9037860349229891,
+        "median": 1.0601046542933614
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "SPX500",
+      "bars": 24639,
+      "dateRange": [
+        1641168000,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 65,
+          "pf": 1.3598653216826844,
+          "wr": 0.36923076923076925,
+          "avgR": 0.2101455605398752,
+          "netR": 13.659461435091888,
+          "maxConsecLoss": 8,
+          "outcomeDist": {
+            "trail": 33,
+            "sl": 29,
+            "timeout": 3
+          }
+        },
+        "long": {
+          "trades": 20,
+          "pf": 2.1540245866607517,
+          "wr": 0.4,
+          "avgR": 0.6271888670898724,
+          "netR": 12.543777341797448,
+          "maxConsecLoss": 3,
+          "outcomeDist": {
+            "sl": 8,
+            "trail": 9,
+            "timeout": 3
+          }
+        },
+        "short": {
+          "trades": 45,
+          "pf": 1.0411880683539976,
+          "wr": 0.35555555555555557,
+          "avgR": 0.02479297985098748,
+          "netR": 1.1156840932944367,
+          "maxConsecLoss": 8,
+          "outcomeDist": {
+            "trail": 24,
+            "sl": 21
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 65,
+            "pf": 1.3598653216826844,
+            "wr": 0.36923076923076925,
+            "avgR": 0.2101455605398752,
+            "netR": 13.659461435091888,
+            "maxConsecLoss": 8,
+            "outcomeDist": {
+              "trail": 33,
+              "sl": 29,
+              "timeout": 3
+            }
+          }
+        },
+        "longCount": 20,
+        "shortCount": 45
+      },
+      "grossPF": 1.4340106183101753,
+      "dd": {
+        "maxDDPct": 0.09132900469329018,
+        "endEquity": 1.1338723808298563
+      },
+      "ci": {
+        "lo": 0.6803602447338523,
+        "hi": 2.4211961345238593,
+        "median": 1.3700400839766336
+      },
+      "unfilled": 0,
+      "invalidFills": 1,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "NAS100",
+      "bars": 24635,
+      "dateRange": [
+        1641168000,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 75,
+          "pf": 0.9339696720877331,
+          "wr": 0.29333333333333333,
+          "avgR": -0.04370457738609779,
+          "netR": -3.2778433039573343,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "sl": 40,
+            "timeout": 4,
+            "trail": 31
+          }
+        },
+        "long": {
+          "trades": 22,
+          "pf": 1.1113096171855363,
+          "wr": 0.36363636363636365,
+          "avgR": 0.06628119662830824,
+          "netR": 1.4581863258227812,
+          "maxConsecLoss": 4,
+          "outcomeDist": {
+            "timeout": 3,
+            "trail": 9,
+            "sl": 10
+          }
+        },
+        "short": {
+          "trades": 53,
+          "pf": 0.8703920925216202,
+          "wr": 0.2641509433962264,
+          "avgR": -0.08935904961849286,
+          "netR": -4.736029629780122,
+          "maxConsecLoss": 12,
+          "outcomeDist": {
+            "sl": 30,
+            "trail": 22,
+            "timeout": 1
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 75,
+            "pf": 0.9339696720877331,
+            "wr": 0.29333333333333333,
+            "avgR": -0.04370457738609779,
+            "netR": -3.2778433039573343,
+            "maxConsecLoss": 9,
+            "outcomeDist": {
+              "sl": 40,
+              "timeout": 4,
+              "trail": 31
+            }
+          }
+        },
+        "longCount": 22,
+        "shortCount": 53
+      },
+      "grossPF": 0.9802083707032955,
+      "dd": {
+        "maxDDPct": 0.16820256539588554,
+        "endEquity": 0.9574287584757011
+      },
+      "ci": {
+        "lo": 0.43199833783636443,
+        "hi": 1.5550837103102235,
+        "median": 0.9157934669531804
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "US30",
+      "bars": 24635,
+      "dateRange": [
+        1641168000,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 76,
+          "pf": 1.635153551978611,
+          "wr": 0.3026315789473684,
+          "avgR": 0.39351379419138294,
+          "netR": 29.907048358545104,
+          "maxConsecLoss": 8,
+          "outcomeDist": {
+            "trail": 33,
+            "sl": 38,
+            "timeout": 5
+          }
+        },
+        "long": {
+          "trades": 34,
+          "pf": 2.380891705242239,
+          "wr": 0.4117647058823529,
+          "avgR": 0.7631944343487065,
+          "netR": 25.94861076785602,
+          "maxConsecLoss": 4,
+          "outcomeDist": {
+            "trail": 14,
+            "sl": 16,
+            "timeout": 4
+          }
+        },
+        "short": {
+          "trades": 42,
+          "pf": 1.1398981998216222,
+          "wr": 0.21428571428571427,
+          "avgR": 0.09424851406402562,
+          "netR": 3.9584375906890763,
+          "maxConsecLoss": 8,
+          "outcomeDist": {
+            "trail": 19,
+            "sl": 22,
+            "timeout": 1
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 76,
+            "pf": 1.635153551978611,
+            "wr": 0.3026315789473684,
+            "avgR": 0.39351379419138294,
+            "netR": 29.907048358545104,
+            "maxConsecLoss": 8,
+            "outcomeDist": {
+              "trail": 33,
+              "sl": 38,
+              "timeout": 5
+            }
+          }
+        },
+        "longCount": 34,
+        "shortCount": 42
+      },
+      "grossPF": 1.749968035372935,
+      "dd": {
+        "maxDDPct": 0.09871891007959487,
+        "endEquity": 1.3181152660675695
+      },
+      "ci": {
+        "lo": 0.7848778323110934,
+        "hi": 2.818860178802906,
+        "median": 1.6228075885099411
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "DAX40",
+      "bars": 24704,
+      "dateRange": [
+        1641168000,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 76,
+          "pf": 0.9836011843571671,
+          "wr": 0.3157894736842105,
+          "avgR": -0.01097360061253944,
+          "netR": -0.8339936465529973,
+          "maxConsecLoss": 10,
+          "outcomeDist": {
+            "sl": 44,
+            "trail": 31,
+            "timeout": 1
+          }
+        },
+        "long": {
+          "trades": 25,
+          "pf": 0.6684900149805764,
+          "wr": 0.2,
+          "avgR": -0.2698695218777856,
+          "netR": -6.746738046944641,
+          "maxConsecLoss": 12,
+          "outcomeDist": {
+            "sl": 18,
+            "trail": 6,
+            "timeout": 1
+          }
+        },
+        "short": {
+          "trades": 51,
+          "pf": 1.193826117932714,
+          "wr": 0.37254901960784315,
+          "avgR": 0.11593616471356162,
+          "netR": 5.9127444003916425,
+          "maxConsecLoss": 6,
+          "outcomeDist": {
+            "sl": 26,
+            "trail": 25
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 76,
+            "pf": 0.9836011843571671,
+            "wr": 0.3157894736842105,
+            "avgR": -0.01097360061253944,
+            "netR": -0.8339936465529973,
+            "maxConsecLoss": 10,
+            "outcomeDist": {
+              "sl": 44,
+              "trail": 31,
+              "timeout": 1
+            }
+          }
+        },
+        "longCount": 25,
+        "shortCount": 51
+      },
+      "grossPF": 1.0478900654700114,
+      "dd": {
+        "maxDDPct": 0.21888330263343808,
+        "endEquity": 0.9796744844301969
+      },
+      "ci": {
+        "lo": 0.44481329258637814,
+        "hi": 1.7705868883185427,
+        "median": 0.9799293030679633
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "NIK225",
+      "bars": 24611,
+      "dateRange": [
+        1641168000,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 74,
+          "pf": 1.1449405808731066,
+          "wr": 0.33783783783783783,
+          "avgR": 0.08632333626149448,
+          "netR": 6.387926883350591,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "sl": 37,
+            "trail": 37
+          }
+        },
+        "long": {
+          "trades": 24,
+          "pf": 0.9256953037606538,
+          "wr": 0.25,
+          "avgR": -0.04927587175941464,
+          "netR": -1.1826209222259514,
+          "maxConsecLoss": 5,
+          "outcomeDist": {
+            "sl": 14,
+            "trail": 10
+          }
+        },
+        "short": {
+          "trades": 50,
+          "pf": 1.2688700891967848,
+          "wr": 0.38,
+          "avgR": 0.15141095611153077,
+          "netR": 7.570547805576538,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "trail": 27,
+            "sl": 23
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 74,
+            "pf": 1.1449405808731066,
+            "wr": 0.33783783783783783,
+            "avgR": 0.08632333626149448,
+            "netR": 6.387926883350591,
+            "maxConsecLoss": 9,
+            "outcomeDist": {
+              "sl": 37,
+              "trail": 37
+            }
+          }
+        },
+        "longCount": 24,
+        "shortCount": 50
+      },
+      "grossPF": 1.2109408082323991,
+      "dd": {
+        "maxDDPct": 0.11099806416157958,
+        "endEquity": 1.0518801275281202
+      },
+      "ci": {
+        "lo": 0.5086004546706833,
+        "hi": 2.1365157956528695,
+        "median": 1.117099841980132
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 2
+    },
+    {
+      "asset": "STOXX50",
+      "bars": 15124,
+      "dateRange": [
+        1641193200,
+        1774897200
+      ],
+      "split": {
+        "all": {
+          "trades": 38,
+          "pf": 1.0088004247585778,
+          "wr": 0.2631578947368421,
+          "avgR": 0.006157609361070297,
+          "netR": 0.23398915572067128,
+          "maxConsecLoss": 10,
+          "outcomeDist": {
+            "sl": 21,
+            "trail": 16,
+            "timeout": 1
+          }
+        },
+        "long": {
+          "trades": 7,
+          "pf": 1.6144742249521478,
+          "wr": 0.2857142857142857,
+          "avgR": 0.3871123265372957,
+          "netR": 2.70978628576107,
+          "maxConsecLoss": 3,
+          "outcomeDist": {
+            "timeout": 1,
+            "sl": 3,
+            "trail": 3
+          }
+        },
+        "short": {
+          "trades": 31,
+          "pf": 0.888369328654266,
+          "wr": 0.25806451612903225,
+          "avgR": -0.07986442354969021,
+          "netR": -2.4757971300403967,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "sl": 18,
+            "trail": 13
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 38,
+            "pf": 1.0088004247585778,
+            "wr": 0.2631578947368421,
+            "avgR": 0.006157609361070297,
+            "netR": 0.23398915572067128,
+            "maxConsecLoss": 10,
+            "outcomeDist": {
+              "sl": 21,
+              "trail": 16,
+              "timeout": 1
+            }
+          }
+        },
+        "longCount": 7,
+        "shortCount": 31
+      },
+      "grossPF": 1.0559622942518385,
+      "dd": {
+        "maxDDPct": 0.12250445495327805,
+        "endEquity": 0.9924242028163636
+      },
+      "ci": {
+        "lo": 0.234382358161608,
+        "hi": 2.383287141259803,
+        "median": 0.9358870022839558
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "CAC40",
+      "bars": 15148,
+      "dateRange": [
+        1641193200,
+        1774897200
+      ],
+      "split": {
+        "all": {
+          "trades": 43,
+          "pf": 0.6685102440442838,
+          "wr": 0.23255813953488372,
+          "avgR": -0.2383982722118238,
+          "netR": -10.251125705108423,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "trail": 20,
+            "sl": 23
+          }
+        },
+        "long": {
+          "trades": 12,
+          "pf": 1.0405768009727263,
+          "wr": 0.16666666666666666,
+          "avgR": 0.03461150689954573,
+          "netR": 0.41533808279454876,
+          "maxConsecLoss": 10,
+          "outcomeDist": {
+            "trail": 3,
+            "sl": 9
+          }
+        },
+        "short": {
+          "trades": 31,
+          "pf": 0.4844269817160319,
+          "wr": 0.25806451612903225,
+          "avgR": -0.34407947702912817,
+          "netR": -10.666463787902973,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "trail": 17,
+            "sl": 14
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 43,
+            "pf": 0.6685102440442838,
+            "wr": 0.23255813953488372,
+            "avgR": -0.2383982722118238,
+            "netR": -10.251125705108423,
+            "maxConsecLoss": 9,
+            "outcomeDist": {
+              "trail": 20,
+              "sl": 23
+            }
+          }
+        },
+        "longCount": 12,
+        "shortCount": 31
+      },
+      "grossPF": 0.7027423873885406,
+      "dd": {
+        "maxDDPct": 0.20803910033391265,
+        "endEquity": 0.8971647816917167
+      },
+      "ci": {
+        "lo": 0.1638348266137808,
+        "hi": 1.5344466260290428,
+        "median": 0.6448706537581848
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 2
+    },
+    {
+      "asset": "AAPL",
+      "bars": 7411,
+      "dateRange": [
+        1641218400,
+        1774897200
+      ],
+      "split": {
+        "all": {
+          "trades": 22,
+          "pf": 0.9836459370026674,
+          "wr": 0.22727272727272727,
+          "avgR": -0.011417388498249602,
+          "netR": -0.2511825469614912,
+          "maxConsecLoss": 5,
+          "outcomeDist": {
+            "sl": 11,
+            "trail": 11
+          }
+        },
+        "long": {
+          "trades": 8,
+          "pf": 3.05723945411152,
+          "wr": 0.375,
+          "avgR": 1.1080682323511106,
+          "netR": 8.864545858808885,
+          "maxConsecLoss": 2,
+          "outcomeDist": {
+            "sl": 4,
+            "trail": 4
+          }
+        },
+        "short": {
+          "trades": 14,
+          "pf": 0.1750530461792902,
+          "wr": 0.14285714285714285,
+          "avgR": -0.651123457555027,
+          "netR": -9.115728405770378,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "sl": 7,
+            "trail": 7
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 22,
+            "pf": 0.9836459370026674,
+            "wr": 0.22727272727272727,
+            "avgR": -0.011417388498249602,
+            "netR": -0.2511825469614912,
+            "maxConsecLoss": 5,
+            "outcomeDist": {
+              "sl": 11,
+              "trail": 11
+            }
+          }
+        },
+        "longCount": 8,
+        "shortCount": 14
+      },
+      "grossPF": 1.0380371116865141,
+      "dd": {
+        "maxDDPct": 0.052873443526073045,
+        "endEquity": 0.9929685552023799
+      },
+      "ci": {
+        "lo": 0.08623240055579558,
+        "hi": 2.9871401101340878,
+        "median": 0.9120187089689827
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "MSFT",
+      "bars": 7410,
+      "dateRange": [
+        1641218400,
+        1774897200
+      ],
+      "split": {
+        "all": {
+          "trades": 14,
+          "pf": 1.3429319252514524,
+          "wr": 0.42857142857142855,
+          "avgR": 0.18708249360679965,
+          "netR": 2.619154910495195,
+          "maxConsecLoss": 6,
+          "outcomeDist": {
+            "trail": 7,
+            "sl": 7
+          }
+        },
+        "long": {
+          "trades": 5,
+          "pf": 1.029293798388378,
+          "wr": 0.4,
+          "avgR": 0.018572180930557947,
+          "netR": 0.09286090465278973,
+          "maxConsecLoss": 3,
+          "outcomeDist": {
+            "trail": 2,
+            "sl": 3
+          }
+        },
+        "short": {
+          "trades": 9,
+          "pf": 1.5654762733230116,
+          "wr": 0.4444444444444444,
+          "avgR": 0.2806993339824894,
+          "netR": 2.526294005842405,
+          "maxConsecLoss": 3,
+          "outcomeDist": {
+            "trail": 5,
+            "sl": 4
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 14,
+            "pf": 1.3429319252514524,
+            "wr": 0.42857142857142855,
+            "avgR": 0.18708249360679965,
+            "netR": 2.619154910495195,
+            "maxConsecLoss": 6,
+            "outcomeDist": {
+              "trail": 7,
+              "sl": 7
+            }
+          }
+        },
+        "longCount": 5,
+        "shortCount": 9
+      },
+      "grossPF": 1.4605609216685633,
+      "dd": {
+        "maxDDPct": 0.054315841787915924,
+        "endEquity": 1.0245453907151796
+      },
+      "ci": null,
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "NVDA",
+      "bars": 7412,
+      "dateRange": [
+        1641218400,
+        1774897200
+      ],
+      "split": {
+        "all": {
+          "trades": 22,
+          "pf": 1.8988147134135491,
+          "wr": 0.2727272727272727,
+          "avgR": 0.4809136011979612,
+          "netR": 10.580099226355147,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "trail": 12,
+            "sl": 9,
+            "timeout": 1
+          }
+        },
+        "long": {
+          "trades": 8,
+          "pf": 4.604579132801996,
+          "wr": 0.375,
+          "avgR": 1.187265126963044,
+          "netR": 9.498121015704353,
+          "maxConsecLoss": 2,
+          "outcomeDist": {
+            "trail": 6,
+            "sl": 2
+          }
+        },
+        "short": {
+          "trades": 14,
+          "pf": 1.1184282061012538,
+          "wr": 0.21428571428571427,
+          "avgR": 0.07728415790362787,
+          "netR": 1.0819782106507903,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "trail": 6,
+            "sl": 7,
+            "timeout": 1
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 22,
+            "pf": 1.8988147134135491,
+            "wr": 0.2727272727272727,
+            "avgR": 0.4809136011979612,
+            "netR": 10.580099226355147,
+            "maxConsecLoss": 9,
+            "outcomeDist": {
+              "trail": 12,
+              "sl": 9,
+              "timeout": 1
+            }
+          }
+        },
+        "longCount": 8,
+        "shortCount": 14
+      },
+      "grossPF": 1.9737347908068075,
+      "dd": {
+        "maxDDPct": 0.07145815081290229,
+        "endEquity": 1.1045381873951123
+      },
+      "ci": {
+        "lo": 0.36365256705482635,
+        "hi": 4.8088275675511225,
+        "median": 1.9062559181193757
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "TSLA",
+      "bars": 7412,
+      "dateRange": [
+        1641218400,
+        1774897200
+      ],
+      "split": {
+        "all": {
+          "trades": 14,
+          "pf": 0.7793878969841855,
+          "wr": 0.2857142857142857,
+          "avgR": -0.14578412769417268,
+          "netR": -2.0409777877184174,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "trail": 5,
+            "timeout": 1,
+            "sl": 8
+          }
+        },
+        "long": {
+          "trades": 8,
+          "pf": 1.0507455887060773,
+          "wr": 0.25,
+          "avgR": 0.033264705956144835,
+          "netR": 0.2661176476491587,
+          "maxConsecLoss": 6,
+          "outcomeDist": {
+            "trail": 3,
+            "sl": 5
+          }
+        },
+        "short": {
+          "trades": 6,
+          "pf": 0.42427371923449,
+          "wr": 0.3333333333333333,
+          "avgR": -0.384515905894596,
+          "netR": -2.307095435367576,
+          "maxConsecLoss": 2,
+          "outcomeDist": {
+            "trail": 2,
+            "timeout": 1,
+            "sl": 3
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 14,
+            "pf": 0.7793878969841855,
+            "wr": 0.2857142857142857,
+            "avgR": -0.14578412769417268,
+            "netR": -2.0409777877184174,
+            "maxConsecLoss": 7,
+            "outcomeDist": {
+              "trail": 5,
+              "timeout": 1,
+              "sl": 8
+            }
+          }
+        },
+        "longCount": 8,
+        "shortCount": 6
+      },
+      "grossPF": 0.8052385117696291,
+      "dd": {
+        "maxDDPct": 0.06100353756440671,
+        "endEquity": 0.978366171771901
+      },
+      "ci": null,
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "AMZN",
+      "bars": 7419,
+      "dateRange": [
+        1641218400,
+        1774897200
+      ],
+      "split": {
+        "all": {
+          "trades": 10,
+          "pf": 0.5669096048294643,
+          "wr": 0.3,
+          "avgR": -0.2869571091810129,
+          "netR": -2.869571091810129,
+          "maxConsecLoss": 3,
+          "outcomeDist": {
+            "trail": 6,
+            "sl": 4
+          }
+        },
+        "long": null,
+        "short": {
+          "trades": 6,
+          "pf": 0.6832897271135654,
+          "wr": 0.3333333333333333,
+          "avgR": -0.2128975022792283,
+          "netR": -1.2773850136753697,
+          "maxConsecLoss": 3,
+          "outcomeDist": {
+            "trail": 3,
+            "sl": 3
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 10,
+            "pf": 0.5669096048294643,
+            "wr": 0.3,
+            "avgR": -0.2869571091810129,
+            "netR": -2.869571091810129,
+            "maxConsecLoss": 3,
+            "outcomeDist": {
+              "trail": 6,
+              "sl": 4
+            }
+          }
+        },
+        "longCount": 4,
+        "shortCount": 6
+      },
+      "grossPF": 0.6006325813446707,
+      "dd": {
+        "maxDDPct": 0.046866282358633216,
+        "endEquity": 0.9711412826841983
+      },
+      "ci": null,
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "META",
+      "bars": 7410,
+      "dateRange": [
+        1641218400,
+        1774897200
+      ],
+      "split": {
+        "all": {
+          "trades": 20,
+          "pf": 1.3264572264324395,
+          "wr": 0.3,
+          "avgR": 0.20346041573645895,
+          "netR": 4.069208314729179,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "trail": 8,
+            "sl": 11,
+            "timeout": 1
+          }
+        },
+        "long": {
+          "trades": 10,
+          "pf": 2.7759902931121077,
+          "wr": 0.4,
+          "avgR": 0.8127999932176305,
+          "netR": 8.127999932176305,
+          "maxConsecLoss": 3,
+          "outcomeDist": {
+            "sl": 4,
+            "trail": 5,
+            "timeout": 1
+          }
+        },
+        "short": {
+          "trades": 10,
+          "pf": 0.4854571137729579,
+          "wr": 0.2,
+          "avgR": -0.40587916174471256,
+          "netR": -4.058791617447126,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "trail": 3,
+            "sl": 7
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 20,
+            "pf": 1.3264572264324395,
+            "wr": 0.3,
+            "avgR": 0.20346041573645895,
+            "netR": 4.069208314729179,
+            "maxConsecLoss": 7,
+            "outcomeDist": {
+              "trail": 8,
+              "sl": 11,
+              "timeout": 1
+            }
+          }
+        },
+        "longCount": 10,
+        "shortCount": 10
+      },
+      "grossPF": 1.3885148622423742,
+      "dd": {
+        "maxDDPct": 0.06629200926906698,
+        "endEquity": 1.0376982639398185
+      },
+      "ci": {
+        "lo": 0.315703785260915,
+        "hi": 3.603339083912604,
+        "median": 1.2918766998309381
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "GOOG",
+      "bars": 7410,
+      "dateRange": [
+        1641218400,
+        1774897200
+      ],
+      "split": {
+        "all": {
+          "trades": 15,
+          "pf": 4.3577672459523225,
+          "wr": 0.26666666666666666,
+          "avgR": 2.134766278511208,
+          "netR": 32.02149417766812,
+          "maxConsecLoss": 8,
+          "outcomeDist": {
+            "trail": 6,
+            "timeout": 1,
+            "sl": 8
+          }
+        },
+        "long": {
+          "trades": 6,
+          "pf": 0.6508898571002505,
+          "wr": 0.5,
+          "avgR": -0.18101664167148301,
+          "netR": -1.086099850028898,
+          "maxConsecLoss": 2,
+          "outcomeDist": {
+            "trail": 3,
+            "sl": 3
+          }
+        },
+        "short": {
+          "trades": 9,
+          "pf": 6.1525386744947355,
+          "wr": 0.1111111111111111,
+          "avgR": 3.6786215586330027,
+          "netR": 33.107594027697026,
+          "maxConsecLoss": 7,
+          "outcomeDist": {
+            "trail": 3,
+            "timeout": 1,
+            "sl": 5
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 15,
+            "pf": 4.3577672459523225,
+            "wr": 0.26666666666666666,
+            "avgR": 2.134766278511208,
+            "netR": 32.02149417766812,
+            "maxConsecLoss": 8,
+            "outcomeDist": {
+              "trail": 6,
+              "timeout": 1,
+              "sl": 8
+            }
+          }
+        },
+        "longCount": 6,
+        "shortCount": 9
+      },
+      "grossPF": 4.568233356957195,
+      "dd": {
+        "maxDDPct": 0.08213359680090308,
+        "endEquity": 1.2936413427963795
+      },
+      "ci": null,
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    },
+    {
+      "asset": "FTSE100",
+      "bars": 22975,
+      "dateRange": [
+        1641168000,
+        1774911600
+      ],
+      "split": {
+        "all": {
+          "trades": 62,
+          "pf": 0.585183477357316,
+          "wr": 0.20967741935483872,
+          "avgR": -0.3079935541004517,
+          "netR": -19.095600354228004,
+          "maxConsecLoss": 10,
+          "outcomeDist": {
+            "trail": 22,
+            "sl": 39,
+            "timeout": 1
+          }
+        },
+        "long": {
+          "trades": 24,
+          "pf": 0.45390215343559276,
+          "wr": 0.16666666666666666,
+          "avgR": -0.4357988140363369,
+          "netR": -10.459171536872086,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "trail": 6,
+            "sl": 17,
+            "timeout": 1
+          }
+        },
+        "short": {
+          "trades": 38,
+          "pf": 0.678719673462565,
+          "wr": 0.23684210526315788,
+          "avgR": -0.22727444256199794,
+          "netR": -8.636428817355922,
+          "maxConsecLoss": 9,
+          "outcomeDist": {
+            "trail": 16,
+            "sl": 22
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 62,
+            "pf": 0.585183477357316,
+            "wr": 0.20967741935483872,
+            "avgR": -0.3079935541004517,
+            "netR": -19.095600354228004,
+            "maxConsecLoss": 10,
+            "outcomeDist": {
+              "trail": 22,
+              "sl": 39,
+              "timeout": 1
+            }
+          }
+        },
+        "longCount": 24,
+        "shortCount": 38
+      },
+      "grossPF": 0.63167206279825,
+      "dd": {
+        "maxDDPct": 0.2111253332177181,
+        "endEquity": 0.820555637264537
+      },
+      "ci": {
+        "lo": 0.20901158927697078,
+        "hi": 1.114604653978717,
+        "median": 0.5654282062397619
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    }
+  ]
+}
