@@ -53,13 +53,14 @@ function create(params = {}) {
       }
       if (gate === 'volexp') {
         if (i < volwin + 14) return null;
-        // ATR14 at each of the trailing volwin bars (inclusive of signal bar),
-        // one rolling TR pass. Percentile rank of the signal bar's ATR must
-        // be >= volpct. Pre-registered: volwin=100, volpct=0.6, not tuned.
+        // ATR14 at each of the trailing volwin bars ending at the signal bar
+        // (exactly volwin values — rank = fraction <= current). One rolling TR pass.
+        // Percentile rank of the signal bar's ATR must be >= volpct.
+        // Pre-registered: volwin=100, volpct=0.6, not tuned.
         const tr = idx => Math.max(w[idx].high - w[idx].low,
           Math.abs(w[idx].high - w[idx - 1].close),
           Math.abs(w[idx].low - w[idx - 1].close));
-        const first = i - volwin - 13;              // TR range start (needs idx-1 >= first-1 >= 0)
+        const first = i - volwin - 12;              // TR range start (needs idx-1 >= first-1 >= 0)
         let s = 0;
         const atrs = [];
         for (let k = first; k <= i; k++) {
