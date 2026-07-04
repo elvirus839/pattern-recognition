@@ -34,4 +34,22 @@ Geometry (tf/stop/bracket/maxbars) is unchanged, so existing matched null floors
 
 ## Multiple comparisons
 
-6 variants × 2 candidates' classes = 6 paired tests, no selection. Reported as-is with the paired structure carrying the inference.
+6 variants × 2 candidates' classes = 6 paired tests, no selection. Reported as-is with the paired structure carrying the inference. (Amended to 7 with the ladder H4 cell.)
+
+---
+
+## Wave 6b addendum (2026-07-05, pre-run): discarded strategies inside the range structure
+
+User question: "how do the discarded strategies behave in the range structure?" — a direct test of the wave-6 mechanism claim (range context helps retracement/reversal entries, hurts trend/breakout entries). If the mechanism is real, it must generalize to strategies we discarded, in the predicted DIRECTIONS:
+
+Predictions registered before running: liq_sweep (reversal) IMPROVES; ob_retest (retracement) IMPROVES; donchian (breakout control) WORSENS; ema_trend on fx (trend) WORSENS. fx cells stay net-dead regardless (cost floor) — direction of change is the test there, not profitability.
+
+Mechanics: the same `range=` block added to `liq_sweep`, `ob_retest`, `donchian` (mirroring the ema_trend/fvg_fill implementation, one pinning test each). Same paired-fold judgment as wave 6.
+
+Grid (10 variants; baselines from wave-5/wave-2 archives, donchian baselines run fresh):
+- liq_sweep M15-trail stocks × {H4, D}; liq_sweep H1-trail fx × {D, W}
+- ob_retest H1-trail-kz fx × {D, W}; ob_retest H1-trail-none stocks × {D, W}
+- ema_trend 20/50 H1-333-none fx × {D, W} (baseline = wave-2 archive)
+- donchian(20) H1-333-none: fresh baselines fx + stocks, × {D, W} each
+
+No holdout exists; outcomes are mechanism evidence and (at best) paper-variant hypotheses. Classes judged separately (fx, stocks).
