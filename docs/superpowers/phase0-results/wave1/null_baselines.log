@@ -1,3 +1,4 @@
+# NOTE: the CANDIDATES section below is from the PRE-FIX run (CLI truncation bug, commit c78f5e1 fixed it) — candidate numbers there are invalid; valid candidate results are in wave1_*.json and wave1_candidates_rerun.log
 === NULL BASELINES ===
 --- null bracket=1,1.5,2 seed=42 ---
 BTCUSDT: NULL gross PF 0.877 net PF 0.681 wr 48.3% n=3000 outcomes {"sl":1538,"be_exit":775,"tp1_timeout":40,"tp3":621,"timeout":26}

@@ -1,0 +1,97 @@
+--- ema_trend_none_1_1_5_2 ---
+BTCUSDT: trades=908 netPF=0.631 grossPF=0.828 unfilled=0 dd=86.97% (70.7s)
+SOLUSDT: trades=793 netPF=0.893 grossPF=1.036 unfilled=0 dd=38.41% (57.2s)
+GBPJPY: trades=437 netPF=0.853 grossPF=0.987 unfilled=0 dd=35.63% (13.7s)
+XAUUSD: trades=405 netPF=0.850 grossPF=0.944 unfilled=0 dd=32.85% (12.2s)
+SPX500: trades=417 netPF=0.884 grossPF=0.967 unfilled=0 dd=34.92% (12.2s)
+NVDA: trades=111 netPF=1.204 grossPF=1.275 unfilled=0 dd=11.96% (0.8s)
+report -> truth_report/wave1_ema_trend_none_1_1_5_2/index.html
+--- ema_trend_trend_1_1_5_2 ---
+BTCUSDT: trades=340 netPF=0.670 grossPF=0.866 unfilled=0 dd=52.43% (77.8s)
+SOLUSDT: trades=294 netPF=0.725 grossPF=0.837 unfilled=0 dd=40.19% (60.6s)
+GBPJPY: trades=67 netPF=0.771 grossPF=0.886 unfilled=0 dd=14.39% (15.0s)
+XAUUSD: trades=104 netPF=0.899 grossPF=0.985 unfilled=0 dd=13.15% (12.8s)
+SPX500: trades=93 netPF=0.729 grossPF=0.809 unfilled=0 dd=18.81% (12.6s)
+NVDA: trades=26 netPF=1.160 grossPF=1.225 unfilled=0 dd=6.02% (0.8s)
+report -> truth_report/wave1_ema_trend_trend_1_1_5_2/index.html
+--- ema_trend_none_2_2_2 ---
+BTCUSDT: trades=908 netPF=0.752 grossPF=0.910 unfilled=0 dd=85.43% (68.5s)
+SOLUSDT: trades=793 netPF=1.024 grossPF=1.139 unfilled=0 dd=39.45% (58.6s)
+GBPJPY: trades=437 netPF=1.005 grossPF=1.115 unfilled=0 dd=30.85% (13.3s)
+XAUUSD: trades=405 netPF=1.000 grossPF=1.080 unfilled=0 dd=20.07% (12.4s)
+SPX500: trades=417 netPF=1.061 grossPF=1.134 unfilled=0 dd=28.16% (12.2s)
+NVDA: trades=111 netPF=1.266 grossPF=1.322 unfilled=0 dd=13.88% (0.8s)
+report -> truth_report/wave1_ema_trend_none_2_2_2/index.html
+--- ema_trend_trend_2_2_2 ---
+BTCUSDT: trades=340 netPF=0.786 grossPF=0.937 unfilled=0 dd=54.84% (72.0s)
+SOLUSDT: trades=294 netPF=0.909 grossPF=1.006 unfilled=0 dd=28.10% (60.9s)
+GBPJPY: trades=67 netPF=0.867 grossPF=0.958 unfilled=0 dd=17.27% (15.1s)
+XAUUSD: trades=104 netPF=1.114 grossPF=1.195 unfilled=0 dd=11.90% (13.2s)
+SPX500: trades=93 netPF=0.901 grossPF=0.972 unfilled=0 dd=16.28% (13.0s)
+NVDA: trades=26 netPF=1.407 grossPF=1.469 unfilled=0 dd=5.46% (0.8s)
+report -> truth_report/wave1_ema_trend_trend_2_2_2/index.html
+--- ema_trend_none_1_5_2_5_4 ---
+BTCUSDT: trades=908 netPF=0.770 grossPF=0.950 unfilled=0 dd=80.94% (68.8s)
+SOLUSDT: trades=793 netPF=1.007 grossPF=1.132 unfilled=0 dd=37.91% (62.6s)
+GBPJPY: trades=437 netPF=0.889 grossPF=1.000 unfilled=0 dd=40.96% (13.6s)
+XAUUSD: trades=405 netPF=0.999 grossPF=1.086 unfilled=0 dd=22.88% (12.5s)
+SPX500: trades=417 netPF=1.054 grossPF=1.134 unfilled=0 dd=24.92% (12.3s)
+NVDA: trades=111 netPF=1.175 grossPF=1.232 unfilled=0 dd=14.30% (0.8s)
+report -> truth_report/wave1_ema_trend_none_1_5_2_5_4/index.html
+--- ema_trend_trend_1_5_2_5_4 ---
+BTCUSDT: trades=340 netPF=0.791 grossPF=0.962 unfilled=0 dd=49.15% (72.0s)
+SOLUSDT: trades=294 netPF=0.837 grossPF=0.936 unfilled=0 dd=34.13% (60.0s)
+GBPJPY: trades=67 netPF=0.857 grossPF=0.960 unfilled=0 dd=16.68% (14.7s)
+XAUUSD: trades=104 netPF=1.096 grossPF=1.180 unfilled=0 dd=14.47% (13.5s)
+SPX500: trades=93 netPF=0.920 grossPF=1.005 unfilled=0 dd=16.73% (13.8s)
+NVDA: trades=26 netPF=1.247 grossPF=1.309 unfilled=0 dd=5.92% (0.8s)
+report -> truth_report/wave1_ema_trend_trend_1_5_2_5_4/index.html
+--- donchian_none_1_1_5_2 ---
+BTCUSDT: trades=1143 netPF=0.639 grossPF=0.840 unfilled=0 dd=91.19% (4.1s)
+SOLUSDT: trades=1070 netPF=0.779 grossPF=0.906 unfilled=0 dd=72.38% (3.1s)
+GBPJPY: trades=559 netPF=0.792 grossPF=0.921 unfilled=0 dd=48.38% (0.8s)
+XAUUSD: trades=504 netPF=0.634 grossPF=0.713 unfilled=0 dd=66.59% (0.8s)
+SPX500: trades=582 netPF=0.658 grossPF=0.733 unfilled=0 dd=69.38% (0.8s)
+NVDA: trades=179 netPF=0.976 grossPF=1.036 unfilled=0 dd=12.59% (0.0s)
+report -> truth_report/wave1_donchian_none_1_1_5_2/index.html
+--- donchian_trend_1_1_5_2 ---
+BTCUSDT: trades=28 netPF=0.498 grossPF=0.656 unfilled=0 dd=10.35% (5.0s)
+SOLUSDT: trades=27 netPF=0.505 grossPF=0.600 unfilled=0 dd=9.68% (3.6s)
+GBPJPY: trades=8 netPF=1.031 grossPF=1.138 unfilled=0 dd=1.08% (0.8s)
+XAUUSD: trades=5 netPF=0.111 grossPF=0.125 unfilled=0 dd=4.18% (0.7s)
+SPX500: trades=8 netPF=0.346 grossPF=0.390 unfilled=0 dd=3.36% (0.7s)
+NVDA: trades=7 netPF=0.866 grossPF=0.912 unfilled=0 dd=3.17% (0.0s)
+report -> truth_report/wave1_donchian_trend_1_1_5_2/index.html
+--- donchian_none_2_2_2 ---
+BTCUSDT: trades=1143 netPF=0.789 grossPF=0.951 unfilled=0 dd=86.76% (4.1s)
+SOLUSDT: trades=1070 netPF=0.930 grossPF=1.034 unfilled=0 dd=60.73% (3.2s)
+GBPJPY: trades=559 netPF=0.955 grossPF=1.061 unfilled=0 dd=44.46% (0.8s)
+XAUUSD: trades=504 netPF=0.785 grossPF=0.851 unfilled=0 dd=56.27% (0.7s)
+SPX500: trades=582 netPF=0.788 grossPF=0.849 unfilled=0 dd=63.86% (0.7s)
+NVDA: trades=179 netPF=1.092 grossPF=1.142 unfilled=0 dd=14.05% (0.0s)
+report -> truth_report/wave1_donchian_none_2_2_2/index.html
+--- donchian_trend_2_2_2 ---
+BTCUSDT: trades=28 netPF=0.448 grossPF=0.545 unfilled=0 dd=16.04% (4.9s)
+SOLUSDT: trades=27 netPF=0.467 grossPF=0.524 unfilled=0 dd=13.16% (3.6s)
+GBPJPY: trades=8 netPF=1.846 grossPF=2.000 unfilled=0 dd=1.08% (0.9s)
+XAUUSD: trades=5 netPF=0.000 grossPF=n/a unfilled=0 dd=4.34% (0.7s)
+SPX500: trades=8 netPF=0.270 grossPF=0.286 unfilled=0 dd=6.13% (0.8s)
+NVDA: trades=7 netPF=0.766 grossPF=0.800 unfilled=0 dd=5.04% (0.0s)
+report -> truth_report/wave1_donchian_trend_2_2_2/index.html
+--- donchian_none_1_5_2_5_4 ---
+BTCUSDT: trades=1143 netPF=0.732 grossPF=0.905 unfilled=0 dd=89.22% (4.5s)
+SOLUSDT: trades=1070 netPF=0.905 grossPF=1.017 unfilled=0 dd=58.22% (3.3s)
+GBPJPY: trades=559 netPF=0.911 grossPF=1.024 unfilled=0 dd=48.61% (0.8s)
+XAUUSD: trades=504 netPF=0.738 grossPF=0.808 unfilled=0 dd=60.74% (0.7s)
+SPX500: trades=582 netPF=0.772 grossPF=0.838 unfilled=0 dd=61.74% (0.7s)
+NVDA: trades=179 netPF=1.109 grossPF=1.166 unfilled=0 dd=9.25% (0.0s)
+report -> truth_report/wave1_donchian_none_1_5_2_5_4/index.html
+--- donchian_trend_1_5_2_5_4 ---
+BTCUSDT: trades=28 netPF=0.398 grossPF=0.516 unfilled=0 dd=13.13% (5.2s)
+SOLUSDT: trades=27 netPF=0.529 grossPF=0.600 unfilled=0 dd=11.30% (3.7s)
+GBPJPY: trades=8 netPF=1.386 grossPF=1.513 unfilled=0 dd=1.08% (0.8s)
+XAUUSD: trades=5 netPF=0.000 grossPF=n/a unfilled=0 dd=4.34% (0.7s)
+SPX500: trades=8 netPF=0.425 grossPF=0.457 unfilled=0 dd=4.47% (0.7s)
+NVDA: trades=7 netPF=1.150 grossPF=1.206 unfilled=0 dd=3.36% (0.0s)
+report -> truth_report/wave1_donchian_trend_1_5_2_5_4/index.html
+=== WAVE1 CANDIDATES DONE ===

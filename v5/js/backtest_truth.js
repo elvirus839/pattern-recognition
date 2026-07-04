@@ -41,6 +41,16 @@ function maxConcurrent(trades) {
 function runAsset(asset, opts) {
   const meta = ASSETS[asset];
   if (!meta) throw new Error(`unknown asset ${asset}`);
+  const engineName = opts.engine || 'v6f';
+  // Legacy engines (v4/v5/v6f/v9f) were calibrated on M5 bars and, on M5,
+  // get a real H4 HTF feed (see loadAsset's `h1` key). Running one of them
+  // on a non-M5 primary series (e.g. --tf=H1, wave-1/2 style) has no HTF
+  // feed at all and is outside anything these engines were tuned or tested
+  // against — warn loudly, but don't block (strategy: engines are TF-agnostic
+  // by design and are exempt).
+  if (opts.tf && opts.tf !== 'M5' && !engineName.startsWith('strategy:')) {
+    console.warn(`WARN: legacy engine ${engineName} was calibrated for M5; running on ${opts.tf} is untested (no H1 HTF feed)`);
+  }
   const { bars, h1 } = loadAsset(opts.datadir, asset, { tf: opts.tf || 'M5' });
   const m5 = opts.end ? filterEnd(bars, opts.end) : bars;
   if (!m5 || m5.length < 200) return null;
@@ -59,7 +69,7 @@ function runAsset(asset, opts) {
     if (fs.existsSync(rf)) lookup = regimeLookup(loadRegimeCSV(rf));
   }
 
-  const eng = getEngine(opts.engine || 'v6f');
+  const eng = getEngine(engineName);
   const st = eng.createState(asset, meta);
   const trades = [];
   let unfilled = 0, invalidFills = 0, ambiguity = 0;
