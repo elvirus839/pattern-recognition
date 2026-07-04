@@ -12,6 +12,7 @@ const { simulateExits } = require('./truth/exits.js');
 const { splitMetrics, equityDD, bootstrapPF, basicMetrics } = require('./truth/metrics2.js');
 const { loadAsset, filterEnd } = require('./truth/load.js');
 const { loadRegimeCSV, regimeLookup } = require('./truth/regimes.js');
+const { buildRangeLookup } = require('./truth/ranges.js');
 const { getEngine, parseBracket } = require('./truth/engines.js');
 const { parseArg } = require('./truth/cli.js');
 
@@ -68,6 +69,9 @@ function runAsset(asset, opts) {
     const rf = path.join(opts.regimedir, `${asset}_regimes.csv`);
     if (fs.existsSync(rf)) lookup = regimeLookup(loadRegimeCSV(rf));
   }
+  // Built once per asset from the full primary series (Task: wave-6 range
+  // context) - window-size independent, same pattern as regimeLookup above.
+  const rangeLookup = buildRangeLookup(m5);
 
   const eng = getEngine(engineName);
   const st = eng.createState(asset, meta);
@@ -89,7 +93,7 @@ function runAsset(asset, opts) {
     const w = m5.slice(start, i + 1);
     // ctx: extra trailing arg for strategy modules (Task 5) - legacy engines
     // ignore it (fewer declared params than arguments passed).
-    const ctx = { regime: lookup(m5[i - 1].time), atr: atr14At(m5, i - 1) };
+    const ctx = { regime: lookup(m5[i - 1].time), atr: atr14At(m5, i - 1), ranges: rangeLookup(m5[i - 1].time) };
     const sigs = eng.scan(st, w, meta, asset, h1w, ctx);
     if (!sigs || !sigs.length || sigs[0].bar !== w.length - 2) continue;
     const sig = sigs[0];

@@ -34,6 +34,14 @@ function create(params = {}) {
     if (!(volwin > 14)) throw new Error(`ema_trend: volwin must be > 14, got ${params.volwin}`);
     if (!(volpct > 0 && volpct <= 1)) throw new Error(`ema_trend: volpct must be in (0,1], got ${params.volpct}`);
   }
+  // Independent param (orthogonal to `gate`), default null (no filter).
+  // Loud validation: an unrecognized value must throw, not be silently
+  // ignored - see ema_trend's other params for why silent misconfiguration
+  // is unacceptable here.
+  const range = params.range ?? null;
+  if (range !== null && range !== 'D' && range !== 'W' && range !== 'M') {
+    throw new Error(`ema_trend: range must be 'D', 'W' or 'M', got ${JSON.stringify(params.range)}`);
+  }
   return {
     scan(w, meta, asset, ctx) {
       const i = w.length - 2;                 // signal bar (last closed)
@@ -72,6 +80,17 @@ function create(params = {}) {
         let le = 0;
         for (const v of atrs) if (v <= cur) le++;
         if (le / atrs.length < volpct) return null;
+      }
+      if (range) {
+        // Premium/discount range context (wave-6): the prior COMPLETED
+        // period's high-low range, supplied by the harness via ctx.ranges
+        // (truth/ranges.js). No completed prior period (series start) ->
+        // suppress rather than fire ungated.
+        const r = ctx.ranges?.[range];
+        if (!r) return null;
+        const mid = (r.high + r.low) / 2;
+        if (dir === 'BUY' && !(c.close < mid)) return null;
+        if (dir === 'SELL' && !(c.close > mid)) return null;
       }
       const a = atr14(w, i);
       if (!(a > 0)) return null;
