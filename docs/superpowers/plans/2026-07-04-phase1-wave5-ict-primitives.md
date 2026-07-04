@@ -16,6 +16,8 @@ All: market entry on the signal bar's close, stop = 2×ATR14 (UNIFORM geometry �
 
 All parameters above are FIXED a priori — no tuning in this wave.
 
+> **Ratified semantics (2026-07-04, pre-grid, review-adjudicated):** (1) simultaneous BUY+SELL on one bar → null for ALL three primitives (prevents a systematic first-checked-direction bias in the harness's `sigs[0]`); (2) zones/gaps are consumed on their FIRST touch whether or not it produces a signal — a failed first tap (touch without close-back) kills the zone (the literal reading of "signal when price first returns AND closes back"). Both pinned by tests before any grid result is read.
+
 ## Gates
 
 - `none`
