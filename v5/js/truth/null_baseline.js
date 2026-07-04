@@ -35,6 +35,10 @@ const BRACKET = parseBracket(arg('bracket', '1,1.5,2'));
 const END = arg('end', null);
 const MAXBARS = Number(arg('maxbars', '80'));
 const START = arg('start', null);
+// Minimum bar count to run an asset (default preserves the long-standing
+// 1000-bar guard). Short evaluation windows (e.g. the 3-month holdout,
+// ~540 H4 bars) need this lowered explicitly via --minbars.
+const MINBARS = Number(arg('minbars', '1000'));
 const COSTS = loadCosts();
 
 function atr14(bars, i) {
@@ -52,7 +56,7 @@ for (const asset of assetsArg.split(',')) {
   const { bars: rawBars } = loadAsset(datadir, asset, { tf: TF });
   const bars0 = END ? filterEnd(rawBars, END) : rawBars;
   const bars = START ? filterStart(bars0, START) : bars0;
-  if (!bars || bars.length < 1000) { console.log(`${asset}: no data`); continue; }
+  if (!bars || bars.length < MINBARS) { console.log(`${asset}: no data`); continue; }
   const rnd = mulberry32(SEED);
   const cost = COSTS[asset];
   const trades = [];

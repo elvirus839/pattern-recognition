@@ -82,3 +82,8 @@ The 13 extended instruments (4 more indices + 7 US stocks). Git commit: **67d233
 - **NVDA is missing 2025-03 M5 data** — a permanent Dukascopy fetch failure, not a harness bug.
 - **FTSE100 regime tags are 'unknown'** for all trades — Dukascopy has no H1 data for it, and
   the regime tagger (`truth/regimes.js`) requires H1 to compute ADX/MA-slope.
+
+## Wave 3 (2026-07-04)
+- Walk-forward re-analysis of wave-2 archive: v5/js/truth/wave3_analyze.js -> wave3_analysis.json (6/8 cells pass)
+- Holdout unseal (single, pre-frozen selections): v5/js/truth/wave3_holdout.js; runs in truth_report/wave3_holdout/; nulls wave3_holdout_nulls.log (--minbars amendment)
+- Verdicts: B:crypto + A:stocks CONFIRMED (candidate); A:indices + B:fxmetals REFUTED; rest INCONCLUSIVE. See phase1-wave3-verdict.md

@@ -179,19 +179,30 @@ function main() {
       }
     }
     const net = pf(trades), gross = pf(trades, 'grossR');
-    // pooled null context: trade-weighted mean of per-asset floors
+    // Null gate per the 2026-07-04 plan amendment: floors are structurally
+    // unavailable for some H4 session assets in a 3-month window, so the
+    // gate runs over COVERED trades only (those whose geometry|asset has a
+    // floor), and a cell can be CONFIRMED only when coverage >= 50%.
+    const covered = trades.filter(t => {
+      const { tf, bracket } = geomOf(t.slug);
+      return floorMean(`${tf}|${bracket}|${t.asset}`) != null;
+    });
+    const coverage = trades.length ? covered.length / trades.length : 0;
+    const grossCovered = pf(covered, 'grossR');
     let wsum = 0, w = 0;
     for (const d of Object.values(detail)) {
       if (d && d.nullMean != null && d.n) { wsum += d.nullMean * d.n; w += d.n; }
     }
     const pooledNull = w ? wsum / w : null;
     const verdict = net === null ? 'NO TRADES'
-      : (net > 1.0 && pooledNull !== null && gross > pooledNull) ? 'CONFIRMED (candidate)'
+      : (net > 1.0 && coverage >= 0.5 && pooledNull !== null &&
+         grossCovered !== null && grossCovered > pooledNull) ? 'CONFIRMED (candidate)'
       : net < 0.9 ? 'REFUTED' : 'INCONCLUSIVE';
-    out[key] = { pooledNet: net, pooledGross: gross, pooledNullMean: pooledNull,
-      n: trades.length, verdict, detail };
+    out[key] = { pooledNet: net, pooledGross: gross, grossCovered, coverage,
+      pooledNullMean: pooledNull, n: trades.length, coveredN: covered.length, verdict, detail };
     console.log(`${key}: ${verdict} net=${net === null ? 'n/a' : net.toFixed(3)} ` +
-      `gross=${gross === null ? 'n/a' : gross.toFixed(3)} nullMean=${pooledNull === null ? 'n/a' : pooledNull.toFixed(3)} n=${trades.length}`);
+      `gross=${gross === null ? 'n/a' : gross.toFixed(3)} grossCov=${grossCovered === null ? 'n/a' : grossCovered.toFixed(3)} ` +
+      `nullMean=${pooledNull === null ? 'n/a' : pooledNull.toFixed(3)} cov=${(coverage * 100).toFixed(0)}% n=${trades.length}`);
   }
   const outFile = parseArg(process.argv, 'out', 'wave3_holdout_verdict.json');
   fs.writeFileSync(outFile, JSON.stringify(out, null, 2));

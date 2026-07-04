@@ -1,0 +1,105 @@
+{
+  "config": {
+    "datadir": "../data_pipeline/data_long",
+    "out": "truth_report/wave3_holdout/ema10_40-H1-333-volexp",
+    "window": 512,
+    "validity": 12,
+    "maxbars": 240,
+    "regimedir": null,
+    "costs": null,
+    "engine": "strategy:ema_trend?fast=10&slow=40&stopatr=2&gate=volexp",
+    "tf": "H1",
+    "end": null,
+    "bracket": [
+      3,
+      3,
+      3
+    ]
+  },
+  "results": [
+    {
+      "asset": "LTCUSDT",
+      "bars": 56994,
+      "dateRange": [
+        1577836800,
+        1783126800
+      ],
+      "split": {
+        "all": {
+          "trades": 518,
+          "pf": 1.0871530241827592,
+          "wr": 0.30115830115830117,
+          "avgR": 0.06534004254394067,
+          "netR": 33.84614203776127,
+          "maxConsecLoss": 17,
+          "outcomeDist": {
+            "sl": 360,
+            "tp3": 139,
+            "timeout": 17,
+            "be_exit": 2
+          }
+        },
+        "long": {
+          "trades": 233,
+          "pf": 1.1480008940439124,
+          "wr": 0.3090128755364807,
+          "avgR": 0.11012580944922173,
+          "netR": 25.659313601668664,
+          "maxConsecLoss": 16,
+          "outcomeDist": {
+            "sl": 160,
+            "tp3": 67,
+            "timeout": 5,
+            "be_exit": 1
+          }
+        },
+        "short": {
+          "trades": 285,
+          "pf": 1.0380817525566652,
+          "wr": 0.29473684210526313,
+          "avgR": 0.02872571381085109,
+          "netR": 8.186828436092561,
+          "maxConsecLoss": 14,
+          "outcomeDist": {
+            "sl": 200,
+            "tp3": 72,
+            "timeout": 12,
+            "be_exit": 1
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 518,
+            "pf": 1.0871530241827592,
+            "wr": 0.30115830115830117,
+            "avgR": 0.06534004254394067,
+            "netR": 33.84614203776127,
+            "maxConsecLoss": 17,
+            "outcomeDist": {
+              "sl": 360,
+              "tp3": 139,
+              "timeout": 17,
+              "be_exit": 2
+            }
+          }
+        },
+        "longCount": 233,
+        "shortCount": 285
+      },
+      "grossPF": 1.2019261560326169,
+      "dd": {
+        "maxDDPct": 0.37661238769314714,
+        "endEquity": 1.2946574599529779
+      },
+      "ci": {
+        "lo": 0.9104497659465979,
+        "hi": 1.3136407293176426,
+        "median": 1.086710192041474
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 2,
+      "maxConcurrent": 3
+    }
+  ]
+}

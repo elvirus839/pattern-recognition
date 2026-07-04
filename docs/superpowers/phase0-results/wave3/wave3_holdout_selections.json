@@ -1,0 +1,179 @@
+{
+  "A:crypto": {
+    "BTCUSDT": {
+      "slug": "ema50_200-H4-trail-volexp",
+      "trainNet": 3.0000641762708233,
+      "trainN": 37
+    },
+    "ETHUSDT": {
+      "slug": "ema20_50-H4-trail-none",
+      "trainNet": 1.6424244327220956,
+      "trainN": 229
+    },
+    "SOLUSDT": {
+      "slug": "ema10_40-H4-trail-volexp",
+      "trainNet": 2.0056813390287274,
+      "trainN": 97
+    },
+    "WIFUSDT": {
+      "slug": "ema50_200-H1-333-volexp",
+      "trainNet": 1.7478699170041794,
+      "trainN": 51
+    },
+    "JUPUSDT": {
+      "slug": "ema10_40-H4-222-volexp",
+      "trainNet": 1.5899091085731556,
+      "trainN": 34
+    },
+    "BNBUSDT": {
+      "slug": "ema20_50-H4-333-volexp",
+      "trainNet": 1.6097444236090166,
+      "trainN": 70
+    },
+    "XRPUSDT": {
+      "slug": "ema10_40-H4-333-volexp",
+      "trainNet": 1.6430290222640482,
+      "trainN": 105
+    },
+    "ADAUSDT": {
+      "slug": "ema20_50-H4-trail-volexp",
+      "trainNet": 2.4522476455548716,
+      "trainN": 73
+    },
+    "DOGEUSDT": {
+      "slug": "ema50_200-H4-333-none",
+      "trainNet": 1.4873033198520007,
+      "trainN": 60
+    },
+    "AVAXUSDT": {
+      "slug": "ema20_50-H1-trail-volexp",
+      "trainNet": 1.5807862734663758,
+      "trainN": 279
+    },
+    "LINKUSDT": {
+      "slug": "ema20_50-H4-trail-none",
+      "trainNet": 1.3546041187363222,
+      "trainN": 235
+    },
+    "LTCUSDT": {
+      "slug": "ema10_40-H1-333-volexp",
+      "trainNet": 1.1230808240783456,
+      "trainN": 494
+    },
+    "DOTUSDT": {
+      "slug": "ema20_50-H4-333-volexp",
+      "trainNet": 1.5769355527452493,
+      "trainN": 75
+    },
+    "NEARUSDT": {
+      "slug": "ema20_50-H4-333-volexp",
+      "trainNet": 1.7487253865745371,
+      "trainN": 69
+    },
+    "ATOMUSDT": {
+      "slug": "ema20_50-H1-333-volexp",
+      "trainNet": 1.3263964219820892,
+      "trainN": 360
+    }
+  },
+  "A:indices": {
+    "SPX500": {
+      "slug": "ema10_40-H4-222-volexp",
+      "trainNet": 1.7090744258331894,
+      "trainN": 95
+    },
+    "NAS100": {
+      "slug": "ema10_40-H4-trail-volexp",
+      "trainNet": 1.333848564035931,
+      "trainN": 105
+    },
+    "US30": {
+      "slug": "ema50_200-H1-trail-volexp",
+      "trainNet": 1.635155023860443,
+      "trainN": 76
+    },
+    "DAX40": {
+      "slug": "ema50_200-H4-333-none",
+      "trainNet": 2.1488725254834313,
+      "trainN": 40
+    },
+    "FTSE100": {
+      "slug": "ema20_50-H4-trail-none",
+      "trainNet": 1.2614328269674044,
+      "trainN": 106
+    },
+    "NIK225": {
+      "slug": "ema10_40-H4-trail-volexp",
+      "trainNet": 1.5106637550499888,
+      "trainN": 66
+    },
+    "STOXX50": {
+      "slug": "ema20_50-H1-trail-volexp",
+      "trainNet": 1.4187962218623074,
+      "trainN": 119
+    },
+    "CAC40": {
+      "slug": "ema50_200-H4-trail-none",
+      "trainNet": 1.372480176357961,
+      "trainN": 34
+    }
+  },
+  "A:stocks": {
+    "AAPL": {
+      "slug": "ema10_40-H1-333-none",
+      "trainNet": 1.5096608776558786,
+      "trainN": 162
+    },
+    "MSFT": {
+      "slug": "ema10_40-H4-trail-volexp",
+      "trainNet": 3.0459341560717346,
+      "trainN": 30
+    },
+    "NVDA": {
+      "slug": "ema20_50-H1-222-volexp",
+      "trainNet": 1.668972865890263,
+      "trainN": 50
+    },
+    "TSLA": {
+      "slug": "ema10_40-H4-trail-none",
+      "trainNet": 1.955862528153616,
+      "trainN": 47
+    },
+    "AMZN": {
+      "slug": "ema10_40-H4-trail-none",
+      "trainNet": 1.613655361171727,
+      "trainN": 50
+    },
+    "META": {
+      "slug": "ema10_40-H1-trail-none",
+      "trainNet": 1.5265462641462626,
+      "trainN": 162
+    },
+    "GOOG": {
+      "slug": "ema50_200-H1-trail-none",
+      "trainNet": 3.612606380123689,
+      "trainN": 32
+    }
+  },
+  "B:crypto": {
+    "ALL": {
+      "slug": "ema20_50-H4-333-volexp",
+      "trainNet": 1.38606433848864,
+      "trainN": 987
+    }
+  },
+  "B:fxmetals": {
+    "ALL": {
+      "slug": "ema50_200-H4-333-none",
+      "trainNet": 1.4954519169871587,
+      "trainN": 193
+    }
+  },
+  "B:stocks": {
+    "ALL": {
+      "slug": "ema10_40-H4-trail-volexp",
+      "trainNet": 2.0281816368984225,
+      "trainN": 164
+    }
+  }
+}

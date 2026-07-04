@@ -1,0 +1,480 @@
+{
+  "A:crypto": {
+    "pooledNet": 0.9169198651817053,
+    "pooledGross": 1.0149997254054846,
+    "grossCovered": 1.0149997254054846,
+    "coverage": 1,
+    "pooledNullMean": 1.1441266666666665,
+    "n": 120,
+    "coveredN": 120,
+    "verdict": "INCONCLUSIVE",
+    "detail": {
+      "BTCUSDT": {
+        "slug": "ema50_200-H4-trail-volexp",
+        "n": 0,
+        "net": null,
+        "gross": null,
+        "nullMean": 1.5597999999999999
+      },
+      "ETHUSDT": {
+        "slug": "ema20_50-H4-trail-none",
+        "n": 13,
+        "net": 0.26026595141853354,
+        "gross": 0.29393,
+        "nullMean": 1.8925999999999998
+      },
+      "SOLUSDT": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "n": 3,
+        "net": 0.9561227416117005,
+        "gross": 1.01275,
+        "nullMean": 2.0134
+      },
+      "WIFUSDT": {
+        "slug": "ema50_200-H1-333-volexp",
+        "n": 7,
+        "net": 2.041079565369786,
+        "gross": 2.25,
+        "nullMean": 0.9179999999999999
+      },
+      "JUPUSDT": {
+        "slug": "ema10_40-H4-222-volexp",
+        "n": 6,
+        "net": 0.3781696634393729,
+        "gross": 0.4,
+        "nullMean": 1.1900000000000002
+      },
+      "BNBUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 5,
+        "net": 1.399481638770922,
+        "gross": 1.5373333333333334,
+        "nullMean": 0.6274
+      },
+      "XRPUSDT": {
+        "slug": "ema10_40-H4-333-volexp",
+        "n": 5,
+        "net": 1.8493249834786167,
+        "gross": 2,
+        "nullMean": 1.2022
+      },
+      "ADAUSDT": {
+        "slug": "ema20_50-H4-trail-volexp",
+        "n": 3,
+        "net": 3.5897214217098945,
+        "gross": 3.758,
+        "nullMean": 2.9178000000000006
+      },
+      "DOGEUSDT": {
+        "slug": "ema50_200-H4-333-none",
+        "n": 2,
+        "net": 2.791136838109698,
+        "gross": 3,
+        "nullMean": 1.3084
+      },
+      "AVAXUSDT": {
+        "slug": "ema20_50-H1-trail-volexp",
+        "n": 22,
+        "net": 0.9985823629951012,
+        "gross": 1.1025140633905783,
+        "nullMean": 0.7728
+      },
+      "LINKUSDT": {
+        "slug": "ema20_50-H4-trail-none",
+        "n": 7,
+        "net": 1.8942875717233385,
+        "gross": 2.0929640534903693,
+        "nullMean": 1.2568
+      },
+      "LTCUSDT": {
+        "slug": "ema10_40-H1-333-volexp",
+        "n": 22,
+        "net": 0.4080980237747028,
+        "gross": 0.47368421052631576,
+        "nullMean": 1.0768
+      },
+      "DOTUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 6,
+        "net": 1.4288506551482834,
+        "gross": 1.5,
+        "nullMean": 0.726
+      },
+      "NEARUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 2,
+        "net": 2.937679579906866,
+        "gross": 3,
+        "nullMean": 0.8560000000000001
+      },
+      "ATOMUSDT": {
+        "slug": "ema20_50-H1-333-volexp",
+        "n": 17,
+        "net": 0.5668414026633674,
+        "gross": 0.6428571428571429,
+        "nullMean": 1.0006
+      }
+    }
+  },
+  "A:indices": {
+    "pooledNet": 0.5792198683188404,
+    "pooledGross": 0.6050746499574533,
+    "grossCovered": 0.6050746499574533,
+    "coverage": 1,
+    "pooledNullMean": 0.7651904761904762,
+    "n": 42,
+    "coveredN": 42,
+    "verdict": "REFUTED",
+    "detail": {
+      "SPX500": {
+        "slug": "ema10_40-H4-222-volexp",
+        "n": 4,
+        "net": 0.6512667170505702,
+        "gross": 0.6666666666666666,
+        "nullMean": 1.1
+      },
+      "NAS100": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "n": 4,
+        "net": 0.2386052796361599,
+        "gross": 0.246,
+        "nullMean": 1.0734000000000001
+      },
+      "US30": {
+        "slug": "ema50_200-H1-trail-volexp",
+        "n": 6,
+        "net": 0.8727562521346438,
+        "gross": 0.9637130801687762,
+        "nullMean": 0.8331999999999999
+      },
+      "DAX40": {
+        "slug": "ema50_200-H4-333-none",
+        "n": 1,
+        "net": 0,
+        "gross": 0,
+        "nullMean": 0.77
+      },
+      "FTSE100": {
+        "slug": "ema20_50-H4-trail-none",
+        "n": 6,
+        "net": 0.692727804687754,
+        "gross": 0.7357666666666667,
+        "nullMean": 0.2224
+      },
+      "NIK225": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "n": 7,
+        "net": 0.8338920356028205,
+        "gross": 0.847540025709945,
+        "nullMean": 0.866
+      },
+      "STOXX50": {
+        "slug": "ema20_50-H1-trail-volexp",
+        "n": 11,
+        "net": 0.2737427936144434,
+        "gross": 0.28920398902053823,
+        "nullMean": 0.6033999999999999
+      },
+      "CAC40": {
+        "slug": "ema50_200-H4-trail-none",
+        "n": 3,
+        "net": 1.3661295486074059,
+        "gross": 1.4028632083174568,
+        "nullMean": 1.2137999999999998
+      }
+    }
+  },
+  "A:stocks": {
+    "pooledNet": 2.1514035195989534,
+    "pooledGross": 2.266132893678147,
+    "grossCovered": 2.0990016397907096,
+    "coverage": 0.7894736842105263,
+    "pooledNullMean": 0.9056666666666666,
+    "n": 38,
+    "coveredN": 30,
+    "verdict": "CONFIRMED (candidate)",
+    "detail": {
+      "AAPL": {
+        "slug": "ema10_40-H1-333-none",
+        "n": 10,
+        "net": 1.8762992938189322,
+        "gross": 2,
+        "nullMean": 1.0257999999999998
+      },
+      "MSFT": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "n": 3,
+        "net": 99,
+        "gross": 99,
+        "nullMean": null
+      },
+      "NVDA": {
+        "slug": "ema20_50-H1-222-volexp",
+        "n": 4,
+        "net": 1.9112126811241856,
+        "gross": 2,
+        "nullMean": 0.9566000000000001
+      },
+      "TSLA": {
+        "slug": "ema10_40-H4-trail-none",
+        "n": 3,
+        "net": 0,
+        "gross": 0,
+        "nullMean": null
+      },
+      "AMZN": {
+        "slug": "ema10_40-H4-trail-none",
+        "n": 2,
+        "net": 99,
+        "gross": 99,
+        "nullMean": null
+      },
+      "META": {
+        "slug": "ema10_40-H1-trail-none",
+        "n": 14,
+        "net": 0.9432995028997517,
+        "gross": 1.002829893176933,
+        "nullMean": 0.7734
+      },
+      "GOOG": {
+        "slug": "ema50_200-H1-trail-none",
+        "n": 2,
+        "net": 99,
+        "gross": 99,
+        "nullMean": 1.129
+      }
+    }
+  },
+  "B:crypto": {
+    "pooledNet": 2.27789844821207,
+    "pooledGross": 2.4204045454545455,
+    "grossCovered": 2.4204045454545455,
+    "coverage": 1,
+    "pooledNullMean": 1.0219809523809524,
+    "n": 42,
+    "coveredN": 42,
+    "verdict": "CONFIRMED (candidate)",
+    "detail": {
+      "BTCUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 2,
+        "net": 2.763578274760383,
+        "gross": 3,
+        "nullMean": 1.1346
+      },
+      "ETHUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 0,
+        "net": null,
+        "gross": null,
+        "nullMean": 1.1604
+      },
+      "SOLUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 1,
+        "net": 99,
+        "gross": 99,
+        "nullMean": 1.3712000000000002
+      },
+      "WIFUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 3,
+        "net": 99,
+        "gross": 99,
+        "nullMean": 1.0772
+      },
+      "JUPUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 4,
+        "net": 0.9588147475009736,
+        "gross": 1,
+        "nullMean": 1.3082
+      },
+      "BNBUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 5,
+        "net": 1.399481638770922,
+        "gross": 1.5373333333333334,
+        "nullMean": 0.6274
+      },
+      "XRPUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 4,
+        "net": 2.7687992079581343,
+        "gross": 3,
+        "nullMean": 1.2022
+      },
+      "ADAUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 3,
+        "net": 1.4206532180595584,
+        "gross": 1.5,
+        "nullMean": 1.1640000000000001
+      },
+      "DOGEUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 0,
+        "net": null,
+        "gross": null,
+        "nullMean": 1.3084
+      },
+      "AVAXUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 4,
+        "net": 6.425196087924857,
+        "gross": 6.7574,
+        "nullMean": 1.0812000000000002
+      },
+      "LINKUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 3,
+        "net": 5.642296650717704,
+        "gross": 6,
+        "nullMean": 0.9854
+      },
+      "LTCUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 3,
+        "net": 1.3940583755144518,
+        "gross": 1.5,
+        "nullMean": 1.3232
+      },
+      "DOTUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 6,
+        "net": 1.4288506551482834,
+        "gross": 1.5,
+        "nullMean": 0.726
+      },
+      "NEARUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 2,
+        "net": 2.937679579906866,
+        "gross": 3,
+        "nullMean": 0.8560000000000001
+      },
+      "ATOMUSDT": {
+        "slug": "ema20_50-H4-333-volexp",
+        "n": 2,
+        "net": 0,
+        "gross": 0,
+        "nullMean": 1.0310000000000001
+      }
+    }
+  },
+  "B:fxmetals": {
+    "pooledNet": 0.5720389973937385,
+    "pooledGross": 0.6,
+    "grossCovered": 0.6,
+    "coverage": 1,
+    "pooledNullMean": 0.8366666666666668,
+    "n": 18,
+    "coveredN": 18,
+    "verdict": "REFUTED",
+    "detail": {
+      "GBPJPY": {
+        "slug": "ema50_200-H4-333-none",
+        "n": 8,
+        "net": 0.4028105923002336,
+        "gross": 0.42857142857142855,
+        "nullMean": 0.449
+      },
+      "USDJPY": {
+        "slug": "ema50_200-H4-333-none",
+        "n": 2,
+        "net": 2.910085773439811,
+        "gross": 3,
+        "nullMean": 1.2462
+      },
+      "EURUSD": {
+        "slug": "ema50_200-H4-333-none",
+        "n": 2,
+        "net": 0,
+        "gross": 0,
+        "nullMean": 0.6768000000000001
+      },
+      "GBPUSD": {
+        "slug": "ema50_200-H4-333-none",
+        "n": 2,
+        "net": 0,
+        "gross": 0,
+        "nullMean": 0.8390000000000001
+      },
+      "XAUUSD": {
+        "slug": "ema50_200-H4-333-none",
+        "n": 0,
+        "net": null,
+        "gross": null,
+        "nullMean": 1.2014
+      },
+      "XAGUSD": {
+        "slug": "ema50_200-H4-333-none",
+        "n": 4,
+        "net": 0.9826038343911343,
+        "gross": 1,
+        "nullMean": 1.4860000000000002
+      }
+    }
+  },
+  "B:stocks": {
+    "pooledNet": 2.6992933520868996,
+    "pooledGross": 2.783520352416795,
+    "grossCovered": null,
+    "coverage": 0,
+    "pooledNullMean": null,
+    "n": 13,
+    "coveredN": 0,
+    "verdict": "INCONCLUSIVE",
+    "detail": {
+      "AAPL": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "n": 2,
+        "net": 0,
+        "gross": 0,
+        "nullMean": null
+      },
+      "MSFT": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "n": 3,
+        "net": 99,
+        "gross": 99,
+        "nullMean": null
+      },
+      "NVDA": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "n": 1,
+        "net": 99,
+        "gross": 99,
+        "nullMean": null
+      },
+      "TSLA": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "n": 1,
+        "net": 0,
+        "gross": 0,
+        "nullMean": null
+      },
+      "AMZN": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "n": 1,
+        "net": 99,
+        "gross": 99,
+        "nullMean": null
+      },
+      "META": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "n": 3,
+        "net": 0,
+        "gross": 0,
+        "nullMean": null
+      },
+      "GOOG": {
+        "slug": "ema10_40-H4-trail-volexp",
+        "n": 2,
+        "net": 7.892048046221682,
+        "gross": 8.185016491283179,
+        "nullMean": null
+      }
+    }
+  }
+}

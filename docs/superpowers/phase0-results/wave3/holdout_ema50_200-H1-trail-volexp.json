@@ -1,0 +1,97 @@
+{
+  "config": {
+    "datadir": "../data_pipeline/data_long",
+    "out": "truth_report/wave3_holdout/ema50_200-H1-trail-volexp",
+    "window": 512,
+    "validity": 12,
+    "maxbars": 240,
+    "regimedir": null,
+    "costs": null,
+    "engine": "strategy:ema_trend?fast=50&slow=200&stopatr=2&gate=volexp",
+    "tf": "H1",
+    "end": null,
+    "bracket": "trail"
+  },
+  "results": [
+    {
+      "asset": "US30",
+      "bars": 26159,
+      "dateRange": [
+        1641168000,
+        1783094400
+      ],
+      "split": {
+        "all": {
+          "trades": 82,
+          "pf": 1.5947485264505938,
+          "wr": 0.3170731707317073,
+          "avgR": 0.3606309774333965,
+          "netR": 29.571740149538513,
+          "maxConsecLoss": 8,
+          "outcomeDist": {
+            "trail": 37,
+            "sl": 40,
+            "timeout": 5
+          }
+        },
+        "long": {
+          "trades": 37,
+          "pf": 2.4235008620374465,
+          "wr": 0.43243243243243246,
+          "avgR": 0.7432633434030447,
+          "netR": 27.50074370591265,
+          "maxConsecLoss": 4,
+          "outcomeDist": {
+            "trail": 17,
+            "sl": 16,
+            "timeout": 4
+          }
+        },
+        "short": {
+          "trades": 45,
+          "pf": 1.0681196700879079,
+          "wr": 0.2222222222222222,
+          "avgR": 0.046022143191685655,
+          "netR": 2.0709964436258543,
+          "maxConsecLoss": 8,
+          "outcomeDist": {
+            "trail": 20,
+            "sl": 24,
+            "timeout": 1
+          }
+        },
+        "byRegime": {
+          "unknown": {
+            "trades": 82,
+            "pf": 1.5947485264505938,
+            "wr": 0.3170731707317073,
+            "avgR": 0.3606309774333965,
+            "netR": 29.571740149538513,
+            "maxConsecLoss": 8,
+            "outcomeDist": {
+              "trail": 37,
+              "sl": 40,
+              "timeout": 5
+            }
+          }
+        },
+        "longCount": 37,
+        "shortCount": 45
+      },
+      "grossPF": 1.7084299130319651,
+      "dd": {
+        "maxDDPct": 0.09871891007959487,
+        "endEquity": 1.3133614212355456
+      },
+      "ci": {
+        "lo": 0.8129955516167962,
+        "hi": 2.668915893274131,
+        "median": 1.591427808668003
+      },
+      "unfilled": 0,
+      "invalidFills": 0,
+      "ambiguity": 0,
+      "maxConcurrent": 1
+    }
+  ]
+}
