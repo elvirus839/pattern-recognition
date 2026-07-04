@@ -35,15 +35,18 @@ function create(params = {}) {
       else if (c.close < lo) dir = 'SELL';
       if (!dir) return null;
       if (dir === lastDir) return null;        // already in this breakout run
-      lastDir = dir;                            // mark the direction change now,
-                                                 // so a gate-suppressed bar still
-                                                 // consumes the state transition
       if (gate === 'trend') {
         if (dir === 'BUY' && ctx.regime !== 'trend_up') return null;
         if (dir === 'SELL' && ctx.regime !== 'trend_down') return null;
       }
       const a = atr14(w, i);
       if (!(a > 0)) return null;
+      lastDir = dir;                            // advance state ONLY when the
+                                                 // signal actually fires; a
+                                                 // gate/ATR-suppressed bar must
+                                                 // leave state untouched so a
+                                                 // later bar of the SAME run can
+                                                 // still fire once the gate opens
       const sgn = dir === 'BUY' ? 1 : -1;
       return [{ dir, entry: c.close, sl: c.close - sgn * stopatr * a,
         isLimit: false, grade: 'A', patterns: ['donchian'], bar: i }];

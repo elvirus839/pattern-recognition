@@ -12,6 +12,7 @@ const { loadCosts, roundTripCostR } = require('./costs.js');
 const { simulateExits } = require('./exits.js');
 const { basicMetrics, mulberry32 } = require('./metrics2.js');
 const { loadAsset, filterEnd } = require('./load.js');
+const { parseBracket } = require('./engines.js');
 
 function arg(n, d) {
   const hit = process.argv.find(a => a.startsWith(`--${n}=`));
@@ -29,7 +30,7 @@ const N = Number(arg('n', '2000'));
 const SEED = Number(arg('seed', '42'));
 const TF = arg('tf', 'M5');
 const STOP_ATR = Number(arg('stopatr', '1.0'));
-const BRACKET = arg('bracket', '1,1.5,2').split(',').map(Number);
+const BRACKET = parseBracket(arg('bracket', '1,1.5,2'));
 const END = arg('end', null);
 const COSTS = loadCosts();
 

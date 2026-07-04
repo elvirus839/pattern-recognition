@@ -12,7 +12,7 @@ const { simulateExits } = require('./truth/exits.js');
 const { splitMetrics, equityDD, bootstrapPF, basicMetrics } = require('./truth/metrics2.js');
 const { loadAsset, filterEnd } = require('./truth/load.js');
 const { loadRegimeCSV, regimeLookup } = require('./truth/regimes.js');
-const { getEngine } = require('./truth/engines.js');
+const { getEngine, parseBracket } = require('./truth/engines.js');
 
 // ATR14 anchored at absolute bar index `idx` (used for ctx.atr, independent
 // of any strategy's own internal ATR calc over its windowed slice).
@@ -47,8 +47,10 @@ function runAsset(asset, opts) {
   if (!cost) throw new Error(`no costs configured for ${asset}`);
   // --bracket=1,1.5,2 (default = current PropTP ladder multiples) - keeps
   // exit geometry a CLI variable for all engines/strategies (Task 5).
-  const bracket = Array.isArray(opts.bracket) && opts.bracket.length === 3
-    ? opts.bracket : [1, 1.5, 2];
+  // opts.bracket is optional (defaults silently); if PROVIDED it must be
+  // exactly three finite numbers - parseBracket throws otherwise, no silent
+  // fallback to the default on malformed input.
+  const bracket = opts.bracket === undefined ? [1, 1.5, 2] : parseBracket(opts.bracket);
 
   let lookup = () => 'unknown';
   if (opts.regimedir) {
@@ -109,7 +111,7 @@ function runAsset(asset, opts) {
       signalTime: m5[i - 1].time, fillTime: m5[fill.fillBarIdx].time,
       exitTime: ex.exitTime, entry: fill.fillPrice, sl: sig.sl, risk,
       grossR: ex.grossR, costR, netR: ex.grossR - costR,
-      outcome: ex.outcome, regime: lookup(m5[i - 1].time),
+      outcome: ex.outcome, regime: ctx.regime,
     });
   }
 
@@ -140,7 +142,7 @@ function main() {
     engine: arg('engine', 'v6f'),
     tf: arg('tf', 'M5'), // timeframe of the primary series ('M5' or 'H1')
     end: arg('end', null), // 'YYYY-MM-DD' — freeze the screening window's right edge (UTC)
-    bracket: arg('bracket', '1,1.5,2').split(',').map(Number), // tp1/tp2/tp3 multiples
+    bracket: parseBracket(arg('bracket', '1,1.5,2')), // tp1/tp2/tp3 multiples
   };
   if (!opts.datadir) { console.error('need --datadir'); process.exit(1); }
   const requested = arg('assets', null);

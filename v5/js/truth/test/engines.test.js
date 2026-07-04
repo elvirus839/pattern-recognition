@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
-const { getEngine } = require('../engines.js');
+const { getEngine, parseBracket } = require('../engines.js');
 const { loadAsset } = require('../load.js');
 const { ASSETS } = require('../assets.js');
 const v9Legacy = require('../../engine_v9.js');
@@ -189,4 +189,65 @@ test('v9f source: the volume-profile call site is anchored at idx (no lookahead)
   const src = fs.readFileSync(path.join(__dirname, '..', '..', 'engine_v9f.js'), 'utf8');
   assert.match(src, /calculateVolumeProfile\(candles\.slice\(0,\s*idx\s*\+\s*1\),\s*vpLookback,\s*150\)/,
     'engine_v9f.js must call calculateVolumeProfile on a window sliced to idx + 1, not the full candles array');
+});
+
+// ─── parseBracket: shared --bracket validation (backtest_truth.js + null_baseline.js) ───
+test('parseBracket: a valid comma-separated CLI string parses to three numbers', () => {
+  assert.deepStrictEqual(parseBracket('1,1.5,2'), [1, 1.5, 2]);
+});
+
+test('parseBracket: an already-split array of three finite numbers passes through unchanged', () => {
+  assert.deepStrictEqual(parseBracket([2, 2, 2]), [2, 2, 2]);
+});
+
+test('parseBracket: throws a clear error for malformed input, no silent fallback', () => {
+  const msg = /invalid --bracket, expected three comma-separated numbers/;
+  assert.throws(() => parseBracket('2,2'), msg, 'wrong count (2 values)');
+  assert.throws(() => parseBracket('1,2,3,4'), msg, 'wrong count (4 values)');
+  assert.throws(() => parseBracket('a,b,c'), msg, 'non-numeric values');
+  assert.throws(() => parseBracket('2,2,NaN'), msg, 'a NaN component');
+  assert.throws(() => parseBracket([2, 2, NaN]), msg, 'array form with a non-finite component');
+});
+
+// ─── strategy: adapter state lifecycle (registry contract: fresh state per createState()) ───
+test('strategy: adapter gives fresh state per createState() call - two independent runs on the same engine handle produce identical output', () => {
+  const eng = getEngine('strategy:donchian?period=20&stopatr=2');
+  const meta = { type: 'prop', minGrade: 'A' };
+  const T0 = Date.UTC(2026, 0, 5, 0, 0) / 1000;
+  const BAR = 300;
+  const flat = Array(60).fill(100);
+  const ramp = [];
+  for (let k = 1; k <= 15; k++) ramp.push(100 + k * 5);
+  const candles = flat.concat(ramp).map((p, k) => ({
+    time: T0 + k * BAR, open: p, high: p + 0.1, low: p - 0.1, close: p, volume: 1000,
+  }));
+  const ctx = { regime: 'unknown', atr: 1 };
+
+  const runOnFreshState = () => {
+    const st = eng.createState('TESTASSET', meta);
+    const fires = [];
+    for (let i = 40; i < candles.length - 1; i++) {
+      const w = candles.slice(0, i + 2);
+      const sigs = eng.scan(st, w, meta, 'TESTASSET', [], ctx);
+      if (sigs && sigs.length) fires.push({ i, dir: sigs[0].dir });
+    }
+    return fires;
+  };
+
+  const run1 = runOnFreshState();
+  const run2 = runOnFreshState();
+  assert.strictEqual(run1.length, 1, 'the donchian breakout fixture should fire exactly once per independent run');
+  assert.deepStrictEqual(run1, run2,
+    'two createState() calls on the same engine handle must be fully independent (fresh lastDir each) - ' +
+    'if the strategy instance were shared across createState() calls, run2 would inherit run1\'s leftover ' +
+    'lastDir and fail to re-fire');
+});
+
+// ─── getStrategyEngine: strategy module name validation ────────────────────
+test('getStrategyEngine rejects a strategy module name that fails /^[a-z0-9_]+$/', () => {
+  const msg = /invalid strategy module name/;
+  assert.throws(() => getEngine('strategy:../../etc/passwd'), msg, 'path traversal characters');
+  assert.throws(() => getEngine('strategy:Foo'), msg, 'uppercase characters');
+  assert.throws(() => getEngine('strategy:foo-bar'), msg, 'hyphen not allowed');
+  assert.throws(() => getEngine('strategy:foo bar'), msg, 'space not allowed');
 });

@@ -97,6 +97,56 @@ test('donchian SELL mirror also fires once per breakout run', () => {
   assert.strictEqual(fires[0].dir, 'SELL');
 });
 
+// ─── (d.1) donchian gate/state ordering regression ──────────────────────────
+// Regression for: lastDir must advance ONLY when a signal is actually
+// emitted. Previously lastDir was set before the gate check, so a
+// gate-suppressed detection permanently "used up" the breakout run and a
+// later bar of the SAME run - once the gate opened - could never fire
+// because `dir === lastDir` short-circuited it first.
+//
+// Fixture: flat(60) + monotonic BUY ramp(15). With period=20, the first bar
+// whose close breaks the rolling Donchian high is i=60 (candles[60].close=105
+// vs hi=100.1 from the flat lookback); the raw breakout condition (before
+// state/gate) continues to hold on every subsequent ramp bar too, since the
+// ramp is monotonic and the rolling window lags behind it.
+test('donchian gate=trend: a gate-suppressed breakout does not advance lastDir - a later bar of the SAME run still fires once the gate opens', () => {
+  const strat = donchian.create({ period: 20, stopatr: 2, gate: 'trend' });
+  const flat = Array(60).fill(100);
+  const ramp = [];
+  for (let k = 1; k <= 15; k++) ramp.push(100 + k * 5);
+  const candles = makeCandles(flat.concat(ramp));
+  const fires = [];
+  for (let i = 40; i < candles.length - 1; i++) {
+    const w = candles.slice(0, i + 2);
+    // i===60 is the first breakout bar (verified above) - gate closed only
+    // there; every other bar (including the rest of the same run) is open.
+    const regime = i === 60 ? 'range' : 'trend_up';
+    const sigs = strat.scan(w, META, ASSET, { regime, atr: 1 });
+    if (sigs && sigs.length) fires.push({ i, dir: sigs[0].dir });
+  }
+  assert.strictEqual(fires.length, 1,
+    'the gate-suppressed bar (i=60) must not permanently block the run - exactly one fire is expected once the gate opens on a later bar');
+  assert.strictEqual(fires[0].dir, 'BUY');
+  assert.strictEqual(fires[0].i, 61,
+    'the fire must land on the bar immediately after the gate-suppressed one, proving lastDir was left untouched by the suppressed detection at i=60');
+});
+
+// Inverse property (must still hold): once a signal FIRES, lastDir blocks
+// repeats for the rest of the same run, even with the gate open throughout.
+test('donchian gate=trend: once a signal fires, later bars of the SAME run do not re-fire even though the gate stays open', () => {
+  const strat = donchian.create({ period: 20, stopatr: 2, gate: 'trend' });
+  const flat = Array(60).fill(100);
+  const ramp = [];
+  for (let k = 1; k <= 15; k++) ramp.push(100 + k * 5);
+  const candles = makeCandles(flat.concat(ramp));
+  const ctx = { regime: 'trend_up', atr: 1 }; // gate open for the entire run
+  const fires = scanAcross(strat, candles, 40, ctx);
+  assert.strictEqual(fires.length, 1,
+    'must fire exactly once even though every bar of the sustained run passes the open gate');
+  assert.strictEqual(fires[0].dir, 'BUY');
+  assert.strictEqual(fires[0].i, 60, 'with the gate open throughout, the fire happens on the first breakout bar');
+});
+
 // ─── (e) registry: strategy: prefix parses k=v params ───────────────────────
 test('getEngine("strategy:ema_trend?fast=20&slow=50") returns a working adapter', () => {
   const eng = getEngine('strategy:ema_trend?fast=20&slow=50');

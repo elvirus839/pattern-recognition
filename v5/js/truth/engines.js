@@ -44,6 +44,13 @@ const ENGINES = {
 // uniform `{createState, scan(st, w, meta, asset, h1w, ctx)}` shape. `ctx` is
 // the harness's extra trailing arg (Task 5); legacy adapters above ignore it,
 // strategy adapters ignore `h1w` and forward `ctx` straight through.
+// Per the registry contract, a fresh `createState()` call must produce fresh
+// per-run state - `mod.create(params)` (which closes over strategy-internal
+// state such as donchian's `lastDir`) is therefore called INSIDE
+// `createState`, not once at engine-construction time, so two independent
+// `createState()` calls on the same engine handle never share state.
+const STRATEGY_NAME_RE = /^[a-z0-9_]+$/;
+
 function parseStrategyParams(qs) {
   const params = {};
   if (!qs) return params;
@@ -61,6 +68,9 @@ function getStrategyEngine(name) {
   const qIdx = rest.indexOf('?');
   const modName = qIdx === -1 ? rest : rest.slice(0, qIdx);
   const qs = qIdx === -1 ? '' : rest.slice(qIdx + 1);
+  if (!STRATEGY_NAME_RE.test(modName)) {
+    throw new Error(`invalid strategy module name ${modName}`);
+  }
   let mod;
   try {
     mod = require(`./strategies/${modName}.js`);
@@ -68,10 +78,10 @@ function getStrategyEngine(name) {
     if (e && e.code === 'MODULE_NOT_FOUND') throw new Error(`unknown engine ${name}`);
     throw e;
   }
-  const strat = mod.create(parseStrategyParams(qs));
+  const params = parseStrategyParams(qs);
   return {
-    createState: () => ({}),
-    scan: (st, w, meta, asset, h1w, ctx) => strat.scan(w, meta, asset, ctx),
+    createState: () => ({ inst: mod.create(params) }),
+    scan: (st, w, meta, asset, h1w, ctx) => st.inst.scan(w, meta, asset, ctx),
   };
 }
 
@@ -81,4 +91,18 @@ function getEngine(name) {
   throw new Error(`unknown engine ${name}`);
 }
 
-module.exports = { getEngine, ENGINES };
+// --bracket=1,1.5,2 parsing shared by backtest_truth.js (flag parsing) and
+// truth/null_baseline.js (same CLI flag). Accepts either the raw CLI string
+// ("1,1.5,2") or an already-split array (e.g. a caller-provided
+// opts.bracket) - both are coerced element-wise through Number(). Exactly
+// three finite numbers required; no silent fallback to a default on
+// malformed input (a caller that wants the default simply omits the value).
+function parseBracket(input) {
+  const parts = (Array.isArray(input) ? input : String(input).split(',')).map(Number);
+  if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) {
+    throw new Error('invalid --bracket, expected three comma-separated numbers');
+  }
+  return parts;
+}
+
+module.exports = { getEngine, ENGINES, parseBracket };
