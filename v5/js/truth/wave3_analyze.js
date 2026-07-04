@@ -16,8 +16,10 @@ const CLASSES = {
   indices: ['SPX500','NAS100','US30','DAX40','FTSE100','NIK225','STOXX50','CAC40'],
   stocks: ['AAPL','MSFT','NVDA','TSLA','AMZN','META','GOOG'],
 };
-// tf group accepts H1/H4 (wave 2/3) and M15 (wave 4+ reuse of this fold engine).
-const SLUG_RE = /^ema\d+_\d+-(H\d|M15)-(\w+)-(none|volexp)$/;
+// tf group accepts H1/H4 (wave 2/3) and M15 (wave 4+); strategy prefix and
+// gate accept the ICT-primitive grid (wave 5: liq_sweep/ob_retest/fvg_fill,
+// gate kz) as well as the ema_trend family.
+const SLUG_RE = /^\w+-(H\d|M15)-(\w+)-(none|volexp|kz)$/;
 const ts = s => Date.parse(`${s}T00:00:00Z`) / 1000;
 const FOLDS = [
   { name: 'F1', trainEnd: ts('2024-01-01'), oosEnd: ts('2024-07-01') },
