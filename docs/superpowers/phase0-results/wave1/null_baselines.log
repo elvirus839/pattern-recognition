@@ -1,0 +1,141 @@
+=== NULL BASELINES ===
+--- null bracket=1,1.5,2 seed=42 ---
+BTCUSDT: NULL gross PF 0.877 net PF 0.681 wr 48.3% n=3000 outcomes {"sl":1538,"be_exit":775,"tp1_timeout":40,"tp3":621,"timeout":26}
+SOLUSDT: NULL gross PF 0.927 net PF 0.805 wr 49.4% n=3000 outcomes {"sl":1510,"be_exit":788,"tp3":662,"tp1_timeout":25,"timeout":15}
+GBPJPY: NULL gross PF 0.876 net PF 0.759 wr 48.5% n=3000 outcomes {"sl":1536,"timeout":13,"tp3":610,"be_exit":816,"tp1_timeout":25}
+XAUUSD: NULL gross PF 0.887 net PF 0.795 wr 49.2% n=3000 outcomes {"sl":1522,"tp3":629,"be_exit":834,"timeout":6,"tp1_timeout":9}
+SPX500: NULL gross PF 0.808 net PF 0.726 wr 47.4% n=3000 outcomes {"sl":1576,"be_exit":838,"tp3":567,"timeout":4,"tp1_timeout":15}
+NVDA: NULL gross PF 0.955 net PF 0.900 wr 48.6% n=3000 outcomes {"sl":1542,"be_exit":691,"tp3":758,"tp1_timeout":4,"timeout":5}
+--- null bracket=1,1.5,2 seed=1337 ---
+BTCUSDT: NULL gross PF 0.889 net PF 0.691 wr 49.0% n=3000 outcomes {"sl":1520,"tp1_timeout":40,"be_exit":800,"tp3":616,"timeout":24}
+SOLUSDT: NULL gross PF 0.836 net PF 0.725 wr 47.3% n=3000 outcomes {"sl":1575,"be_exit":805,"tp3":586,"tp1_timeout":22,"timeout":12}
+GBPJPY: NULL gross PF 0.974 net PF 0.845 wr 51.0% n=3000 outcomes {"sl":1462,"tp3":655,"be_exit":849,"tp1_timeout":25,"timeout":9}
+XAUUSD: NULL gross PF 0.886 net PF 0.795 wr 48.9% n=3000 outcomes {"sl":1528,"tp3":615,"be_exit":832,"tp1_timeout":19,"timeout":6}
+SPX500: NULL gross PF 0.867 net PF 0.778 wr 49.6% n=3000 outcomes {"tp3":548,"be_exit":924,"sl":1512,"tp1_timeout":15,"timeout":1}
+NVDA: NULL gross PF 0.989 net PF 0.933 wr 49.7% n=3000 outcomes {"tp3":757,"sl":1504,"be_exit":726,"tp1_timeout":4,"timeout":9}
+--- null bracket=2,2,2 seed=42 ---
+BTCUSDT: NULL gross PF 0.978 net PF 0.814 wr 34.4% n=3000 outcomes {"sl":1929,"timeout":150,"be_exit":34,"tp3":887}
+SOLUSDT: NULL gross PF 1.015 net PF 0.915 wr 35.1% n=3000 outcomes {"sl":1919,"tp3":933,"timeout":120,"be_exit":28}
+GBPJPY: NULL gross PF 0.949 net PF 0.855 wr 33.3% n=3000 outcomes {"sl":1974,"timeout":100,"tp3":888,"be_exit":38}
+XAUUSD: NULL gross PF 0.992 net PF 0.916 wr 34.4% n=3000 outcomes {"sl":1950,"tp3":916,"timeout":63,"be_exit":71}
+SPX500: NULL gross PF 0.931 net PF 0.863 wr 33.0% n=3000 outcomes {"sl":1995,"tp3":872,"be_exit":71,"timeout":62}
+NVDA: NULL gross PF 1.011 net PF 0.967 wr 33.9% n=3000 outcomes {"sl":1967,"tp3":981,"timeout":34,"be_exit":18}
+--- null bracket=2,2,2 seed=1337 ---
+BTCUSDT: NULL gross PF 0.999 net PF 0.833 wr 35.2% n=3000 outcomes {"sl":1911,"timeout":154,"tp3":901,"be_exit":34}
+SOLUSDT: NULL gross PF 0.840 net PF 0.757 wr 31.1% n=3000 outcomes {"sl":2032,"tp3":817,"timeout":131,"be_exit":20}
+GBPJPY: NULL gross PF 1.038 net PF 0.936 wr 35.3% n=3000 outcomes {"sl":1921,"tp3":949,"timeout":90,"be_exit":40}
+XAUUSD: NULL gross PF 0.993 net PF 0.917 wr 34.4% n=3000 outcomes {"sl":1956,"tp3":925,"timeout":68,"be_exit":51}
+SPX500: NULL gross PF 0.967 net PF 0.896 wr 34.1% n=3000 outcomes {"tp3":891,"sl":1963,"timeout":71,"be_exit":75}
+NVDA: NULL gross PF 1.051 net PF 1.006 wr 34.8% n=3000 outcomes {"tp3":1009,"sl":1938,"be_exit":10,"timeout":43}
+--- null bracket=1.5,2.5,4 seed=42 ---
+BTCUSDT: NULL gross PF 0.954 net PF 0.781 wr 38.9% n=3000 outcomes {"sl":1804,"timeout":73,"be_exit":549,"tp1_timeout":230,"tp3":344}
+SOLUSDT: NULL gross PF 0.989 net PF 0.883 wr 39.8% n=3000 outcomes {"sl":1791,"be_exit":573,"tp3":369,"tp1_timeout":212,"timeout":55}
+GBPJPY: NULL gross PF 0.949 net PF 0.846 wr 39.4% n=3000 outcomes {"sl":1805,"timeout":38,"be_exit":626,"tp3":330,"tp1_timeout":201}
+XAUUSD: NULL gross PF 0.974 net PF 0.893 wr 39.6% n=3000 outcomes {"sl":1801,"tp1_timeout":168,"tp3":369,"be_exit":629,"timeout":33}
+SPX500: NULL gross PF 0.899 net PF 0.825 wr 38.9% n=3000 outcomes {"sl":1827,"tp1_timeout":171,"be_exit":681,"tp3":305,"timeout":16}
+NVDA: NULL gross PF 1.013 net PF 0.965 wr 39.9% n=3000 outcomes {"sl":1797,"be_exit":665,"tp1_timeout":72,"tp3":451,"timeout":15}
+--- null bracket=1.5,2.5,4 seed=1337 ---
+BTCUSDT: NULL gross PF 0.965 net PF 0.790 wr 39.9% n=3000 outcomes {"sl":1779,"tp1_timeout":231,"be_exit":580,"tp3":331,"timeout":79}
+SOLUSDT: NULL gross PF 0.840 net PF 0.749 wr 36.9% n=3000 outcomes {"sl":1872,"be_exit":571,"tp1_timeout":196,"tp3":302,"timeout":59}
+GBPJPY: NULL gross PF 1.024 net PF 0.913 wr 41.2% n=3000 outcomes {"sl":1749,"be_exit":655,"tp3":329,"tp1_timeout":234,"timeout":33}
+XAUUSD: NULL gross PF 1.011 net PF 0.927 wr 40.7% n=3000 outcomes {"sl":1771,"tp1_timeout":185,"be_exit":650,"tp3":372,"timeout":22}
+SPX500: NULL gross PF 0.956 net PF 0.877 wr 40.6% n=3000 outcomes {"tp3":301,"be_exit":730,"sl":1772,"tp1_timeout":176,"timeout":21}
+NVDA: NULL gross PF 1.092 net PF 1.040 wr 41.5% n=3000 outcomes {"be_exit":684,"sl":1740,"tp3":461,"timeout":21,"tp1_timeout":94}
+=== CANDIDATES ===
+--- ema_trend_none_1_1_5_2 ---
+BTCUSDT: trades=279 netPF=0.000 grossPF=0.002 unfilled=0 dd=Infinity% (69.8s)
+SOLUSDT: trades=252 netPF=0.000 grossPF=0.021 unfilled=0 dd=100.00% (56.0s)
+GBPJPY: trades=195 netPF=0.000 grossPF=0.018 unfilled=0 dd=100.00% (13.4s)
+XAUUSD: trades=151 netPF=0.000 grossPF=0.014 unfilled=0 dd=101.22% (12.7s)
+SPX500: trades=226 netPF=0.001 grossPF=0.035 unfilled=0 dd=122.70% (12.1s)
+NVDA: trades=63 netPF=0.001 grossPF=0.082 unfilled=0 dd=183.76% (0.8s)
+report -> truth_report/wave1_ema_trend_none_1_1_5_2/index.html
+--- ema_trend_trend_1_1_5_2 ---
+BTCUSDT: trades=279 netPF=0.000 grossPF=0.002 unfilled=0 dd=Infinity% (69.3s)
+SOLUSDT: trades=252 netPF=0.000 grossPF=0.021 unfilled=0 dd=100.00% (62.6s)
+GBPJPY: trades=195 netPF=0.000 grossPF=0.018 unfilled=0 dd=100.00% (13.5s)
+XAUUSD: trades=151 netPF=0.000 grossPF=0.014 unfilled=0 dd=101.22% (12.1s)
+SPX500: trades=226 netPF=0.001 grossPF=0.035 unfilled=0 dd=122.70% (12.1s)
+NVDA: trades=63 netPF=0.001 grossPF=0.082 unfilled=0 dd=183.76% (0.8s)
+report -> truth_report/wave1_ema_trend_trend_1_1_5_2/index.html
+--- ema_trend_none_2_2_2 ---
+BTCUSDT: trades=279 netPF=0.000 grossPF=0.004 unfilled=0 dd=Infinity% (74.1s)
+SOLUSDT: trades=252 netPF=0.000 grossPF=0.041 unfilled=0 dd=100.00% (57.4s)
+GBPJPY: trades=195 netPF=0.000 grossPF=0.026 unfilled=0 dd=100.00% (13.6s)
+XAUUSD: trades=151 netPF=0.000 grossPF=0.027 unfilled=0 dd=101.23% (13.1s)
+SPX500: trades=226 netPF=0.002 grossPF=0.075 unfilled=0 dd=122.81% (13.4s)
+NVDA: trades=63 netPF=0.001 grossPF=0.121 unfilled=0 dd=183.76% (0.9s)
+report -> truth_report/wave1_ema_trend_none_2_2_2/index.html
+--- ema_trend_trend_2_2_2 ---
+BTCUSDT: trades=279 netPF=0.000 grossPF=0.004 unfilled=0 dd=Infinity% (75.2s)
+SOLUSDT: trades=252 netPF=0.000 grossPF=0.041 unfilled=0 dd=100.00% (61.6s)
+GBPJPY: trades=195 netPF=0.000 grossPF=0.026 unfilled=0 dd=100.00% (14.7s)
+XAUUSD: trades=151 netPF=0.000 grossPF=0.027 unfilled=0 dd=101.23% (14.2s)
+SPX500: trades=226 netPF=0.002 grossPF=0.075 unfilled=0 dd=122.81% (12.9s)
+NVDA: trades=63 netPF=0.001 grossPF=0.121 unfilled=0 dd=183.76% (0.8s)
+report -> truth_report/wave1_ema_trend_trend_2_2_2/index.html
+--- ema_trend_none_1_5_2_5_4 ---
+BTCUSDT: trades=279 netPF=0.000 grossPF=0.003 unfilled=0 dd=Infinity% (74.8s)
+SOLUSDT: trades=252 netPF=0.000 grossPF=0.031 unfilled=0 dd=100.00% (59.4s)
+GBPJPY: trades=195 netPF=0.000 grossPF=0.016 unfilled=0 dd=100.00% (14.0s)
+XAUUSD: trades=151 netPF=0.000 grossPF=0.020 unfilled=0 dd=101.22% (12.8s)
+SPX500: trades=226 netPF=0.001 grossPF=0.046 unfilled=0 dd=122.75% (12.5s)
+NVDA: trades=63 netPF=0.001 grossPF=0.100 unfilled=0 dd=183.76% (0.8s)
+report -> truth_report/wave1_ema_trend_none_1_5_2_5_4/index.html
+--- ema_trend_trend_1_5_2_5_4 ---
+BTCUSDT: trades=279 netPF=0.000 grossPF=0.003 unfilled=0 dd=Infinity% (69.5s)
+SOLUSDT: trades=252 netPF=0.000 grossPF=0.031 unfilled=0 dd=100.00% (57.3s)
+GBPJPY: trades=195 netPF=0.000 grossPF=0.016 unfilled=0 dd=100.00% (13.8s)
+XAUUSD: trades=151 netPF=0.000 grossPF=0.020 unfilled=0 dd=101.22% (12.8s)
+SPX500: trades=226 netPF=0.001 grossPF=0.046 unfilled=0 dd=122.75% (13.4s)
+NVDA: trades=63 netPF=0.001 grossPF=0.100 unfilled=0 dd=183.76% (1.0s)
+report -> truth_report/wave1_ema_trend_trend_1_5_2_5_4/index.html
+--- donchian_none_1_1_5_2 ---
+BTCUSDT: trades=346 netPF=0.000 grossPF=0.006 unfilled=0 dd=15167.44% (5.0s)
+SOLUSDT: trades=349 netPF=0.000 grossPF=0.021 unfilled=0 dd=106.59% (3.6s)
+GBPJPY: trades=237 netPF=0.000 grossPF=0.020 unfilled=0 dd=100.00% (0.8s)
+XAUUSD: trades=204 netPF=0.000 grossPF=0.018 unfilled=0 dd=100.86% (0.7s)
+SPX500: trades=346 netPF=0.000 grossPF=0.016 unfilled=0 dd=134.82% (0.7s)
+NVDA: trades=83 netPF=0.002 grossPF=0.080 unfilled=0 dd=184.74% (0.0s)
+report -> truth_report/wave1_donchian_none_1_1_5_2/index.html
+--- donchian_trend_1_1_5_2 ---
+BTCUSDT: trades=346 netPF=0.000 grossPF=0.006 unfilled=0 dd=15167.44% (4.4s)
+SOLUSDT: trades=349 netPF=0.000 grossPF=0.021 unfilled=0 dd=106.59% (3.1s)
+GBPJPY: trades=237 netPF=0.000 grossPF=0.020 unfilled=0 dd=100.00% (0.8s)
+XAUUSD: trades=204 netPF=0.000 grossPF=0.018 unfilled=0 dd=100.86% (0.6s)
+SPX500: trades=346 netPF=0.000 grossPF=0.016 unfilled=0 dd=134.82% (0.6s)
+NVDA: trades=83 netPF=0.002 grossPF=0.080 unfilled=0 dd=184.74% (0.1s)
+report -> truth_report/wave1_donchian_trend_1_1_5_2/index.html
+--- donchian_none_2_2_2 ---
+BTCUSDT: trades=346 netPF=0.000 grossPF=0.012 unfilled=0 dd=15167.44% (4.3s)
+SOLUSDT: trades=349 netPF=0.000 grossPF=0.042 unfilled=0 dd=106.70% (3.2s)
+GBPJPY: trades=237 netPF=0.000 grossPF=0.039 unfilled=0 dd=100.00% (0.7s)
+XAUUSD: trades=204 netPF=0.000 grossPF=0.036 unfilled=0 dd=100.86% (0.7s)
+SPX500: trades=346 netPF=0.000 grossPF=0.036 unfilled=0 dd=134.82% (0.6s)
+NVDA: trades=83 netPF=0.002 grossPF=0.103 unfilled=0 dd=184.74% (0.1s)
+report -> truth_report/wave1_donchian_none_2_2_2/index.html
+--- donchian_trend_2_2_2 ---
+BTCUSDT: trades=346 netPF=0.000 grossPF=0.012 unfilled=0 dd=15167.44% (4.3s)
+SOLUSDT: trades=349 netPF=0.000 grossPF=0.042 unfilled=0 dd=106.70% (3.6s)
+GBPJPY: trades=237 netPF=0.000 grossPF=0.039 unfilled=0 dd=100.00% (0.8s)
+XAUUSD: trades=204 netPF=0.000 grossPF=0.036 unfilled=0 dd=100.86% (0.7s)
+SPX500: trades=346 netPF=0.000 grossPF=0.036 unfilled=0 dd=134.82% (0.7s)
+NVDA: trades=83 netPF=0.002 grossPF=0.103 unfilled=0 dd=184.74% (0.0s)
+report -> truth_report/wave1_donchian_trend_2_2_2/index.html
+--- donchian_none_1_5_2_5_4 ---
+BTCUSDT: trades=346 netPF=0.000 grossPF=0.009 unfilled=0 dd=15167.44% (4.8s)
+SOLUSDT: trades=349 netPF=0.000 grossPF=0.031 unfilled=0 dd=106.64% (3.2s)
+GBPJPY: trades=237 netPF=0.000 grossPF=0.030 unfilled=0 dd=100.00% (1.5s)
+XAUUSD: trades=204 netPF=0.000 grossPF=0.027 unfilled=0 dd=100.86% (1.5s)
+SPX500: trades=346 netPF=0.000 grossPF=0.025 unfilled=0 dd=134.82% (1.2s)
+NVDA: trades=83 netPF=0.003 grossPF=0.108 unfilled=0 dd=184.74% (0.0s)
+report -> truth_report/wave1_donchian_none_1_5_2_5_4/index.html
+--- donchian_trend_1_5_2_5_4 ---
+BTCUSDT: trades=346 netPF=0.000 grossPF=0.009 unfilled=0 dd=15167.44% (5.5s)
+SOLUSDT: trades=349 netPF=0.000 grossPF=0.031 unfilled=0 dd=106.64% (3.6s)
+GBPJPY: trades=237 netPF=0.000 grossPF=0.030 unfilled=0 dd=100.00% (0.8s)
+XAUUSD: trades=204 netPF=0.000 grossPF=0.027 unfilled=0 dd=100.86% (0.7s)
+SPX500: trades=346 netPF=0.000 grossPF=0.025 unfilled=0 dd=134.82% (0.7s)
+NVDA: trades=83 netPF=0.003 grossPF=0.108 unfilled=0 dd=184.74% (0.0s)
+report -> truth_report/wave1_donchian_trend_1_5_2_5_4/index.html
+=== WAVE1 DONE ===
