@@ -12,7 +12,7 @@ const { simulateExits } = require('./truth/exits.js');
 const { splitMetrics, equityDD, bootstrapPF, basicMetrics } = require('./truth/metrics2.js');
 const { loadAsset } = require('./truth/load.js');
 const { loadRegimeCSV, regimeLookup } = require('./truth/regimes.js');
-const { scanV6, SwingTracker, ZoneTracker } = require('./engine_v6f.js');
+const { getEngine } = require('./truth/engines.js');
 
 function maxConcurrent(trades) {
   const ev = [];
@@ -37,8 +37,8 @@ function runAsset(asset, opts) {
     if (fs.existsSync(rf)) lookup = regimeLookup(loadRegimeCSV(rf));
   }
 
-  const swings = new SwingTracker();
-  const zones = new ZoneTracker();
+  const eng = getEngine(opts.engine || 'v6f');
+  const st = eng.createState(asset, meta);
   const trades = [];
   let unfilled = 0, invalidFills = 0, ambiguity = 0;
   let cooldownUntil = 0;
@@ -55,7 +55,7 @@ function runAsset(asset, opts) {
     while (h1 && hPtr < h1.length && h1[hPtr].time <= m5[i].time) h1w.push(h1[hPtr++]);
     const start = winCap > 0 ? Math.max(0, i + 1 - winCap) : 0;
     const w = m5.slice(start, i + 1);
-    const sigs = scanV6(w, meta.type, meta.minGrade, swings, zones, asset, h1w);
+    const sigs = eng.scan(st, w, meta, asset, h1w);
     if (!sigs || !sigs.length || sigs[0].bar !== w.length - 2) continue;
     const sig = sigs[0];
     cooldownUntil = i + 6;
@@ -113,6 +113,7 @@ function main() {
     window: Number(arg('window', '0')), validity: Number(arg('validity', '12')),
     maxbars: Number(arg('maxbars', '80')), regimedir: arg('regimedir', null),
     costs: arg('costs', null), // alternate cost-scenario JSON (same schema as truth/costs.json)
+    engine: arg('engine', 'v6f'),
   };
   if (!opts.datadir) { console.error('need --datadir'); process.exit(1); }
   const requested = arg('assets', null);
