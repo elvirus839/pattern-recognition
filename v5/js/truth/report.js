@@ -9,7 +9,7 @@ const cell = m => (m ? `${f3(m.pf)} <small>(${m.trades})</small>` : '–');
 function writeReport(outDir, { config, results }) {
   fs.mkdirSync(outDir, { recursive: true });
   const summary = results.map(({ trades, ...rest }) => rest);
-  fs.writeFileSync(path.join(outDir, 'summary.json'), JSON.stringify(summary, null, 2));
+  fs.writeFileSync(path.join(outDir, 'summary.json'), JSON.stringify({ config, results: summary }, null, 2));
   for (const r of results) {
     const head = 'dir,grade,isLimit,signalTime,fillTime,exitTime,entry,sl,grossR,costR,netR,outcome,regime';
     const rows = r.trades.map(t =>
@@ -39,7 +39,7 @@ td:first-child,th:first-child{text-align:left}small{color:#777}</style>
 <p>Config: <code>${JSON.stringify(config)}</code></p>
 <p>Net PF includes per-asset spread+slippage+commission (truth/costs.json).
 PF cells show <code>PF (trade count)</code>. Regime = D1 ADX+MA-slope of the prior day.</p>
-<table><tr><th>Asset</th><th>Trades</th><th>Net PF</th><th>PF 95% CI</th><th>Gross PF</th>
+<table><tr><th>Asset</th><th>Trades</th><th>Net PF</th><th>Net PF 95% CI</th><th>Gross PF</th>
 <th>WR</th><th>MaxDD</th><th>Long</th><th>Short</th><th>Trend↑</th><th>Trend↓</th>
 <th>Range</th><th>Unfilled</th><th>Ambig</th><th>MaxConc</th><th>Range</th></tr>
 ${rowsHtml}</table>`;

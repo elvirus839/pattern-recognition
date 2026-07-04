@@ -51,6 +51,8 @@ for (const asset of assetsArg.split(',')) {
     };
     const ex = simulateExits(trade, m5, fillIdx, { maxBars: 80 });
     const costR = roundTripCostR(cost, fill, risk);
+    // basicMetrics() keys its PF/WR calc off the `netR` field (see metrics2.js) — storing
+    // the gross result there lets us reuse it unmodified for the gross-PF pass below.
     trades.push({ dir, netR: ex.grossR, exitTime: ex.exitTime, outcome: ex.outcome });
     trades[trades.length - 1].netNet = ex.grossR - costR;
   }

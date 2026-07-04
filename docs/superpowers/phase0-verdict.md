@@ -2,7 +2,7 @@
 
 ## Headline
 
-**The v6 engine's signals carry no measurable information. Its published edge was an artifact of four simulator bugs.** Across 36 assets, ~390,000 simulated trades, and up to 6.5 years of data (all market regimes), v6's gross profit factor (before costs) sits at 0.66–0.93 — statistically indistinguishable from **random entries run through the same exit model** (null baseline: 0.74–0.84). After realistic costs, every asset, every direction, and every regime is deeply unprofitable. The CLAUDE.md demo plan (GBPJPY + XAUUSD prop, JUPUSDT crypto) is **refuted**: do not trade v6 on demo or live, on any venue, in any configuration.
+**The v6 engine's signals carry no tradeable edge. Its published edge was an artifact of four simulator bugs.** Across 36 assets, ~615,000–622,000 simulated trades, and up to 6.5 years of data (all market regimes), v6's gross profit factor (before costs) sits at 0.66–0.93. Crypto — the vast majority of trades — sits at or below a matched random-entry null baseline (0.74–0.84 gross at the same 1-ATR stop); non-crypto shows a small, consistent residual above null (XAUUSD +0.04, SPX500 +0.06–0.13, NVDA +0.07 gross) with a loosely replicating trend-regime pattern (XAUUSD/SPX500/STOXX50 trend-regime gross > 1.0). After realistic costs, every asset, every direction, and every regime is deeply unprofitable, and the CLAUDE.md demo plan (GBPJPY + XAUUSD prop, JUPUSDT crypto) is **refuted**: do not trade v6 on demo or live, on any venue, in any configuration. The non-crypto trend-regime residual is a documented lead for Phase 1's regime-conditional trend-following candidate — not proof of edge.
 
 The infrastructure built for this verdict (honest harness, multi-year data pipeline, regime tagging, null-baseline discipline) is the durable output. Phase 1 is a strategy research program on that infrastructure — not a port of v6.
 
@@ -33,7 +33,7 @@ Legacy→gross gap = fills/exits/lookahead honesty. Gross→net gap = costs. The
 
 ## Long-history results (gross PF / net PF, conservative costs)
 
-- **Crypto, 15 assets, 2020→2026, ~380k trades:** gross 0.77–0.88, net 0.08–0.27 (maker scenario net 0.19–0.44). MaxDD ≈ 100% at 1% risk. Uniform across BUY/SELL and trend-up/trend-down/range (gross 0.77–0.93 in every subgroup).
+- **Crypto, 15 assets, 2020→2026, 602,310 trades:** gross 0.77–0.88, net 0.08–0.27 (maker scenario net 0.19–0.44). MaxDD ≈ 100% at 1% risk. Uniform across BUY/SELL and trend-up/trend-down/range (gross 0.77–0.93 in every subgroup).
 - **Forex + metals, 6 assets, 2022→2026, ~7,100 trades:** gross 0.73–0.88, net 0.14–0.39. GBPJPY 0.733 (1,228 trades).
 - **Indices, 6 assets (+ SPX500/NAS100 earlier):** gross 0.66–0.92, net 0.12–0.37.
 - **US stocks, 7 assets:** gross 0.77–0.91, net 0.27–0.54.
@@ -57,7 +57,7 @@ Random entries (seeded RNG, 1-ATR stop, same PropTP ladder, exits, and cost mode
 
 Two implications:
 1. **v6 ≈ random.** Years of engine development produced a signal indistinguishable from coin flips under identical exits.
-2. **The harness has a quantified conservative bias (~0.2 PF)** from worst-case intrabar resolution (SL-before-TP, same-bar BE booking). A strategy showing gross PF > 1.1 in this harness is genuinely strong; the bar for "has edge" is null-relative, not 1.0.
+2. **The conservative floor is a strong function of stop width, not a fixed offset.** Random-entry gross PF floor ≈ 0.50 at 0.5-ATR stops, 0.74–0.84 at 1-ATR (the table above), ≈ 0.96 at 2-ATR — tighter stops surrender more of each favorable excursion to worst-case intrabar resolution (SL-before-TP, same-bar BE booking), so the gap to 1.0 shrinks as stops widen. There is no fixed "gross PF > X is genuinely strong" threshold in this harness. Every Phase-1 candidate must be judged against a null baseline **re-run with matched stop/exit geometry**, not a fixed threshold.
 
 ## Data provenance
 
@@ -72,4 +72,5 @@ Two implications:
 3. **Cost structure dominates M5:** 0.10–0.15% round trip vs 0.2–0.5% stops = 0.3–0.5R per trade. Research must move toward higher timeframes, wider stops, maker execution, or venue/cost arbitrage — or demonstrate gross edge > 1.3 to clear M5 friction.
 4. **Method is the asset:** every Phase 1 candidate runs the same gauntlet — null-relative gross edge → walk-forward → untouched holdout (Apr–Jun 2026 remains unused) → cost scenarios → CI lower bound > null. Selection across many assets/variants must budget for multiple comparisons.
 5. **First candidates:** regime-conditional trend-following (B0 controls from the spec — EMA/Donchian on H1/H4/D1), which the regime tagging already supports; exit-geometry ablations on those; v9's regime classifier as a filter. All cheap to test on the now-existing infrastructure.
-6. **Platform phases (webapp, MT5/CEX connectors) may proceed in parallel** for paper-trading infrastructure, but nothing qualifies for live money until a strategy passes the §Phase-1 acceptance criteria in the design spec (net PF ≥ 1.15 with CI > 1.0, DD within prop limits at 95th percentile, beats controls, survives holdout).
+6. **Exit sequencing on limit fills needs tightening.** The truth exits engine credits TP1 from the pre-fill bar's high/low on limit-fill bars (3–9% of trades) — i.e. it can score a TP1 touch on the same bar the limit order filled, without ordering the touch-then-favorable-excursion sequence within that bar. This inflates v6 (and the null) if anything, so it doesn't change the verdict, but Phase 1's exit engine must sequence intrabar events strictly after the fill point.
+7. **Platform phases (webapp, MT5/CEX connectors) may proceed in parallel** for paper-trading infrastructure, but nothing qualifies for live money until a strategy passes the §Phase-1 acceptance criteria in the design spec (net PF ≥ 1.15 with CI > 1.0, DD within prop limits at 95th percentile, beats controls, survives holdout).

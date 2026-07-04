@@ -4,7 +4,10 @@
 const fs = require('fs');
 const path = require('path');
 const dir = process.argv[2];
-const s = JSON.parse(fs.readFileSync(path.join(dir, 'summary.json'), 'utf8'));
+const raw = JSON.parse(fs.readFileSync(path.join(dir, 'summary.json'), 'utf8'));
+// summary.json is a bare array in legacy archives (docs/superpowers/phase0-results/*.json,
+// pre-existing truth_report/* dirs); writeReport() now emits { config, results } instead.
+const s = Array.isArray(raw) ? raw : raw.results;
 const f = m => (m ? m.pf.toFixed(2) + '(' + m.trades + ')' : '-');
 for (const r of s) {
   const b = r.split.byRegime;
