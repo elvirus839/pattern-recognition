@@ -1,0 +1,97 @@
+=== ema10_40-M15-333-none ===
+GBPJPY: trades=2559 netPF=0.790 grossPF=0.957 unfilled=0 dd=99.39% (2.0s)
+USDJPY: trades=2383 netPF=0.924 grossPF=1.105 unfilled=0 dd=87.72% (2.8s)
+EURUSD: trades=2534 netPF=0.739 grossPF=0.921 unfilled=0 dd=99.83% (4.2s)
+GBPUSD: trades=2693 netPF=0.686 grossPF=0.848 unfilled=0 dd=99.97% (3.3s)
+XAUUSD: trades=2260 netPF=0.853 grossPF=0.997 unfilled=0 dd=96.61% (3.8s)
+XAGUSD: trades=2533 netPF=0.652 grossPF=0.902 unfilled=0 dd=99.99% (3.3s)
+report -> truth_report/wave4/ema10_40-M15-333-none/index.html
+=== ema10_40-M15-333-volexp ===
+GBPJPY: trades=1102 netPF=0.944 grossPF=1.091 unfilled=0 dd=61.68% (1.7s)
+USDJPY: trades=973 netPF=0.994 grossPF=1.142 unfilled=0 dd=52.71% (1.4s)
+EURUSD: trades=1076 netPF=0.801 grossPF=0.925 unfilled=0 dd=87.30% (3.9s)
+GBPUSD: trades=1191 netPF=0.797 grossPF=0.919 unfilled=0 dd=90.86% (3.5s)
+XAUUSD: trades=959 netPF=0.864 grossPF=0.966 unfilled=0 dd=81.34% (3.5s)
+XAGUSD: trades=1096 netPF=0.793 grossPF=1.008 unfilled=0 dd=91.20% (2.9s)
+report -> truth_report/wave4/ema10_40-M15-333-volexp/index.html
+=== ema10_40-M15-trail-none ===
+GBPJPY: trades=2559 netPF=0.783 grossPF=0.976 unfilled=0 dd=99.18% (1.8s)
+USDJPY: trades=2383 netPF=1.014 grossPF=1.236 unfilled=0 dd=70.15% (1.8s)
+EURUSD: trades=2534 netPF=0.733 grossPF=0.942 unfilled=0 dd=99.72% (4.1s)
+GBPUSD: trades=2693 netPF=0.733 grossPF=0.929 unfilled=0 dd=99.83% (3.3s)
+XAUUSD: trades=2260 netPF=0.834 grossPF=0.996 unfilled=0 dd=97.17% (2.9s)
+XAGUSD: trades=2533 netPF=0.620 grossPF=0.893 unfilled=0 dd=99.99% (3.9s)
+report -> truth_report/wave4/ema10_40-M15-trail-none/index.html
+=== ema10_40-M15-trail-volexp ===
+GBPJPY: trades=1102 netPF=0.959 grossPF=1.131 unfilled=0 dd=68.51% (1.6s)
+USDJPY: trades=973 netPF=1.130 grossPF=1.318 unfilled=0 dd=32.59% (1.3s)
+EURUSD: trades=1076 netPF=0.867 grossPF=1.019 unfilled=0 dd=80.87% (3.5s)
+GBPUSD: trades=1191 netPF=0.853 grossPF=1.003 unfilled=0 dd=83.37% (3.5s)
+XAUUSD: trades=959 netPF=0.908 grossPF=1.029 unfilled=0 dd=72.95% (3.3s)
+XAGUSD: trades=1096 netPF=0.811 grossPF=1.062 unfilled=0 dd=88.80% (3.1s)
+report -> truth_report/wave4/ema10_40-M15-trail-volexp/index.html
+=== ema20_50-M15-333-none ===
+GBPJPY: trades=1764 netPF=0.850 grossPF=1.021 unfilled=0 dd=92.45% (1.8s)
+USDJPY: trades=1643 netPF=0.858 grossPF=1.016 unfilled=0 dd=90.92% (1.7s)
+EURUSD: trades=1734 netPF=0.756 grossPF=0.931 unfilled=0 dd=98.36% (4.7s)
+GBPUSD: trades=1818 netPF=0.705 grossPF=0.862 unfilled=0 dd=99.39% (3.4s)
+XAUUSD: trades=1527 netPF=0.818 grossPF=0.949 unfilled=0 dd=93.17% (3.7s)
+XAGUSD: trades=1713 netPF=0.693 grossPF=0.943 unfilled=0 dd=99.45% (3.3s)
+report -> truth_report/wave4/ema20_50-M15-333-none/index.html
+=== ema20_50-M15-333-volexp ===
+GBPJPY: trades=845 netPF=0.961 grossPF=1.109 unfilled=0 dd=52.77% (1.5s)
+USDJPY: trades=728 netPF=0.954 grossPF=1.088 unfilled=0 dd=59.36% (1.1s)
+EURUSD: trades=809 netPF=0.848 grossPF=0.979 unfilled=0 dd=70.77% (3.1s)
+GBPUSD: trades=862 netPF=0.768 grossPF=0.884 unfilled=0 dd=84.62% (3.3s)
+XAUUSD: trades=699 netPF=0.796 grossPF=0.888 unfilled=0 dd=76.29% (3.7s)
+XAGUSD: trades=828 netPF=0.795 grossPF=1.001 unfilled=0 dd=84.72% (3.1s)
+report -> truth_report/wave4/ema20_50-M15-333-volexp/index.html
+=== ema20_50-M15-trail-none ===
+GBPJPY: trades=1764 netPF=0.824 grossPF=1.017 unfilled=0 dd=94.34% (1.8s)
+USDJPY: trades=1643 netPF=0.948 grossPF=1.141 unfilled=0 dd=79.79% (1.9s)
+EURUSD: trades=1734 netPF=0.723 grossPF=0.918 unfilled=0 dd=98.51% (4.1s)
+GBPUSD: trades=1818 netPF=0.789 grossPF=0.984 unfilled=0 dd=96.61% (3.5s)
+XAUUSD: trades=1527 netPF=0.811 grossPF=0.958 unfilled=0 dd=92.49% (3.6s)
+XAGUSD: trades=1713 netPF=0.694 grossPF=0.976 unfilled=0 dd=99.25% (3.1s)
+report -> truth_report/wave4/ema20_50-M15-trail-none/index.html
+=== ema20_50-M15-trail-volexp ===
+GBPJPY: trades=845 netPF=1.005 grossPF=1.185 unfilled=0 dd=44.12% (1.6s)
+USDJPY: trades=728 netPF=1.065 grossPF=1.233 unfilled=0 dd=48.90% (1.2s)
+EURUSD: trades=809 netPF=0.831 grossPF=0.978 unfilled=0 dd=73.20% (3.5s)
+GBPUSD: trades=862 netPF=0.824 grossPF=0.964 unfilled=0 dd=74.57% (3.4s)
+XAUUSD: trades=699 netPF=0.857 grossPF=0.968 unfilled=0 dd=65.19% (3.3s)
+XAGUSD: trades=828 netPF=0.723 grossPF=0.936 unfilled=0 dd=88.30% (3.0s)
+report -> truth_report/wave4/ema20_50-M15-trail-volexp/index.html
+=== ema50_200-M15-333-none ===
+GBPJPY: trades=561 netPF=0.839 grossPF=0.999 unfilled=0 dd=62.59% (1.8s)
+USDJPY: trades=533 netPF=0.609 grossPF=1.002 unfilled=0 dd=143.03% (1.2s)
+EURUSD: trades=572 netPF=0.812 grossPF=0.984 unfilled=0 dd=63.97% (4.1s)
+GBPUSD: trades=618 netPF=0.790 grossPF=0.955 unfilled=0 dd=70.37% (3.3s)
+XAUUSD: trades=503 netPF=0.691 grossPF=0.795 unfilled=0 dd=79.45% (2.8s)
+XAGUSD: trades=527 netPF=0.811 grossPF=1.085 unfilled=0 dd=74.34% (3.8s)
+report -> truth_report/wave4/ema50_200-M15-333-none/index.html
+=== ema50_200-M15-333-volexp ===
+GBPJPY: trades=292 netPF=0.929 grossPF=1.067 unfilled=0 dd=27.17% (1.7s)
+USDJPY: trades=274 netPF=0.880 grossPF=0.992 unfilled=0 dd=44.34% (1.1s)
+EURUSD: trades=318 netPF=0.903 grossPF=1.034 unfilled=0 dd=34.74% (3.7s)
+GBPUSD: trades=354 netPF=0.869 grossPF=0.998 unfilled=0 dd=37.32% (3.4s)
+XAUUSD: trades=277 netPF=0.792 grossPF=0.878 unfilled=0 dd=52.71% (2.8s)
+XAGUSD: trades=300 netPF=0.886 grossPF=1.107 unfilled=0 dd=42.26% (3.6s)
+report -> truth_report/wave4/ema50_200-M15-333-volexp/index.html
+=== ema50_200-M15-trail-none ===
+GBPJPY: trades=561 netPF=0.785 grossPF=0.961 unfilled=0 dd=65.25% (1.6s)
+USDJPY: trades=533 netPF=0.571 grossPF=0.993 unfilled=0 dd=140.34% (1.1s)
+EURUSD: trades=572 netPF=0.799 grossPF=0.994 unfilled=0 dd=65.78% (3.3s)
+GBPUSD: trades=618 netPF=0.769 grossPF=0.957 unfilled=0 dd=69.31% (3.3s)
+XAUUSD: trades=503 netPF=0.744 grossPF=0.869 unfilled=0 dd=73.58% (3.5s)
+XAGUSD: trades=527 netPF=0.790 grossPF=1.101 unfilled=0 dd=72.41% (3.1s)
+report -> truth_report/wave4/ema50_200-M15-trail-none/index.html
+=== ema50_200-M15-trail-volexp ===
+GBPJPY: trades=292 netPF=0.886 grossPF=1.036 unfilled=0 dd=37.66% (1.5s)
+USDJPY: trades=274 netPF=0.849 grossPF=0.974 unfilled=0 dd=46.13% (1.1s)
+EURUSD: trades=318 netPF=0.855 grossPF=1.004 unfilled=0 dd=48.02% (2.9s)
+GBPUSD: trades=354 netPF=0.921 grossPF=1.078 unfilled=0 dd=31.08% (3.2s)
+XAUUSD: trades=277 netPF=0.894 grossPF=0.999 unfilled=0 dd=47.00% (2.8s)
+XAGUSD: trades=300 netPF=0.775 grossPF=1.008 unfilled=0 dd=51.74% (3.6s)
+report -> truth_report/wave4/ema50_200-M15-trail-volexp/index.html
+DONE

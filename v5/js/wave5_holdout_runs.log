@@ -1,0 +1,23 @@
+AAPL: trades=498 netPF=1.215 grossPF=1.406 unfilled=0 dd=24.15% (2.0s)
+report -> truth_report/wave5_holdout/fvg_fill-M15-trail-kz/index.html
+MSFT: trades=883 netPF=1.218 grossPF=1.659 unfilled=0 dd=76.56% (0.3s)
+report -> truth_report/wave5_holdout/liq_sweep-M15-trail-none/index.html
+NVDA: trades=74 netPF=2.194 grossPF=2.288 unfilled=0 dd=13.93% (0.3s)
+META: trades=79 netPF=1.465 grossPF=1.555 unfilled=0 dd=12.95% (0.2s)
+report -> truth_report/wave5_holdout/ob_retest-H1-trail-none/index.html
+TSLA: trades=1041 netPF=1.413 grossPF=1.535 unfilled=0 dd=24.56% (1.6s)
+GOOG: trades=1091 netPF=1.395 grossPF=1.640 unfilled=0 dd=38.25% (1.9s)
+AAPL: trades=980 netPF=1.167 grossPF=1.374 unfilled=0 dd=41.07% (3.8s)
+MSFT: trades=1066 netPF=0.999 grossPF=1.204 unfilled=0 dd=68.97% (3.9s)
+NVDA: trades=1033 netPF=1.353 grossPF=1.484 unfilled=0 dd=39.34% (3.6s)
+AMZN: trades=1020 netPF=1.370 grossPF=1.564 unfilled=0 dd=40.64% (3.7s)
+META: trades=1050 netPF=1.106 grossPF=1.247 unfilled=0 dd=58.14% (4.2s)
+report -> truth_report/wave5_holdout/fvg_fill-M15-trail-none/index.html
+AMZN: trades=34 netPF=1.665 grossPF=1.769 unfilled=0 dd=4.65% (0.3s)
+GBPJPY: trades=129 netPF=0.928 grossPF=1.024 unfilled=0 dd=22.54% (0.7s)
+USDJPY: trades=118 netPF=1.669 grossPF=1.825 unfilled=0 dd=16.49% (0.7s)
+EURUSD: trades=203 netPF=0.926 grossPF=1.041 unfilled=0 dd=36.06% (0.8s)
+GBPUSD: trades=215 netPF=0.883 grossPF=0.992 unfilled=0 dd=26.84% (1.4s)
+XAUUSD: trades=160 netPF=1.321 grossPF=1.422 unfilled=0 dd=13.73% (2.2s)
+XAGUSD: trades=136 netPF=0.598 grossPF=0.720 unfilled=0 dd=35.22% (2.2s)
+report -> truth_report/wave5_holdout/ob_retest-H1-trail-kz/index.html

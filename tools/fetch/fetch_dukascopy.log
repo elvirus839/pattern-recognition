@@ -1,0 +1,32 @@
+  gbpjpy m5 2024-10 attempt 1: fetch failed
+  gbpjpy m5 2024-11 attempt 1: fetch failed
+GBPJPY m5: 331001 rows
+GBPJPY h1: 28083 rows
+  usdjpy m5 2024-10 attempt 1: fetch failed
+  usdjpy m5 2024-10 attempt 2: fetch failed
+  usdjpy m5 2025-05 attempt 1: fetch failed
+USDJPY m5: 323295 rows
+USDJPY h1: 28085 rows
+  eurusd m5 2023-01 attempt 1: fetch failed
+  eurusd m5 2023-01 attempt 2: fetch failed
+  eurusd m5 2023-02 attempt 1: fetch failed
+  eurusd m5 2023-02 attempt 2: fetch failed
+  eurusd m5 2023-05 attempt 1: fetch failed
+EURUSD m5: 327648 rows
+EURUSD h1: 28085 rows
+GBPUSD m5: 336825 rows
+GBPUSD h1: 28083 rows
+  xauusd m5 2025-02 attempt 1: fetch failed
+  xauusd m5 2025-02 attempt 2: fetch failed
+  xauusd m5 2025-05 attempt 1: fetch failed
+  xauusd m5 2025-05 attempt 2: fetch failed
+  xauusd m5 2025-07 attempt 1: fetch failed
+  xauusd m5 2025-07 attempt 2: fetch failed
+XAUUSD m5: 294213 rows
+XAUUSD h1: 26632 rows
+XAGUSD m5: 319158 rows
+XAGUSD h1: 26632 rows
+SPX500 m5: 308200 rows
+SPX500 h1: 26547 rows
+NAS100 m5: 307989 rows
+NAS100 h1: 26543 rows

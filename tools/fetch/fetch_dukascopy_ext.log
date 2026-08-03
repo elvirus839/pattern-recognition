@@ -1,0 +1,42 @@
+  usa30idxusd m5 2025-05 attempt 1: fetch failed
+  usa30idxusd m5 2026-03 attempt 1: fetch failed
+US30 m5: 288927 rows
+US30 h1: 26543 rows
+  deuidxeur m5 2024-03 attempt 1: fetch failed
+  deuidxeur m5 2024-05 attempt 1: fetch failed
+  deuidxeur m5 2024-08 attempt 1: fetch failed
+DAX40 m5: 301810 rows
+DAX40 h1: 26593 rows
+  gbridxgbp m5 2022-10 attempt 1: fetch failed
+FTSE100 m5: 283915 rows
+FTSE100 h1: EMPTY — check instrument availability
+  jpnidxjpy m5 2022-02 attempt 1: fetch failed
+  jpnidxjpy m5 2022-11 attempt 1: fetch failed
+NIK225 m5: 295877 rows
+NIK225 h1: 26517 rows
+STOXX50 m5: 190916 rows
+STOXX50 h1: 16048 rows
+CAC40 m5: 192576 rows
+CAC40 h1: 16072 rows
+  aaplususd m5 2024-10 attempt 1: fetch failed
+  aaplususd m5 2024-11 attempt 1: fetch failed
+  aaplususd m5 2025-03 attempt 1: fetch failed
+  aaplususd m5 2025-08 attempt 1: fetch failed
+AAPL m5: 82404 rows
+AAPL h1: 7866 rows
+MSFT m5: 87585 rows
+MSFT h1: 7865 rows
+  nvdaususd m5 2025-03 attempt 1: fetch failed
+  nvdaususd m5 2025-03 attempt 2: fetch failed
+  nvdaususd m5 2025-03 attempt 3: fetch failed
+  nvdaususd m5 2025-08 attempt 1: fetch failed
+NVDA m5: 83943 rows
+NVDA h1: 7867 rows
+TSLA m5: 87613 rows
+TSLA h1: 7867 rows
+AMZN m5: 87696 rows
+AMZN h1: 7874 rows
+META m5: 87578 rows
+META h1: 7865 rows
+GOOG m5: 87589 rows
+GOOG h1: 7865 rows

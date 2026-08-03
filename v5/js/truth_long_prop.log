@@ -1,0 +1,9 @@
+GBPJPY: trades=1228 netPF=0.212 grossPF=0.733 unfilled=8 dd=99.98% (112.0s)
+USDJPY: trades=1218 netPF=0.239 grossPF=0.819 unfilled=19 dd=99.95% (106.1s)
+EURUSD: trades=1284 netPF=0.189 grossPF=0.801 unfilled=21 dd=99.99% (108.5s)
+GBPUSD: trades=1277 netPF=0.189 grossPF=0.764 unfilled=26 dd=100.00% (110.4s)
+XAUUSD: trades=725 netPF=0.386 grossPF=0.877 unfilled=7 dd=95.72% (91.4s)
+XAGUSD: trades=692 netPF=0.137 grossPF=0.763 unfilled=3 dd=99.83% (101.0s)
+SPX500: trades=358 netPF=0.509 grossPF=0.885 unfilled=2 dd=64.69% (99.6s)
+NAS100: trades=359 netPF=0.438 grossPF=0.701 unfilled=2 dd=72.95% (101.0s)
+report -> truth_report/long_prop/index.html

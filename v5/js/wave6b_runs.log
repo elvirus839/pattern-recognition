@@ -1,0 +1,135 @@
+=== liq-st-H4 ===
+AAPL: trades=635 netPF=1.041 grossPF=1.253 unfilled=0 dd=37.26% (0.5s)
+MSFT: trades=671 netPF=1.422 grossPF=1.750 unfilled=0 dd=27.03% (0.4s)
+NVDA: trades=535 netPF=1.513 grossPF=1.655 unfilled=0 dd=24.29% (0.2s)
+TSLA: trades=569 netPF=1.029 grossPF=1.120 unfilled=0 dd=43.24% (0.2s)
+AMZN: trades=613 netPF=1.076 grossPF=1.255 unfilled=0 dd=41.79% (0.2s)
+META: trades=644 netPF=1.263 grossPF=1.448 unfilled=0 dd=29.05% (0.2s)
+GOOG: trades=604 netPF=1.098 grossPF=1.281 unfilled=0 dd=29.69% (0.2s)
+report -> truth_report/wave6b/liq-st-H4/index.html
+=== liq-st-D ===
+AAPL: trades=737 netPF=1.085 grossPF=1.298 unfilled=0 dd=40.48% (0.3s)
+MSFT: trades=779 netPF=1.332 grossPF=1.627 unfilled=0 dd=28.31% (0.2s)
+NVDA: trades=646 netPF=1.301 grossPF=1.426 unfilled=0 dd=28.67% (0.1s)
+TSLA: trades=698 netPF=1.035 grossPF=1.124 unfilled=0 dd=43.24% (0.2s)
+AMZN: trades=721 netPF=1.158 grossPF=1.336 unfilled=0 dd=49.41% (0.2s)
+META: trades=760 netPF=1.211 grossPF=1.385 unfilled=0 dd=29.99% (0.2s)
+GOOG: trades=712 netPF=1.207 grossPF=1.401 unfilled=0 dd=25.44% (0.2s)
+report -> truth_report/wave6b/liq-st-D/index.html
+=== liq-fx-D ===
+GBPJPY: trades=835 netPF=0.935 grossPF=1.041 unfilled=0 dd=62.95% (0.2s)
+USDJPY: trades=746 netPF=0.889 grossPF=0.972 unfilled=0 dd=64.87% (0.1s)
+EURUSD: trades=824 netPF=0.876 grossPF=0.982 unfilled=0 dd=74.47% (0.1s)
+GBPUSD: trades=833 netPF=0.927 grossPF=1.036 unfilled=0 dd=56.01% (0.1s)
+XAUUSD: trades=771 netPF=1.008 grossPF=1.092 unfilled=0 dd=42.42% (0.1s)
+XAGUSD: trades=804 netPF=0.857 grossPF=1.019 unfilled=0 dd=73.28% (0.1s)
+report -> truth_report/wave6b/liq-fx-D/index.html
+=== liq-fx-W ===
+GBPJPY: trades=597 netPF=1.120 grossPF=1.245 unfilled=0 dd=37.18% (0.2s)
+USDJPY: trades=540 netPF=0.805 grossPF=0.883 unfilled=0 dd=63.86% (0.1s)
+EURUSD: trades=597 netPF=1.050 grossPF=1.173 unfilled=0 dd=46.96% (0.1s)
+GBPUSD: trades=594 netPF=0.934 grossPF=1.043 unfilled=0 dd=54.89% (0.1s)
+XAUUSD: trades=552 netPF=0.766 grossPF=0.831 unfilled=0 dd=67.57% (0.1s)
+XAGUSD: trades=566 netPF=0.746 grossPF=0.885 unfilled=0 dd=71.21% (0.1s)
+report -> truth_report/wave6b/liq-fx-W/index.html
+=== ob-fx-D ===
+GBPJPY: trades=53 netPF=0.738 grossPF=0.822 unfilled=0 dd=13.72% (0.8s)
+USDJPY: trades=47 netPF=1.427 grossPF=1.567 unfilled=0 dd=10.66% (0.7s)
+EURUSD: trades=85 netPF=0.917 grossPF=1.021 unfilled=0 dd=16.33% (0.8s)
+GBPUSD: trades=92 netPF=0.884 grossPF=0.996 unfilled=0 dd=24.05% (0.7s)
+XAUUSD: trades=58 netPF=1.551 grossPF=1.672 unfilled=0 dd=7.89% (0.6s)
+XAGUSD: trades=53 netPF=0.289 grossPF=0.358 unfilled=0 dd=27.44% (0.6s)
+report -> truth_report/wave6b/ob-fx-D/index.html
+=== ob-fx-W ===
+GBPJPY: trades=53 netPF=0.902 grossPF=0.997 unfilled=0 dd=13.09% (0.8s)
+USDJPY: trades=52 netPF=1.395 grossPF=1.529 unfilled=0 dd=8.73% (0.7s)
+EURUSD: trades=98 netPF=1.302 grossPF=1.453 unfilled=0 dd=18.38% (0.7s)
+GBPUSD: trades=91 netPF=0.761 grossPF=0.861 unfilled=0 dd=22.76% (0.7s)
+XAUUSD: trades=66 netPF=1.809 grossPF=1.947 unfilled=0 dd=10.70% (0.7s)
+XAGUSD: trades=54 netPF=0.397 grossPF=0.479 unfilled=0 dd=24.25% (0.8s)
+report -> truth_report/wave6b/ob-fx-W/index.html
+=== ob-st-D ===
+AAPL: trades=36 netPF=1.145 grossPF=1.225 unfilled=0 dd=14.46% (0.3s)
+MSFT: trades=32 netPF=1.090 grossPF=1.203 unfilled=0 dd=6.11% (0.2s)
+NVDA: trades=46 netPF=3.328 grossPF=3.472 unfilled=0 dd=9.39% (0.2s)
+TSLA: trades=33 netPF=0.518 grossPF=0.542 unfilled=0 dd=12.13% (0.2s)
+AMZN: trades=36 netPF=1.756 grossPF=1.906 unfilled=0 dd=5.29% (0.2s)
+META: trades=46 netPF=1.618 grossPF=1.720 unfilled=0 dd=12.38% (0.2s)
+GOOG: trades=43 netPF=1.145 grossPF=1.214 unfilled=0 dd=10.83% (0.2s)
+report -> truth_report/wave6b/ob-st-D/index.html
+=== ob-st-W ===
+AAPL: trades=36 netPF=1.179 grossPF=1.269 unfilled=0 dd=15.72% (0.3s)
+MSFT: trades=28 netPF=1.151 grossPF=1.257 unfilled=0 dd=7.46% (0.2s)
+NVDA: trades=35 netPF=2.098 grossPF=2.183 unfilled=0 dd=6.91% (0.2s)
+TSLA: trades=42 netPF=0.836 grossPF=0.877 unfilled=0 dd=7.86% (0.2s)
+AMZN: trades=35 netPF=0.884 grossPF=0.955 unfilled=0 dd=10.25% (0.2s)
+META: trades=42 netPF=0.989 grossPF=1.052 unfilled=0 dd=12.73% (0.2s)
+GOOG: trades=34 netPF=1.227 grossPF=1.297 unfilled=0 dd=11.01% (0.2s)
+report -> truth_report/wave6b/ob-st-W/index.html
+=== ema-fx-D ===
+GBPJPY: trades=35 netPF=0.808 grossPF=0.889 unfilled=0 dd=13.98% (0.4s)
+USDJPY: trades=31 netPF=0.752 grossPF=0.813 unfilled=0 dd=11.26% (0.4s)
+EURUSD: trades=18 netPF=1.042 grossPF=1.154 unfilled=0 dd=6.79% (0.4s)
+GBPUSD: trades=30 netPF=1.164 grossPF=1.284 unfilled=0 dd=7.33% (0.3s)
+XAUUSD: trades=28 netPF=0.930 grossPF=1.000 unfilled=0 dd=9.19% (0.3s)
+XAGUSD: trades=35 netPF=0.903 grossPF=1.083 unfilled=0 dd=8.84% (0.3s)
+report -> truth_report/wave6b/ema-fx-D/index.html
+=== ema-fx-W ===
+GBPJPY: trades=219 netPF=0.993 grossPF=1.088 unfilled=0 dd=22.33% (0.4s)
+USDJPY: trades=207 netPF=0.793 grossPF=0.857 unfilled=0 dd=45.01% (0.4s)
+EURUSD: trades=210 netPF=1.202 grossPF=1.320 unfilled=0 dd=24.47% (0.4s)
+GBPUSD: trades=213 netPF=0.981 grossPF=1.078 unfilled=0 dd=35.67% (0.4s)
+XAUUSD: trades=204 netPF=0.806 grossPF=0.860 unfilled=0 dd=34.42% (0.3s)
+XAGUSD: trades=195 netPF=0.730 grossPF=0.849 unfilled=0 dd=42.28% (0.3s)
+report -> truth_report/wave6b/ema-fx-W/index.html
+=== don-fx-base ===
+GBPJPY: trades=559 netPF=1.026 grossPF=1.124 unfilled=0 dd=41.15% (0.2s)
+USDJPY: trades=557 netPF=0.980 grossPF=1.058 unfilled=0 dd=40.15% (0.1s)
+EURUSD: trades=567 netPF=0.872 grossPF=0.963 unfilled=0 dd=54.24% (0.1s)
+GBPUSD: trades=593 netPF=0.806 grossPF=0.890 unfilled=0 dd=67.47% (0.1s)
+XAUUSD: trades=504 netPF=0.868 grossPF=0.931 unfilled=0 dd=49.78% (0.1s)
+XAGUSD: trades=553 netPF=0.825 grossPF=0.966 unfilled=0 dd=64.54% (0.1s)
+report -> truth_report/wave6b/don-fx-base/index.html
+=== don-fx-D ===
+GBPJPY: trades=34 netPF=1.154 grossPF=1.250 unfilled=0 dd=8.42% (0.2s)
+USDJPY: trades=35 netPF=0.969 grossPF=1.038 unfilled=0 dd=5.67% (0.1s)
+EURUSD: trades=52 netPF=0.738 grossPF=0.805 unfilled=0 dd=11.40% (0.1s)
+GBPUSD: trades=41 netPF=0.765 grossPF=0.844 unfilled=0 dd=10.96% (0.1s)
+XAUUSD: trades=25 netPF=0.630 grossPF=0.675 unfilled=0 dd=12.79% (0.1s)
+XAGUSD: trades=37 netPF=0.600 grossPF=0.700 unfilled=0 dd=15.68% (0.1s)
+report -> truth_report/wave6b/don-fx-D/index.html
+=== don-fx-W ===
+GBPJPY: trades=113 netPF=0.882 grossPF=0.966 unfilled=0 dd=23.63% (0.2s)
+USDJPY: trades=104 netPF=1.178 grossPF=1.274 unfilled=0 dd=14.72% (0.2s)
+EURUSD: trades=99 netPF=0.776 grossPF=0.857 unfilled=0 dd=20.91% (0.1s)
+GBPUSD: trades=115 netPF=0.608 grossPF=0.670 unfilled=0 dd=33.74% (0.1s)
+XAUUSD: trades=105 netPF=0.962 grossPF=1.032 unfilled=0 dd=13.20% (0.1s)
+XAGUSD: trades=110 netPF=0.638 grossPF=0.750 unfilled=0 dd=31.20% (0.1s)
+report -> truth_report/wave6b/don-fx-W/index.html
+=== don-st-base ===
+AAPL: trades=177 netPF=1.234 grossPF=1.329 unfilled=0 dd=15.74% (0.1s)
+MSFT: trades=180 netPF=1.226 grossPF=1.320 unfilled=0 dd=10.02% (0.1s)
+NVDA: trades=179 netPF=1.030 grossPF=1.072 unfilled=0 dd=16.42% (0.0s)
+TSLA: trades=167 netPF=1.144 grossPF=1.184 unfilled=0 dd=16.86% (0.1s)
+AMZN: trades=195 netPF=0.984 grossPF=1.042 unfilled=0 dd=18.90% (0.1s)
+META: trades=163 netPF=1.107 grossPF=1.164 unfilled=0 dd=14.60% (0.0s)
+GOOG: trades=175 netPF=1.037 grossPF=1.102 unfilled=0 dd=23.09% (0.0s)
+report -> truth_report/wave6b/don-st-base/index.html
+=== don-st-D ===
+AAPL: trades=0 netPF=n/a grossPF=n/a unfilled=0 dd=0.00% (0.1s)
+MSFT: trades=0 netPF=n/a grossPF=n/a unfilled=0 dd=0.00% (0.1s)
+NVDA: trades=0 netPF=n/a grossPF=n/a unfilled=0 dd=0.00% (0.0s)
+TSLA: trades=0 netPF=n/a grossPF=n/a unfilled=0 dd=0.00% (0.0s)
+AMZN: trades=0 netPF=n/a grossPF=n/a unfilled=0 dd=0.00% (0.0s)
+META: trades=0 netPF=n/a grossPF=n/a unfilled=0 dd=0.00% (0.0s)
+GOOG: trades=0 netPF=n/a grossPF=n/a unfilled=0 dd=0.00% (0.0s)
+report -> truth_report/wave6b/don-st-D/index.html
+=== don-st-W ===
+AAPL: trades=28 netPF=0.334 grossPF=0.360 unfilled=0 dd=16.43% (0.1s)
+MSFT: trades=21 netPF=0.868 grossPF=0.938 unfilled=0 dd=6.58% (0.0s)
+NVDA: trades=35 netPF=1.161 grossPF=1.200 unfilled=0 dd=5.13% (0.0s)
+TSLA: trades=37 netPF=1.224 grossPF=1.269 unfilled=0 dd=7.98% (0.0s)
+AMZN: trades=34 netPF=1.361 grossPF=1.435 unfilled=0 dd=4.33% (0.1s)
+META: trades=17 netPF=0.610 grossPF=0.643 unfilled=0 dd=8.44% (0.0s)
+GOOG: trades=33 netPF=1.608 grossPF=1.714 unfilled=0 dd=7.62% (0.0s)
+report -> truth_report/wave6b/don-st-W/index.html

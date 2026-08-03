@@ -1,0 +1,6 @@
+BTCUSDT: trades=50467 netPF=0.079 grossPF=0.794 unfilled=2227 dd=100.00% (354.9s)
+ETHUSDT: trades=50343 netPF=0.134 grossPF=0.812 unfilled=2406 dd=100.00% (369.6s)
+SOLUSDT: trades=42788 netPF=0.221 grossPF=0.825 unfilled=1951 dd=100.00% (351.5s)
+WIFUSDT: trades=7615 netPF=0.259 grossPF=0.877 unfilled=502 dd=100.00% (65.5s)
+JUPUSDT: trades=10198 netPF=0.183 grossPF=0.854 unfilled=740 dd=100.00% (81.1s)
+report -> truth_report/long_crypto/index.html

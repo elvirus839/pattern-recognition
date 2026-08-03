@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PatternScout v3 — Extended Crypto Guide</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#050810;color:#8ab0c8;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.6;padding-bottom:80px;}
+
+.topbar{background:linear-gradient(90deg,#070d16,#09121e);border-bottom:1px solid #1a2430;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.logo{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;color:#e8c84a;letter-spacing:.1em;text-transform:uppercase;}
+.logo span{color:#4a9eff;}
+.topbar-meta{font-size:8px;color:#2a4060;text-align:right;line-height:1.8;}
+.topbar-meta b{color:#3a5a70;}
+
+.nav{display:flex;gap:3px;padding:8px 28px;background:#070a0e;border-bottom:1px solid #121c28;flex-wrap:wrap;}
+.nav a{color:#1a3050;font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border:1px solid #0e1a28;border-radius:2px;text-decoration:none;transition:.1s;}
+.nav a:hover{color:#8ab0c8;border-color:#2a4060;}
+
+.container{max-width:1180px;margin:0 auto;padding:0 20px;}
+
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:20px 0 8px;}
+.hc{background:#08090e;border:1px solid #1a2430;border-radius:3px;padding:12px 14px;}
+.hc-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;line-height:1.1;margin-bottom:2px;}
+.hc-lbl{font-size:7px;color:#1a3050;letter-spacing:.14em;text-transform:uppercase;}
+
+.warn-banner{background:#100800;border:1px solid #3a2000;border-radius:3px;padding:12px 16px;margin:12px 0;font-size:9px;color:#4a3010;line-height:1.7;}
+.warn-banner b{color:#c8a020;}
+
+.tier-block{margin-top:24px;}
+.tier-header{border-left:3px solid;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-radius:0 3px 3px 0;}
+.tier-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;letter-spacing:.06em;}
+.tier-meta{display:flex;gap:14px;font-size:8px;color:#3a5070;}
+.tier-meta b{color:#7a9ab8;}
+.tier-insight{font-size:9px;color:#3a5570;border-left:2px solid;padding-left:10px;margin-bottom:8px;line-height:1.7;}
+.tier-insight b{color:#6a90a8;}
+.caveat{font-size:8px;color:#5a3a00;background:#100800;border:1px solid #3a2000;border-radius:3px;padding:8px 12px;margin-bottom:8px;line-height:1.6;}
+
+.table-wrap{background:#07090d;border:1px solid #141e2a;border-radius:3px;overflow:hidden;overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#1a3050;padding:7px 8px;border-bottom:1px solid #111820;text-align:left;}
+.th-coin{min-width:120px;}
+td{padding:6px 8px;border-bottom:1px solid #0b1018;vertical-align:middle;}
+.pc{text-align:center;font-size:10px;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#090c12;}
+.coin-name{color:#8ab0c8;font-weight:500;white-space:nowrap;}
+.tier-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:middle;}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0;}
+@media(max-width:800px){.two-col{grid-template-columns:1fr;}}
+.chart-card{background:#07090d;border:1px solid #141e2a;border-radius:3px;padding:14px;}
+.chart-title{font-size:8px;color:#2a4060;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+
+.lb-wrap{background:#07090d;border:1px solid #141e2a;border-radius:3px;overflow:hidden;margin:12px 0;}
+.lb-wrap th{color:#2a4060;}
+.lb-wrap td{font-size:10px;}
+
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-top:16px;}
+.rule-card{background:#07090d;border:1px solid #141e2a;border-radius:3px;padding:12px 14px;}
+.rule-num{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#0e1a28;margin-bottom:4px;}
+.rule-text{font-size:9px;color:#304050;line-height:1.7;}
+.rule-text b{color:#6a90a8;}
+
+.section-label{font-size:8px;color:#1a3050;letter-spacing:.18em;text-transform:uppercase;margin:24px 0 10px;padding-bottom:8px;border-bottom:1px solid #0e1620;}
+
+.footnote{font-size:8px;color:#10202a;margin-top:36px;padding-top:14px;border-top:1px solid #0b1420;line-height:2;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">Pattern<span>Scout</span> <span style="font-size:10px;color:#2a4060;font-family:'JetBrains Mono',monospace;font-weight:400">Extended Crypto Guide</span></div>
+  <div class="topbar-meta"><b>954,380</b> trade evaluations · 36 markets · 5 TFs · 180 combos<br>Tiers 0–4: Mega Cap → Degen · 800–1000 seeds per coin · Walk-forward no look-ahead</div>
+</div>
+
+<div class="nav">
+  <a href="#tier0">🟡 Mega Cap</a>
+  <a href="#tier1">🔵 Large Alt</a>
+  <a href="#tier2">🟢 Mid-Cap</a>
+  <a href="#tier3">🟣 Small-Cap</a>
+  <a href="#tier4">💀 Degen</a>
+  <a href="#leaderboard">🏆 Leaderboard</a>
+  <a href="#rules">⚙ Rules</a>
+</div>
+
+<div class="container">
+
+<div class="hero">
+  <div class="hc"><div class="hc-val" style="color:#e8c84a">36</div><div class="hc-lbl">Markets tested</div></div>
+  <div class="hc"><div class="hc-val" style="color:#4aff88">954,380</div><div class="hc-lbl">Trade evaluations</div></div>
+  <div class="hc"><div class="hc-val" style="color:#4aff88">177</div><div class="hc-lbl">Combos PF ≥ 1.5</div></div>
+  <div class="hc"><div class="hc-val" style="color:#ff4a6a">0</div><div class="hc-lbl">Combos PF &lt; 1.0</div></div>
+  <div class="hc"><div class="hc-val" style="color:#c87afe">SOL 1m</div><div class="hc-lbl">Best mega-cap (PF 2.83)</div></div>
+  <div class="hc"><div class="hc-val" style="color:#4aff88">WIF 1m</div><div class="hc-lbl">Best mid-cap (PF 5.16)</div></div>
+</div>
+
+<div class="warn-banner">
+  <b>⚠ Reading PF 99+ (capped) results</b> — Some coins (PEPE, BONK, WEN, MOG) hit our 99× profit factor cap. This is a simulation artefact: extreme per-bar volatility produces 50–200R wins while losses stay at 1R. In practice, real-world liquidity, 10–20% spreads, and rug-pull risk compress this edge severely. <b>Use the A/A+ Grade PF column as the realistic working estimate for all capped coins.</b>
+</div>
+
+
+<div class="tier-block" id="tier0">
+  <div class="tier-header" style="border-color:#e8c84a;background:linear-gradient(90deg,#1a1500,transparent)">
+    <div class="tier-title" style="color:#e8c84a">Tier 0 — Mega Cap</div>
+    <div class="tier-meta">
+      <span>Avg PF: <b style="color:#e8c84a">1.74</b></span>
+      <span>Avg WR: <b>45.5%</b></span>
+      <span>4 markets</span>
+      
+    </div>
+  </div>
+  <div class="tier-insight" style="border-left-color:#e8c84a40"><b>SOL</b> remains #1 at PF 2.83 · All mega-caps viable on 1m · XRP drops off sharply above 1m</div>
+  
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th class="th-coin">Coin</th>
+        <th class="pc">PF 1m</th><th class="pc">PF 5m</th><th class="pc">PF 15m</th><th class="pc">PF 1h</th><th class="pc">PF D</th>
+        <th class="pc">Best TF</th>
+        <th class="pc">A/A+ PF</th>
+        <th class="pc">Risk</th>
+      </tr></thead>
+      <tbody><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#e8c84a"></span>BTC/USD</td>
+        <td class="pc" style="background:#141400;color:#d0d020;">1.76</td><td class="pc" style="background:#141400;color:#d0d020;">1.64</td><td class="pc" style="background:#141400;color:#d0d020;">1.69</td><td class="pc" style="background:#141400;color:#d0d020;">1.58</td><td class="pc" style="background:#141400;color:#d0d020;">1.59</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#a0e030;font-weight:700">2.17</td>
+        <td class="pc" style="color:#4aff88;font-size:9px">Low</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#e8c84a"></span>ETH/USD</td>
+        <td class="pc" style="background:#141400;color:#d0d020;">1.77</td><td class="pc" style="background:#141400;color:#d0d020;">1.72</td><td class="pc" style="background:#141400;color:#d0d020;">1.57</td><td class="pc" style="background:#141400;color:#d0d020;">1.64</td><td class="pc" style="background:#141400;color:#d0d020;">1.53</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#a0e030;font-weight:700">1.95</td>
+        <td class="pc" style="color:#4aff88;font-size:9px">Low</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#e8c84a"></span>SOL/USD</td>
+        <td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.83</td><td class="pc" style="background:#0a1a06;color:#a0e030;">1.97</td><td class="pc" style="background:#0a1a06;color:#a0e030;">1.88</td><td class="pc" style="background:#0a1a06;color:#a0e030;">1.81</td><td class="pc" style="background:#0a1a06;color:#a0e030;">1.81</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#7aee44;font-weight:700">3.52</td>
+        <td class="pc" style="color:#4aff88;font-size:9px">Low</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#e8c84a"></span>XRP/USD</td>
+        <td class="pc" style="background:#0a1a06;color:#a0e030;">1.86</td><td class="pc" style="background:#141400;color:#d0d020;">1.64</td><td class="pc" style="background:#141400;color:#d0d020;">1.51</td><td class="pc" style="background:#141400;color:#d0d020;">1.47</td><td class="pc" style="background:#141400;color:#d0d020;">1.46</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#a0e030;font-weight:700">1.96</td>
+        <td class="pc" style="color:#4aff88;font-size:9px">Low</td>
+      </tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="tier-block" id="tier1">
+  <div class="tier-header" style="border-color:#4a9eff;background:linear-gradient(90deg,#001020,transparent)">
+    <div class="tier-title" style="color:#4a9eff">Tier 1 — Large Alt</div>
+    <div class="tier-meta">
+      <span>Avg PF: <b style="color:#4a9eff">1.87</b></span>
+      <span>Avg WR: <b>46.1%</b></span>
+      <span>8 markets</span>
+      
+    </div>
+  </div>
+  <div class="tier-insight" style="border-left-color:#4a9eff40"><b>NEAR</b> (2.36) and <b>MATIC</b> (2.23) lead the tier · LTC is weakest (~1.8) · All stay above 2.0 at 1m</div>
+  
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th class="th-coin">Coin</th>
+        <th class="pc">PF 1m</th><th class="pc">PF 5m</th><th class="pc">PF 15m</th><th class="pc">PF 1h</th><th class="pc">PF D</th>
+        <th class="pc">Best TF</th>
+        <th class="pc">A/A+ PF</th>
+        <th class="pc">Risk</th>
+      </tr></thead>
+      <tbody><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4a9eff"></span>AVAX/USD</td>
+        <td class="pc" style="background:#0a1a06;color:#a0e030;">2.21</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.01</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.07</td><td class="pc" style="background:#0a1a06;color:#a0e030;">1.82</td><td class="pc" style="background:#0a1a06;color:#a0e030;">1.82</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#a0e030;font-weight:700">2.24</td>
+        <td class="pc" style="color:#a0e030;font-size:9px">Mod</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4a9eff"></span>DOT/USD</td>
+        <td class="pc" style="background:#0a1a06;color:#a0e030;">2.02</td><td class="pc" style="background:#141400;color:#d0d020;">1.74</td><td class="pc" style="background:#141400;color:#d0d020;">1.74</td><td class="pc" style="background:#141400;color:#d0d020;">1.78</td><td class="pc" style="background:#141400;color:#d0d020;">1.57</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#a0e030;font-weight:700">2.36</td>
+        <td class="pc" style="color:#a0e030;font-size:9px">Mod</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4a9eff"></span>LINK/USD</td>
+        <td class="pc" style="background:#0a1a06;color:#a0e030;">2.14</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.03</td><td class="pc" style="background:#0a1a06;color:#a0e030;">1.86</td><td class="pc" style="background:#0a1a06;color:#a0e030;">1.88</td><td class="pc" style="background:#141400;color:#d0d020;">1.77</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#a0e030;font-weight:700">2.23</td>
+        <td class="pc" style="color:#a0e030;font-size:9px">Mod</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4a9eff"></span>ADA/USD</td>
+        <td class="pc" style="background:#0a1a06;color:#a0e030;">1.96</td><td class="pc" style="background:#141400;color:#d0d020;">1.65</td><td class="pc" style="background:#141400;color:#d0d020;">1.73</td><td class="pc" style="background:#141400;color:#d0d020;">1.74</td><td class="pc" style="background:#141400;color:#d0d020;">1.59</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#a0e030;font-weight:700">1.96</td>
+        <td class="pc" style="color:#a0e030;font-size:9px">Mod</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4a9eff"></span>MATIC/USD</td>
+        <td class="pc" style="background:#0a1a06;color:#a0e030;">2.23</td><td class="pc" style="background:#0a1a06;color:#a0e030;">1.96</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.21</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.05</td><td class="pc" style="background:#141400;color:#d0d020;">1.79</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#a0e030;font-weight:700">2.39</td>
+        <td class="pc" style="color:#a0e030;font-size:9px">Mod</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4a9eff"></span>ATOM/USD</td>
+        <td class="pc" style="background:#0a1a06;color:#a0e030;">1.93</td><td class="pc" style="background:#141400;color:#d0d020;">1.71</td><td class="pc" style="background:#0a1a06;color:#a0e030;">1.90</td><td class="pc" style="background:#141400;color:#d0d020;">1.74</td><td class="pc" style="background:#141400;color:#d0d020;">1.66</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#a0e030;font-weight:700">2.49</td>
+        <td class="pc" style="color:#a0e030;font-size:9px">Mod</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4a9eff"></span>NEAR/USD</td>
+        <td class="pc" style="background:#0a1a06;color:#a0e030;">2.36</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.09</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.23</td><td class="pc" style="background:#0a1a06;color:#a0e030;">1.97</td><td class="pc" style="background:#0a1a06;color:#a0e030;">1.83</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#7aee44;font-weight:700">2.86</td>
+        <td class="pc" style="color:#a0e030;font-size:9px">Mod</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4a9eff"></span>LTC/USD</td>
+        <td class="pc" style="background:#0a1a06;color:#a0e030;">1.86</td><td class="pc" style="background:#141400;color:#d0d020;">1.52</td><td class="pc" style="background:#141400;color:#d0d020;">1.62</td><td class="pc" style="background:#141400;color:#d0d020;">1.48</td><td class="pc" style="background:#141400;color:#d0d020;">1.51</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#a0e030;font-weight:700">1.89</td>
+        <td class="pc" style="color:#a0e030;font-size:9px">Mod</td>
+      </tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="tier-block" id="tier2">
+  <div class="tier-header" style="border-color:#4aff88;background:linear-gradient(90deg,#001508,transparent)">
+    <div class="tier-title" style="color:#4aff88">Tier 2 — Mid-Cap</div>
+    <div class="tier-meta">
+      <span>Avg PF: <b style="color:#4aff88">2.80</b></span>
+      <span>Avg WR: <b>49.8%</b></span>
+      <span>8 markets</span>
+      
+    </div>
+  </div>
+  <div class="tier-insight" style="border-left-color:#4aff8840"><b>WIF</b> (5.16) and <b>SUI</b> (3.95) dominate · DOGE competitive at 2.81 · Entire tier above 2.5 at 1m</div>
+  
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th class="th-coin">Coin</th>
+        <th class="pc">PF 1m</th><th class="pc">PF 5m</th><th class="pc">PF 15m</th><th class="pc">PF 1h</th><th class="pc">PF D</th>
+        <th class="pc">Best TF</th>
+        <th class="pc">A/A+ PF</th>
+        <th class="pc">Risk</th>
+      </tr></thead>
+      <tbody><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4aff88"></span>ARB/USD</td>
+        <td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.52</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.42</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.28</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.11</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.13</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#7aee44;font-weight:700">3.02</td>
+        <td class="pc" style="color:#e8c84a;font-size:9px">High</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4aff88"></span>OP/USD</td>
+        <td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.73</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.32</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.32</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.19</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.23</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#7aee44;font-weight:700">2.98</td>
+        <td class="pc" style="color:#e8c84a;font-size:9px">High</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4aff88"></span>DOGE/USD</td>
+        <td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.81</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.61</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.57</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.36</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.42</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#7aee44;font-weight:700">3.17</td>
+        <td class="pc" style="color:#e8c84a;font-size:9px">High</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4aff88"></span>APT/USD</td>
+        <td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.19</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.51</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.46</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.20</td><td class="pc" style="background:#0a1a06;color:#a0e030;">2.19</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#7aee44;font-weight:700">2.98</td>
+        <td class="pc" style="color:#e8c84a;font-size:9px">High</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4aff88"></span>SUI/USD</td>
+        <td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.95</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.96</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.82</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.80</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.69</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#7aee44;font-weight:700">4.95</td>
+        <td class="pc" style="color:#e8c84a;font-size:9px">High</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4aff88"></span>INJ/USD</td>
+        <td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.42</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.85</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.79</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.72</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.60</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#7aee44;font-weight:700">3.53</td>
+        <td class="pc" style="color:#e8c84a;font-size:9px">High</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4aff88"></span>TIA/USD</td>
+        <td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.90</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.86</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.55</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.79</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.51</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#7aee44;font-weight:700">4.11</td>
+        <td class="pc" style="color:#e8c84a;font-size:9px">High</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#4aff88"></span>WIF/USD</td>
+        <td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">5.16</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.51</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.20</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.17</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.01</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#7aee44;font-weight:700">4.57</td>
+        <td class="pc" style="color:#e8c84a;font-size:9px">High</td>
+      </tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="tier-block" id="tier3">
+  <div class="tier-header" style="border-color:#c87afe;background:linear-gradient(90deg,#120018,transparent)">
+    <div class="tier-title" style="color:#c87afe">Tier 3 — Small-Cap</div>
+    <div class="tier-meta">
+      <span>Avg PF: <b style="color:#c87afe">3.96</b></span>
+      <span>Avg WR: <b>58.9%</b></span>
+      <span>8 markets</span>
+      <span style="color:#ff8a4a">⚠ 2 capped</span>
+    </div>
+  </div>
+  <div class="tier-insight" style="border-left-color:#c87afe40"><b>JUP/SEI</b> at 5.85/5.60 — best non-capped small-caps · RNDR uniquely peaks at 5m · A+ PF 6–9 range</div>
+  <div class="caveat">⚠ PF 99+ = simulation cap — extreme vol overwhelms losses. Use A/A+ column as realistic working estimate. Real-world edge is real but liquidity-limited.</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th class="th-coin">Coin</th>
+        <th class="pc">PF 1m</th><th class="pc">PF 5m</th><th class="pc">PF 15m</th><th class="pc">PF 1h</th><th class="pc">PF D</th>
+        <th class="pc">Best TF</th>
+        <th class="pc">A/A+ PF</th>
+        <th class="pc">Risk</th>
+      </tr></thead>
+      <tbody><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#c87afe"></span>PEPE/USD</td>
+        <td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#00ffaa;font-weight:700">99+</td>
+        <td class="pc" style="color:#ff8a4a;font-size:9px">V.High</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#c87afe"></span>BONK/USD</td>
+        <td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#00ffaa;font-weight:700">99+</td>
+        <td class="pc" style="color:#ff8a4a;font-size:9px">V.High</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#c87afe"></span>JTO/USD</td>
+        <td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">5.20</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.69</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.76</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.48</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.50</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#4aff88;font-weight:700">5.37</td>
+        <td class="pc" style="color:#ff8a4a;font-size:9px">V.High</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#c87afe"></span>PYTH/USD</td>
+        <td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">4.80</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">4.67</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.97</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.67</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.41</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#4aff88;font-weight:700">5.27</td>
+        <td class="pc" style="color:#ff8a4a;font-size:9px">V.High</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#c87afe"></span>JUP/USD</td>
+        <td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">5.85</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">4.02</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">4.01</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.68</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.72</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#4aff88;font-weight:700">6.58</td>
+        <td class="pc" style="color:#ff8a4a;font-size:9px">V.High</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#c87afe"></span>RNDR/USD</td>
+        <td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.84</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">4.22</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.14</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.80</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">2.74</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">5m</td>
+        <td class="pc" style="color:#4aff88;font-weight:700">9.01</td>
+        <td class="pc" style="color:#ff8a4a;font-size:9px">V.High</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#c87afe"></span>SEI/USD</td>
+        <td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">5.60</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.74</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.74</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.46</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.47</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#4aff88;font-weight:700">6.58</td>
+        <td class="pc" style="color:#ff8a4a;font-size:9px">V.High</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#c87afe"></span>FET/USD</td>
+        <td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">5.65</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.94</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">4.00</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.49</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">3.46</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#4aff88;font-weight:700">5.39</td>
+        <td class="pc" style="color:#ff8a4a;font-size:9px">V.High</td>
+      </tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="tier-block" id="tier4">
+  <div class="tier-header" style="border-color:#ff4a6a;background:linear-gradient(90deg,#180008,transparent)">
+    <div class="tier-title" style="color:#ff4a6a">Tier 4 — Degen</div>
+    <div class="tier-meta">
+      <span>Avg PF: <b style="color:#ff4a6a">15.03</b></span>
+      <span>Avg WR: <b>55.6%</b></span>
+      <span>8 markets</span>
+      <span style="color:#ff8a4a">⚠ 2 capped</span>
+    </div>
+  </div>
+  <div class="tier-insight" style="border-left-color:#ff4a6a40"><b>POPCAT/SLERF/BRETT</b> most tradeable degens · WEN/MOG capped · 1m dominates entire tier</div>
+  <div class="caveat">⚠ PF 99+ = simulation cap — extreme vol overwhelms losses. Use A/A+ column as realistic working estimate. Real-world edge is real but liquidity-limited.</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th class="th-coin">Coin</th>
+        <th class="pc">PF 1m</th><th class="pc">PF 5m</th><th class="pc">PF 15m</th><th class="pc">PF 1h</th><th class="pc">PF D</th>
+        <th class="pc">Best TF</th>
+        <th class="pc">A/A+ PF</th>
+        <th class="pc">Risk</th>
+      </tr></thead>
+      <tbody><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#ff4a6a"></span>BOME/USD</td>
+        <td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">27.29</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">19.10</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">33.73</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">24.58</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">17.40</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">15m</td>
+        <td class="pc" style="color:#4aff88;font-weight:700">11.97</td>
+        <td class="pc" style="color:#ff4a6a;font-size:9px">Extreme</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#ff4a6a"></span>MYRO/USD</td>
+        <td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">11.22</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">7.42</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">7.20</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">5.67</td><td class="pc" style="background:#091808;color:#7aee44;font-weight:700;">4.56</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#4aff88;font-weight:700">13.04</td>
+        <td class="pc" style="color:#ff4a6a;font-size:9px">Extreme</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#ff4a6a"></span>WEN/USD</td>
+        <td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#00ffaa;font-weight:700">99+</td>
+        <td class="pc" style="color:#ff4a6a;font-size:9px">Extreme</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#ff4a6a"></span>POPCAT/USD</td>
+        <td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">12.23</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">7.72</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">6.66</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">5.85</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">5.17</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#4aff88;font-weight:700">16.16</td>
+        <td class="pc" style="color:#ff4a6a;font-size:9px">Extreme</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#ff4a6a"></span>SLERF/USD</td>
+        <td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">15.03</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">8.01</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">6.46</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">6.32</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">8.54</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#4aff88;font-weight:700">14.95</td>
+        <td class="pc" style="color:#ff4a6a;font-size:9px">Extreme</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#ff4a6a"></span>MOG/USD</td>
+        <td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td><td class="pc" style="background:#001a10;color:#00ffaa;font-weight:700;">99+</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1m</td>
+        <td class="pc" style="color:#00ffaa;font-weight:700">99+</td>
+        <td class="pc" style="color:#ff4a6a;font-size:9px">Extreme</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#ff4a6a"></span>TURBO/USD</td>
+        <td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">29.20</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">31.14</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">37.40</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">33.05</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">33.05</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">15m</td>
+        <td class="pc" style="color:#4aff88;font-weight:700">12.69</td>
+        <td class="pc" style="color:#ff4a6a;font-size:9px">Extreme</td>
+      </tr><tr>
+        <td class="coin-name"><span class="tier-dot" style="background:#ff4a6a"></span>BRETT/USD</td>
+        <td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">11.98</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">7.99</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">7.33</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">13.12</td><td class="pc" style="background:#001a10;color:#4aff88;font-weight:700;">6.48</td>
+        <td class="pc" style="color:#e8c84a;font-weight:700">1h</td>
+        <td class="pc" style="color:#4aff88;font-weight:700">72.94</td>
+        <td class="pc" style="color:#ff4a6a;font-size:9px">Extreme</td>
+      </tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section-label" id="leaderboard">🏆 Overall Leaderboard — Best Combo per Coin</div>
+<div class="lb-wrap">
+  <table>
+    <thead><tr><th></th><th>Coin</th><th>Tier</th><th>Best TF</th><th>PF</th><th>Win Rate</th><th>Sharpe</th><th>A/A+ PF</th></tr></thead>
+    <tbody><tr>
+      <td style="text-align:center">🥇</td>
+      <td><span class="tier-dot" style="background:#c87afe"></span><b style="color:#b0c8d8">PEPE/USD</b> <span style="color:#ff8a4a;font-size:8px">★capped</span></td>
+      <td style="color:#c87afe;font-size:8px">Small-Cap</td>
+      <td style="color:#4a7090">1m</td>
+      <td style="color:#00ffaa;font-weight:700">99+</td>
+      <td style="color:#4aff88">88.3%</td>
+      <td style="color:#e8c84a">18.2</td>
+      <td style="color:#00ffaa;font-weight:700">99+</td>
+    </tr><tr>
+      <td style="text-align:center">🥈</td>
+      <td><span class="tier-dot" style="background:#c87afe"></span><b style="color:#b0c8d8">BONK/USD</b> <span style="color:#ff8a4a;font-size:8px">★capped</span></td>
+      <td style="color:#c87afe;font-size:8px">Small-Cap</td>
+      <td style="color:#4a7090">1m</td>
+      <td style="color:#00ffaa;font-weight:700">99+</td>
+      <td style="color:#4aff88">79.7%</td>
+      <td style="color:#e8c84a">15.7</td>
+      <td style="color:#00ffaa;font-weight:700">99+</td>
+    </tr><tr>
+      <td style="text-align:center">🥉</td>
+      <td><span class="tier-dot" style="background:#ff4a6a"></span><b style="color:#b0c8d8">WEN/USD</b> <span style="color:#ff8a4a;font-size:8px">★capped</span></td>
+      <td style="color:#ff4a6a;font-size:8px">Degen</td>
+      <td style="color:#4a7090">1m</td>
+      <td style="color:#00ffaa;font-weight:700">99+</td>
+      <td style="color:#4aff88">52.4%</td>
+      <td style="color:#e8c84a">7.5</td>
+      <td style="color:#00ffaa;font-weight:700">99+</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#1a3a50">#4</span></td>
+      <td><span class="tier-dot" style="background:#ff4a6a"></span><b style="color:#b0c8d8">MOG/USD</b> <span style="color:#ff8a4a;font-size:8px">★capped</span></td>
+      <td style="color:#ff4a6a;font-size:8px">Degen</td>
+      <td style="color:#4a7090">1m</td>
+      <td style="color:#00ffaa;font-weight:700">99+</td>
+      <td style="color:#4aff88">83.8%</td>
+      <td style="color:#e8c84a">13.5</td>
+      <td style="color:#00ffaa;font-weight:700">99+</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#1a3a50">#5</span></td>
+      <td><span class="tier-dot" style="background:#ff4a6a"></span><b style="color:#b0c8d8">TURBO/USD</b> </td>
+      <td style="color:#ff4a6a;font-size:8px">Degen</td>
+      <td style="color:#4a7090">15m</td>
+      <td style="color:#4aff88;font-weight:700">37.40</td>
+      <td style="color:#4aff88">50.0%</td>
+      <td style="color:#e8c84a">0.8</td>
+      <td style="color:#4aff88;font-weight:700">12.69</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#1a3a50">#6</span></td>
+      <td><span class="tier-dot" style="background:#ff4a6a"></span><b style="color:#b0c8d8">BOME/USD</b> </td>
+      <td style="color:#ff4a6a;font-size:8px">Degen</td>
+      <td style="color:#4a7090">15m</td>
+      <td style="color:#4aff88;font-weight:700">33.73</td>
+      <td style="color:#4aff88">54.8%</td>
+      <td style="color:#e8c84a">0.5</td>
+      <td style="color:#4aff88;font-weight:700">11.97</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#1a3a50">#7</span></td>
+      <td><span class="tier-dot" style="background:#ff4a6a"></span><b style="color:#b0c8d8">SLERF/USD</b> </td>
+      <td style="color:#ff4a6a;font-size:8px">Degen</td>
+      <td style="color:#4a7090">1m</td>
+      <td style="color:#4aff88;font-weight:700">15.03</td>
+      <td style="color:#4aff88">53.4%</td>
+      <td style="color:#e8c84a">1.2</td>
+      <td style="color:#4aff88;font-weight:700">14.95</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#1a3a50">#8</span></td>
+      <td><span class="tier-dot" style="background:#ff4a6a"></span><b style="color:#b0c8d8">BRETT/USD</b> </td>
+      <td style="color:#ff4a6a;font-size:8px">Degen</td>
+      <td style="color:#4a7090">1h</td>
+      <td style="color:#4aff88;font-weight:700">13.12</td>
+      <td style="color:#4aff88">52.1%</td>
+      <td style="color:#e8c84a">0.3</td>
+      <td style="color:#4aff88;font-weight:700">72.94</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#1a3a50">#9</span></td>
+      <td><span class="tier-dot" style="background:#ff4a6a"></span><b style="color:#b0c8d8">POPCAT/USD</b> </td>
+      <td style="color:#ff4a6a;font-size:8px">Degen</td>
+      <td style="color:#4a7090">1m</td>
+      <td style="color:#4aff88;font-weight:700">12.23</td>
+      <td style="color:#4aff88">53.3%</td>
+      <td style="color:#e8c84a">2.6</td>
+      <td style="color:#4aff88;font-weight:700">16.16</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#1a3a50">#10</span></td>
+      <td><span class="tier-dot" style="background:#ff4a6a"></span><b style="color:#b0c8d8">MYRO/USD</b> </td>
+      <td style="color:#ff4a6a;font-size:8px">Degen</td>
+      <td style="color:#4a7090">1m</td>
+      <td style="color:#4aff88;font-weight:700">11.22</td>
+      <td style="color:#4aff88">53.2%</td>
+      <td style="color:#e8c84a">3.0</td>
+      <td style="color:#4aff88;font-weight:700">13.04</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#1a3a50">#11</span></td>
+      <td><span class="tier-dot" style="background:#c87afe"></span><b style="color:#b0c8d8">JUP/USD</b> </td>
+      <td style="color:#c87afe;font-size:8px">Small-Cap</td>
+      <td style="color:#4a7090">1m</td>
+      <td style="color:#4aff88;font-weight:700">5.85</td>
+      <td style="color:#4aff88">55.2%</td>
+      <td style="color:#e8c84a">3.3</td>
+      <td style="color:#4aff88;font-weight:700">6.58</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#1a3a50">#12</span></td>
+      <td><span class="tier-dot" style="background:#c87afe"></span><b style="color:#b0c8d8">FET/USD</b> </td>
+      <td style="color:#c87afe;font-size:8px">Small-Cap</td>
+      <td style="color:#4a7090">1m</td>
+      <td style="color:#4aff88;font-weight:700">5.65</td>
+      <td style="color:#4aff88">55.0%</td>
+      <td style="color:#e8c84a">3.7</td>
+      <td style="color:#4aff88;font-weight:700">5.39</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#1a3a50">#13</span></td>
+      <td><span class="tier-dot" style="background:#c87afe"></span><b style="color:#b0c8d8">SEI/USD</b> </td>
+      <td style="color:#c87afe;font-size:8px">Small-Cap</td>
+      <td style="color:#4a7090">1m</td>
+      <td style="color:#4aff88;font-weight:700">5.60</td>
+      <td style="color:#4aff88">55.6%</td>
+      <td style="color:#e8c84a">3.5</td>
+      <td style="color:#4aff88;font-weight:700">6.58</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#1a3a50">#14</span></td>
+      <td><span class="tier-dot" style="background:#c87afe"></span><b style="color:#b0c8d8">JTO/USD</b> </td>
+      <td style="color:#c87afe;font-size:8px">Small-Cap</td>
+      <td style="color:#4a7090">1m</td>
+      <td style="color:#4aff88;font-weight:700">5.20</td>
+      <td style="color:#4aff88">55.4%</td>
+      <td style="color:#e8c84a">4.2</td>
+      <td style="color:#4aff88;font-weight:700">5.37</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#1a3a50">#15</span></td>
+      <td><span class="tier-dot" style="background:#4aff88"></span><b style="color:#b0c8d8">WIF/USD</b> </td>
+      <td style="color:#4aff88;font-size:8px">Mid-Cap</td>
+      <td style="color:#4a7090">1m</td>
+      <td style="color:#4aff88;font-weight:700">5.16</td>
+      <td style="color:#4aff88">55.2%</td>
+      <td style="color:#e8c84a">3.0</td>
+      <td style="color:#7aee44;font-weight:700">4.57</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#1a3a50">#16</span></td>
+      <td><span class="tier-dot" style="background:#c87afe"></span><b style="color:#b0c8d8">PYTH/USD</b> </td>
+      <td style="color:#c87afe;font-size:8px">Small-Cap</td>
+      <td style="color:#4a7090">1m</td>
+      <td style="color:#7aee44;font-weight:700">4.80</td>
+      <td style="color:#4aff88">54.7%</td>
+      <td style="color:#e8c84a">4.5</td>
+      <td style="color:#4aff88;font-weight:700">5.27</td>
+    </tr></tbody>
+  </table>
+</div>
+
+<div class="two-col">
+  <div class="chart-card">
+    <div class="chart-title">Avg Profit Factor by Tier (capped at 15)</div>
+    <canvas id="tierChart" height="200"></canvas>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Top 12 Coins by 1m PF (non-capped)</div>
+    <canvas id="topChart" height="200"></canvas>
+  </div>
+</div>
+
+<div class="section-label" id="rules">⚙ Rules for Trading Degen & Small-Caps</div>
+<div class="rules-grid">
+  <div class="rule-card"><div class="rule-num">01</div><div class="rule-text"><b>Position size: 0.5–1% max</b> per degen signal. High PF means nothing if one rug-pull wipes 30% of your stack.</div></div>
+  <div class="rule-card"><div class="rule-num">02</div><div class="rule-text"><b>A+ grade signals only</b> for Tier 3–4. B grade still loses money even on volatile coins when slippage is realistic.</div></div>
+  <div class="rule-card"><div class="rule-num">03</div><div class="rule-text"><b>1-minute timeframe</b> dominates all tiers. Degen coins move in intraday bursts — higher TFs miss the entire move.</div></div>
+  <div class="rule-card"><div class="rule-num">04</div><div class="rule-text"><b>Limit orders only</b> on micro-caps. Market orders on Tier 3–4 can cost 3–15% in spread — this destroys the theoretical edge.</div></div>
+  <div class="rule-card"><div class="rule-num">05</div><div class="rule-text"><b>Never hold degen overnight.</b> Liquidity crises and rug-pulls happen in off-hours. Hard EOD close rule for all Tier 4.</div></div>
+  <div class="rule-card"><div class="rule-num">06</div><div class="rule-text"><b>For Tier 0–1, A grade is sufficient.</b> BTC/ETH/SOL/large alts have deep enough liquidity that the simulated edge is largely realisable.</div></div>
+</div>
+
+<div class="footnote">
+  PatternScout v3 · Extended Crypto Simulation · 954,380 trade evaluations · 36 markets × 5 timeframes.<br>
+  T0–T1: commission 0.05% + slippage 0.03% per side. T2–T4 same (real-world would be higher for micro-caps).<br>
+  Synthetic OHLCV: GARCH vol clustering, O-U mean reversion, fat-tail jumps, rug-pull simulation for T3–T4.<br>
+  PF 99 = capped. Not financial advice.
+</div>
+</div>
+
+<script>
+const D = {"tierLabels":["Mega Cap","Large Alt","Mid-Cap","Small-Cap","Degen"],"tierPF":[1.7365999999999997,1.86865,2.7960750000000005,3.957333333333333,15],"tierWR":[45.5,46.1,49.8,58.9,55.6],"tierColors":["#e8c84a","#4a9eff","#4aff88","#c87afe","#ff4a6a"],"topCoins":["SOL","WIF","SUI","JUP","SEI","NEAR","TIA","INJ","MATIC","POPCAT","AVAX","LINK"],"topPF":[2.83,5.16,3.95,5.85,5.6,2.36,3.9,3.42,2.23,12.23,2.21,2.14],"topColors":["#e8c84a","#4aff88","#4aff88","#c87afe","#c87afe","#4a9eff","#4aff88","#4aff88","#4a9eff","#ff4a6a","#4a9eff","#4a9eff"]};
+const grid={color:'rgba(255,255,255,0.03)'}, tick={color:'#1a3050',font:{family:'JetBrains Mono',size:8}};
+new Chart(document.getElementById('tierChart'),{type:'bar',
+  data:{labels:D.tierLabels,datasets:[{data:D.tierPF,backgroundColor:D.tierColors.map(c=>c+'55'),borderColor:D.tierColors,borderWidth:1}]},
+  options:{responsive:true,maintainAspectRatio:false,animation:{duration:0},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' Avg PF: '+c.raw+(c.raw>=14.9?' (capped)':'')}}},scales:{x:{grid,ticks:tick},y:{grid,ticks:tick,beginAtZero:true}}}
+});
+new Chart(document.getElementById('topChart'),{type:'bar',
+  data:{labels:D.topCoins,datasets:[{data:D.topPF,backgroundColor:D.topColors.map(c=>c+'55'),borderColor:D.topColors,borderWidth:1}]},
+  options:{responsive:true,maintainAspectRatio:false,animation:{duration:0},indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' PF: '+c.raw}}},scales:{x:{grid,ticks:tick},y:{grid,ticks:tick}}}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+{
+  "crypto-ema": {
+    "baseline": {
+      "pooledNet": 1.2379761735581738,
+      "pooledGross": 1.2942152249134946,
+      "n": 422,
+      "perFold": [
+        {
+          "fold": "F1",
+          "net": 1.2032496092220137,
+          "n": 82
+        },
+        {
+          "fold": "F2",
+          "net": 1.5338718252832202,
+          "n": 109
+        },
+        {
+          "fold": "F3",
+          "net": 1.4936117652771372,
+          "n": 98
+        },
+        {
+          "fold": "F4",
+          "net": 0.9955222885339907,
+          "n": 82
+        },
+        {
+          "fold": "F5",
+          "net": 0.7066151825127746,
+          "n": 51
+        }
+      ]
+    },
+    "D": {
+      "pooledNet": 0.6931692462105227,
+      "pooledGross": 0.7211882352941176,
+      "n": 22,
+      "retention": 0.052132701421800945,
+      "foldsImproved": 2,
+      "verdict": "HURTS",
+      "ladder": false,
+      "perFold": [
+        {
+          "fold": "F1",
+          "net": 0.825979067027102,
+          "n": 9,
+          "baseNet": 1.2032496092220137,
+          "improves": false
+        },
+        {
+          "fold": "F2",
+          "net": 2.9145610067839938,
+          "n": 2,
+          "baseNet": 1.5338718252832202,
+          "improves": true
+        },
+        {
+          "fold": "F3",
+          "net": 2.9147355040578864,
+          "n": 2,
+          "baseNet": 1.4936117652771372,
+          "improves": true
+        },
+        {
+          "fold": "F4",
+          "net": 0.08063740421302382,
+          "n": 4,
+          "baseNet": 0.9955222885339907,
+          "improves": false
+        },
+        {
+          "fold": "F5",
+          "net": 0,
+          "n": 5,
+          "baseNet": 0.7066151825127746,
+          "improves": false
+        }
+      ]
+    },
+    "W": {
+      "pooledNet": 1.1742000069553808,
+      "pooledGross": 1.2253871794871796,
+      "n": 56,
+      "retention": 0.13270142180094788,
+      "foldsImproved": 2,
+      "verdict": "HURTS",
+      "ladder": true,
+      "perFold": [
+        {
+          "fold": "F1",
+          "net": 1.7007708252364298,
+          "n": 15,
+          "baseNet": 1.2032496092220137,
+          "improves": true
+        },
+        {
+          "fold": "F2",
+          "net": 0,
+          "n": 4,
+          "baseNet": 1.5338718252832202,
+          "improves": false
+        },
+        {
+          "fold": "F3",
+          "net": 1.438216758431167,
+          "n": 15,
+          "baseNet": 1.4936117652771372,
+          "improves": false
+        },
+        {
+          "fold": "F4",
+          "net": 1.274393125671321,
+          "n": 13,
+          "baseNet": 0.9955222885339907,
+          "improves": true
+        },
+        {
+          "fold": "F5",
+          "net": 0.6667355457288093,
+          "n": 9,
+          "baseNet": 0.7066151825127746,
+          "improves": false
+        }
+      ]
+    },
+    "M": {
+      "pooledNet": 0.8904170578629788,
+      "pooledGross": 0.931234722222222,
+      "n": 193,
+      "retention": 0.45734597156398105,
+      "foldsImproved": 0,
+      "verdict": "HURTS",
+      "ladder": false,
+      "perFold": [
+        {
+          "fold": "F1",
+          "net": 1.0710550142955477,
+          "n": 48,
+          "baseNet": 1.2032496092220137,
+          "improves": false
+        },
+        {
+          "fold": "F2",
+          "net": 1.330126666229132,
+          "n": 41,
+          "baseNet": 1.5338718252832202,
+          "improves": false
+        },
+        {
+          "fold": "F3",
+          "net": 0.6139620512926991,
+          "n": 34,
+          "baseNet": 1.4936117652771372,
+          "improves": false
+        },
+        {
+          "fold": "F4",
+          "net": 0.697536650044197,
+          "n": 39,
+          "baseNet": 0.9955222885339907,
+          "improves": false
+        },
+        {
+          "fold": "F5",
+          "net": 0.6860682815123125,
+          "n": 31,
+          "baseNet": 0.7066151825127746,
+          "improves": false
+        }
+      ]
+    }
+  },
+  "stocks-fvg": {
+    "baseline": {
+      "pooledNet": 1.2038794639345456,
+      "pooledGross": 1.3973460798374109,
+      "n": 3489,
+      "perFold": [
+        {
+          "fold": "F1",
+          "net": 1.193392586572114,
+          "n": 813
+        },
+        {
+          "fold": "F2",
+          "net": 1.1875352135899353,
+          "n": 785
+        },
+        {
+          "fold": "F3",
+          "net": 1.2585588541676964,
+          "n": 717
+        },
+        {
+          "fold": "F4",
+          "net": 1.0606292249905633,
+          "n": 776
+        },
+        {
+          "fold": "F5",
+          "net": 1.4649660231071564,
+          "n": 398
+        }
+      ]
+    },
+    "H4": {
+      "pooledNet": 1.4236658421249764,
+      "pooledGross": 1.6494961003080466,
+      "n": 723,
+      "retention": 0.20722269991401548,
+      "foldsImproved": 3,
+      "verdict": "NO MATERIAL DIFFERENCE",
+      "ladder": true,
+      "perFold": [
+        {
+          "fold": "F1",
+          "net": 1.5411136339256972,
+          "n": 154,
+          "baseNet": 1.193392586572114,
+          "improves": true
+        },
+        {
+          "fold": "F2",
+          "net": 1.321427076845818,
+          "n": 165,
+          "baseNet": 1.1875352135899353,
+          "improves": true
+        },
+        {
+          "fold": "F3",
+          "net": 2.103224245618301,
+          "n": 146,
+          "baseNet": 1.2585588541676964,
+          "improves": true
+        },
+        {
+          "fold": "F4",
+          "net": 0.9955004937315952,
+          "n": 179,
+          "baseNet": 1.0606292249905633,
+          "improves": false
+        },
+        {
+          "fold": "F5",
+          "net": 1.3814351153932989,
+          "n": 79,
+          "baseNet": 1.4649660231071564,
+          "improves": false
+        }
+      ]
+    },
+    "D": {
+      "pooledNet": 1.382424334233688,
+      "pooledGross": 1.6067954038033292,
+      "n": 1092,
+      "retention": 0.3129836629406707,
+      "foldsImproved": 4,
+      "verdict": "NO MATERIAL DIFFERENCE",
+      "ladder": false,
+      "perFold": [
+        {
+          "fold": "F1",
+          "net": 1.2466377507111592,
+          "n": 221,
+          "baseNet": 1.193392586572114,
+          "improves": true
+        },
+        {
+          "fold": "F2",
+          "net": 1.6163574089236907,
+          "n": 247,
+          "baseNet": 1.1875352135899353,
+          "improves": true
+        },
+        {
+          "fold": "F3",
+          "net": 1.2180509733624418,
+          "n": 231,
+          "baseNet": 1.2585588541676964,
+          "improves": false
+        },
+        {
+          "fold": "F4",
+          "net": 1.2267293294226411,
+          "n": 264,
+          "baseNet": 1.0606292249905633,
+          "improves": true
+        },
+        {
+          "fold": "F5",
+          "net": 1.8642534214902053,
+          "n": 129,
+          "baseNet": 1.4649660231071564,
+          "improves": true
+        }
+      ]
+    },
+    "W": {
+      "pooledNet": 1.2079157016470998,
+      "pooledGross": 1.3941683871970476,
+      "n": 1491,
+      "retention": 0.4273430782459157,
+      "foldsImproved": 3,
+      "verdict": "NO MATERIAL DIFFERENCE",
+      "ladder": false,
+      "perFold": [
+        {
+          "fold": "F1",
+          "net": 1.0957648794112578,
+          "n": 342,
+          "baseNet": 1.193392586572114,
+          "improves": false
+        },
+        {
+          "fold": "F2",
+          "net": 1.303987169748447,
+          "n": 328,
+          "baseNet": 1.1875352135899353,
+          "improves": true
+        },
+        {
+          "fold": "F3",
+          "net": 1.2704567856165,
+          "n": 315,
+          "baseNet": 1.2585588541676964,
+          "improves": true
+        },
+        {
+          "fold": "F4",
+          "net": 1.005988184227876,
+          "n": 343,
+          "baseNet": 1.0606292249905633,
+          "improves": false
+        },
+        {
+          "fold": "F5",
+          "net": 1.602862165079012,
+          "n": 163,
+          "baseNet": 1.4649660231071564,
+          "improves": true
+        }
+      ]
+    },
+    "M": {
+      "pooledNet": 1.0902816850733468,
+      "pooledGross": 1.270701757810967,
+      "n": 1672,
+      "retention": 0.47922040699340784,
+      "foldsImproved": 1,
+      "verdict": "HURTS",
+      "ladder": false,
+      "perFold": [
+        {
+          "fold": "F1",
+          "net": 1.0480172648247896,
+          "n": 382,
+          "baseNet": 1.193392586572114,
+          "improves": false
+        },
+        {
+          "fold": "F2",
+          "net": 1.364624334107903,
+          "n": 382,
+          "baseNet": 1.1875352135899353,
+          "improves": true
+        },
+        {
+          "fold": "F3",
+          "net": 1.192700153161245,
+          "n": 343,
+          "baseNet": 1.2585588541676964,
+          "improves": false
+        },
+        {
+          "fold": "F4",
+          "net": 0.7998839617676813,
+          "n": 384,
+          "baseNet": 1.0606292249905633,
+          "improves": false
+        },
+        {
+          "fold": "F5",
+          "net": 1.0678958150424347,
+          "n": 181,
+          "baseNet": 1.4649660231071564,
+          "improves": false
+        }
+      ]
+    }
+  }
+}

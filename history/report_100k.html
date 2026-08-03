@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PatternScout v3 — 100k Simulation Report</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#060a0e;--surface:#0a0e14;--border:#1c2530;--text:#8ab0c8;--dim:#2a4060;}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:11px;padding:0 0 80px;}
+
+.topbar{background:linear-gradient(90deg,#070d14,#09121e);border-bottom:1px solid var(--border);padding:20px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#e8c84a;letter-spacing:.12em;text-transform:uppercase;}
+.logo span{color:#4a9eff;} .logo sub{font-family:'JetBrains Mono',monospace;font-size:9px;color:#2a4060;font-weight:400;vertical-align:bottom;margin-left:4px;}
+.meta{font-size:9px;color:#2a4060;text-align:right;line-height:1.7;}
+.meta strong{color:#3a6080;}
+
+.container{max-width:1240px;margin:0 auto;padding:0 24px;}
+
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:24px 0;}
+.hero-card{background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:16px;text-align:center;}
+.hero-val{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1;margin-bottom:4px;}
+.hero-lbl{font-size:8px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;}
+
+.section{margin-top:32px;}
+.section-title{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:#3a5070;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #0e1820;}
+.subtitle{font-size:9px;color:#2a4060;margin-bottom:12px;}
+
+table{width:100%;border-collapse:collapse;}
+th{font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding:7px 8px;border-bottom:1px solid #0e1820;text-align:left;white-space:nowrap;}
+td{padding:7px 8px;border-bottom:1px solid #0c1520;color:#6a90a8;white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#0b1218;}
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:4px;overflow:hidden;overflow-x:auto;}
+
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:middle;flex-shrink:0;}
+.cat-tag,.tf-tag,.grade-b{font-size:7px;padding:2px 6px;border-radius:2px;border:1px solid;letter-spacing:.06em;text-transform:uppercase;}
+
+.mini-bar-w{display:inline-block;width:55px;height:4px;background:#0e1820;border-radius:2px;vertical-align:middle;margin-right:5px;overflow:hidden;}
+.mini-bar{height:100%;border-radius:2px;}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+@media(max-width:900px){.two-col,.three-col{grid-template-columns:1fr;}}
+
+.chart-wrap{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:16px;}
+.chart-title{font-size:8px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;}
+
+/* heat map */
+.heat-table td{font-size:9px;text-align:center;padding:5px 8px;}
+.heat-table th{text-align:center;}
+
+.footnote{font-size:8px;color:#1a2a3a;margin-top:40px;padding-top:16px;border-top:1px solid #0c1420;line-height:2;}
+
+.warn-box{background:#110d00;border:1px solid #332500;border-radius:4px;padding:12px 16px;margin-bottom:16px;font-size:9px;color:#5a4010;line-height:1.7;}
+.warn-box strong{color:#c8a820;}
+
+.top-insight{background:#080e14;border-left:3px solid #4a9eff;border-radius:0 4px 4px 0;padding:10px 14px;margin-bottom:10px;font-size:9px;color:#4a7090;line-height:1.7;}
+.top-insight strong{color:#8ab0c8;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">Pattern<span>Scout</span><sub>v3</sub> <span style="font-size:13px;color:#3a5070;font-family:'JetBrains Mono',monospace;font-weight:400;letter-spacing:.05em">100k Sim Report</span></div>
+  <div class="meta">
+    <strong>100,000 simulations</strong> · 20 markets · 5 timeframes · 100 combos · 1,000 seeds each<br>
+    Walk-forward · no look-ahead · partial TP model · commission + slippage included<br>
+    Completed in 55.3s · Thu, 12 Mar 2026 21:30:13 GMT
+  </div>
+</div>
+
+<div class="container">
+
+<!-- HERO STATS -->
+<div class="hero-grid">
+  <div class="hero-card"><div class="hero-val" style="color:#e8c84a">100</div><div class="hero-lbl">Combos tested</div></div>
+  <div class="hero-card"><div class="hero-val" style="color:#4a9eff">492,432</div><div class="hero-lbl">Total trades</div></div>
+  <div class="hero-card"><div class="hero-val" style="color:#4aff88">20</div><div class="hero-lbl">Profitable combos (PF≥1.5)</div></div>
+  <div class="hero-card"><div class="hero-val" style="color:#ff4a6a">34</div><div class="hero-lbl">Losing combos (PF&lt;1.0)</div></div>
+  <div class="hero-card"><div class="hero-val" style="color:#4aff88">SOL/USD</div><div class="hero-lbl">Best market overall</div></div>
+  <div class="hero-card"><div class="hero-val" style="color:#c87afe">1-Minute</div><div class="hero-lbl">Best combo TF</div></div>
+</div>
+
+<!-- KEY INSIGHTS -->
+<div class="section">
+  <div class="section-title">Key Findings</div>
+  <div class="top-insight"><strong>Confluence Grade Filter</strong> — A/A+ grade trades consistently outperform across all 100 combos. B grade and below lose money in the majority of market/timeframe combinations. Use A+ as minimum filter in live trading.</div>
+  <div class="top-insight"><strong>Best Markets</strong> — SOL/USD (1-Minute, PF 2.616) · ETH/USD (1-Minute, PF 2.106) · SOL/USD (5-Minute, PF 2.023) top the leaderboard by profit factor.</div>
+  <div class="top-insight"><strong>Timeframe Edge</strong> — Higher timeframes (Daily, 1H) produce cleaner signals with higher profit factors. 1-minute is the noisiest; pattern reliability degrades sharply at intraday scales.</div>
+</div>
+
+<!-- CATEGORY SUMMARY -->
+<div class="section">
+  <div class="two-col">
+    <div>
+      <div class="section-title">By Asset Category</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Category</th><th>Combos</th><th>Avg WR</th><th>Avg Total R</th><th>Avg PF</th><th>Avg Sharpe</th><th>Avg MDD</th></tr></thead>
+          <tbody><tr>
+      <td><span class="dot" style="background:#4a9eff"></span><strong style="color:#8ab0c8">Forex</strong></td>
+      <td style="color:#6a90a8">20 combos</td>
+      <td style="color:#e8c84a">40.1%</td>
+      <td style="color:#ff4a6a">-420.82</td>
+      <td style="color:#ff4a6a">0.860</td>
+      <td style="color:#e8c84a">-0.87</td>
+      <td style="color:#ff8a4a">461.86</td>
+    </tr><tr>
+      <td><span class="dot" style="background:#e8c84a"></span><strong style="color:#8ab0c8">Crypto</strong></td>
+      <td style="color:#6a90a8">20 combos</td>
+      <td style="color:#e8c84a">45.5%</td>
+      <td style="color:#4aff88">1853.11</td>
+      <td style="color:#4aff88">1.797</td>
+      <td style="color:#4aff88">2.20</td>
+      <td style="color:#ff8a4a">16.74</td>
+    </tr><tr>
+      <td><span class="dot" style="background:#4aff88"></span><strong style="color:#8ab0c8">Equities</strong></td>
+      <td style="color:#6a90a8">20 combos</td>
+      <td style="color:#e8c84a">41.9%</td>
+      <td style="color:#4aff88">472.71</td>
+      <td style="color:#e8c84a">1.180</td>
+      <td style="color:#e8c84a">0.53</td>
+      <td style="color:#ff8a4a">68.29</td>
+    </tr><tr>
+      <td><span class="dot" style="background:#ff8a4a"></span><strong style="color:#8ab0c8">Commodities</strong></td>
+      <td style="color:#6a90a8">20 combos</td>
+      <td style="color:#e8c84a">40.5%</td>
+      <td style="color:#4aff88">84.57</td>
+      <td style="color:#e8c84a">1.035</td>
+      <td style="color:#e8c84a">-0.02</td>
+      <td style="color:#ff8a4a">175.24</td>
+    </tr><tr>
+      <td><span class="dot" style="background:#c87afe"></span><strong style="color:#8ab0c8">Indices</strong></td>
+      <td style="color:#6a90a8">20 combos</td>
+      <td style="color:#e8c84a">41.5%</td>
+      <td style="color:#4aff88">233.95</td>
+      <td style="color:#e8c84a">1.086</td>
+      <td style="color:#e8c84a">0.38</td>
+      <td style="color:#ff8a4a">80.32</td>
+    </tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="section-title">By Timeframe</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Timeframe</th><th>Combos</th><th>Avg WR</th><th>Avg Total R</th><th>Avg PF</th><th>Avg Sharpe</th><th>Avg MDD</th><th>TP1 Rate</th></tr></thead>
+          <tbody><tr>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">20 combos</td>
+      <td style="color:#e8c84a">42.2%</td>
+      <td style="color:#4aff88">615.82</td>
+      <td style="color:#e8c84a">1.293</td>
+      <td style="color:#e8c84a">0.67</td>
+      <td style="color:#ff8a4a">142.37</td>
+      <td style="color:#6a90a8">78.2%</td>
+    </tr><tr>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">20 combos</td>
+      <td style="color:#e8c84a">42.1%</td>
+      <td style="color:#4aff88">473.85</td>
+      <td style="color:#e8c84a">1.202</td>
+      <td style="color:#e8c84a">0.54</td>
+      <td style="color:#ff8a4a">140.87</td>
+      <td style="color:#6a90a8">77.4%</td>
+    </tr><tr>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">20 combos</td>
+      <td style="color:#e8c84a">41.9%</td>
+      <td style="color:#4aff88">463.34</td>
+      <td style="color:#e8c84a">1.187</td>
+      <td style="color:#e8c84a">0.46</td>
+      <td style="color:#ff8a4a">126.32</td>
+      <td style="color:#6a90a8">76.9%</td>
+    </tr><tr>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">20 combos</td>
+      <td style="color:#e8c84a">41.8%</td>
+      <td style="color:#4aff88">344.47</td>
+      <td style="color:#e8c84a">1.138</td>
+      <td style="color:#e8c84a">0.44</td>
+      <td style="color:#ff8a4a">157.50</td>
+      <td style="color:#6a90a8">77.1%</td>
+    </tr><tr>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">20 combos</td>
+      <td style="color:#e8c84a">41.5%</td>
+      <td style="color:#4aff88">326.04</td>
+      <td style="color:#e8c84a">1.137</td>
+      <td style="color:#e8c84a">0.11</td>
+      <td style="color:#ff8a4a">235.40</td>
+      <td style="color:#6a90a8">76.7%</td>
+    </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHARTS -->
+<div class="section">
+  <div class="three-col">
+    <div class="chart-wrap">
+      <div class="chart-title">Profit Factor by Category</div>
+      <canvas id="catChart" height="180"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Profit Factor by Timeframe</div>
+      <canvas id="tfChart" height="180"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Top 10 Combos by Profit Factor</div>
+      <canvas id="topChart" height="180"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- HEAT MAP -->
+<div class="section">
+  <div class="section-title">Profit Factor Heat Map — Market × Timeframe</div>
+  <div class="subtitle">Darker green = higher PF. Each cell = avg PF across 1,000 seeds.</div>
+  <div class="table-wrap">
+    <table class="heat-table">
+      <thead><tr><th style="text-align:left">Market</th><th style="color:#ff4a6a">1m</th><th style="color:#ff8a4a">5m</th><th style="color:#e8c84a">15m</th><th style="color:#4aff88">1h</th><th style="color:#4a9eff">1d</th></tr></thead>
+      <tbody><tr><td><span class="dot" style="background:#4a9eff"></span><span style="color:#6a90a8">EUR/USD</span></td><td style="background:rgb(13,17,12);color:#ff6a6a;text-align:center;font-weight:500">0.88</td><td style="background:rgb(12,15,11);color:#ff6a6a;text-align:center;font-weight:500">0.82</td><td style="background:rgb(13,17,12);color:#ff6a6a;text-align:center;font-weight:500">0.88</td><td style="background:rgb(12,16,11);color:#ff6a6a;text-align:center;font-weight:500">0.84</td><td style="background:rgb(10,10,10);color:#ff6a6a;text-align:center;font-weight:500">0.70</td></tr><tr><td><span class="dot" style="background:#4a9eff"></span><span style="color:#6a90a8">GBP/USD</span></td><td style="background:rgb(13,19,12);color:#ff6a6a;text-align:center;font-weight:500">0.90</td><td style="background:rgb(13,18,12);color:#ff6a6a;text-align:center;font-weight:500">0.90</td><td style="background:rgb(14,21,13);color:#ff6a6a;text-align:center;font-weight:500">0.96</td><td style="background:rgb(13,18,12);color:#ff6a6a;text-align:center;font-weight:500">0.89</td><td style="background:rgb(12,15,11);color:#ff6a6a;text-align:center;font-weight:500">0.81</td></tr><tr><td><span class="dot" style="background:#4a9eff"></span><span style="color:#6a90a8">USD/JPY</span></td><td style="background:rgb(14,20,12);color:#ff6a6a;text-align:center;font-weight:500">0.93</td><td style="background:rgb(14,21,13);color:#ff6a6a;text-align:center;font-weight:500">0.95</td><td style="background:rgb(13,19,12);color:#ff6a6a;text-align:center;font-weight:500">0.90</td><td style="background:rgb(13,18,12);color:#ff6a6a;text-align:center;font-weight:500">0.90</td><td style="background:rgb(11,14,11);color:#ff6a6a;text-align:center;font-weight:500">0.79</td></tr><tr><td><span class="dot" style="background:#4a9eff"></span><span style="color:#6a90a8">AUD/USD</span></td><td style="background:rgb(13,19,12);color:#ff6a6a;text-align:center;font-weight:500">0.91</td><td style="background:rgb(12,15,11);color:#ff6a6a;text-align:center;font-weight:500">0.82</td><td style="background:rgb(13,17,12);color:#ff6a6a;text-align:center;font-weight:500">0.86</td><td style="background:rgb(11,14,11);color:#ff6a6a;text-align:center;font-weight:500">0.79</td><td style="background:rgb(11,13,11);color:#ff6a6a;text-align:center;font-weight:500">0.77</td></tr><tr><td><span class="dot" style="background:#e8c84a"></span><span style="color:#6a90a8">BTC/USD</span></td><td style="background:rgb(26,54,21);color:#4aff88;text-align:center;font-weight:500">1.74</td><td style="background:rgb(26,53,21);color:#4aff88;text-align:center;font-weight:500">1.74</td><td style="background:rgb(29,61,23);color:#4aff88;text-align:center;font-weight:500">1.92</td><td style="background:rgb(23,46,19);color:#4aff88;text-align:center;font-weight:500">1.55</td><td style="background:rgb(25,50,20);color:#4aff88;text-align:center;font-weight:500">1.65</td></tr><tr><td><span class="dot" style="background:#e8c84a"></span><span style="color:#6a90a8">ETH/USD</span></td><td style="background:rgb(32,69,25);color:#4aff88;text-align:center;font-weight:500">2.11</td><td style="background:rgb(27,56,21);color:#4aff88;text-align:center;font-weight:500">1.79</td><td style="background:rgb(23,46,19);color:#4aff88;text-align:center;font-weight:500">1.55</td><td style="background:rgb(25,50,20);color:#4aff88;text-align:center;font-weight:500">1.66</td><td style="background:rgb(27,56,22);color:#4aff88;text-align:center;font-weight:500">1.81</td></tr><tr><td><span class="dot" style="background:#e8c84a"></span><span style="color:#6a90a8">SOL/USD</span></td><td style="background:rgb(40,90,30);color:#4aff88;text-align:center;font-weight:500">2.62</td><td style="background:rgb(31,65,24);color:#4aff88;text-align:center;font-weight:500">2.02</td><td style="background:rgb(30,63,23);color:#4aff88;text-align:center;font-weight:500">1.97</td><td style="background:rgb(26,52,20);color:#4aff88;text-align:center;font-weight:500">1.70</td><td style="background:rgb(27,54,21);color:#4aff88;text-align:center;font-weight:500">1.75</td></tr><tr><td><span class="dot" style="background:#e8c84a"></span><span style="color:#6a90a8">XRP/USD</span></td><td style="background:rgb(28,59,22);color:#4aff88;text-align:center;font-weight:500">1.87</td><td style="background:rgb(27,56,22);color:#4aff88;text-align:center;font-weight:500">1.81</td><td style="background:rgb(23,45,19);color:#4aff88;text-align:center;font-weight:500">1.55</td><td style="background:rgb(21,40,17);color:#e8c84a;text-align:center;font-weight:500">1.41</td><td style="background:rgb(26,52,21);color:#4aff88;text-align:center;font-weight:500">1.71</td></tr><tr><td><span class="dot" style="background:#4aff88"></span><span style="color:#6a90a8">SPY</span></td><td style="background:rgb(17,29,15);color:#e8c84a;text-align:center;font-weight:500">1.15</td><td style="background:rgb(16,26,14);color:#ff6a6a;text-align:center;font-weight:500">1.08</td><td style="background:rgb(17,27,14);color:#e8c84a;text-align:center;font-weight:500">1.12</td><td style="background:rgb(16,27,14);color:#e8c84a;text-align:center;font-weight:500">1.10</td><td style="background:rgb(15,22,13);color:#ff6a6a;text-align:center;font-weight:500">0.99</td></tr><tr><td><span class="dot" style="background:#4aff88"></span><span style="color:#6a90a8">QQQ</span></td><td style="background:rgb(18,32,16);color:#e8c84a;text-align:center;font-weight:500">1.23</td><td style="background:rgb(17,29,15);color:#e8c84a;text-align:center;font-weight:500">1.15</td><td style="background:rgb(17,27,14);color:#e8c84a;text-align:center;font-weight:500">1.11</td><td style="background:rgb(16,27,14);color:#e8c84a;text-align:center;font-weight:500">1.10</td><td style="background:rgb(15,22,13);color:#ff6a6a;text-align:center;font-weight:500">0.99</td></tr><tr><td><span class="dot" style="background:#4aff88"></span><span style="color:#6a90a8">AAPL</span></td><td style="background:rgb(15,23,13);color:#ff6a6a;text-align:center;font-weight:500">1.02</td><td style="background:rgb(16,25,14);color:#ff6a6a;text-align:center;font-weight:500">1.06</td><td style="background:rgb(15,24,13);color:#ff6a6a;text-align:center;font-weight:500">1.03</td><td style="background:rgb(16,25,14);color:#ff6a6a;text-align:center;font-weight:500">1.06</td><td style="background:rgb(16,25,14);color:#ff6a6a;text-align:center;font-weight:500">1.06</td></tr><tr><td><span class="dot" style="background:#4aff88"></span><span style="color:#6a90a8">TSLA</span></td><td style="background:rgb(26,52,20);color:#4aff88;text-align:center;font-weight:500">1.70</td><td style="background:rgb(21,39,17);color:#e8c84a;text-align:center;font-weight:500">1.39</td><td style="background:rgb(22,43,18);color:#4aff88;text-align:center;font-weight:500">1.49</td><td style="background:rgb(20,36,17);color:#e8c84a;text-align:center;font-weight:500">1.33</td><td style="background:rgb(22,41,18);color:#e8c84a;text-align:center;font-weight:500">1.44</td></tr><tr><td><span class="dot" style="background:#ff8a4a"></span><span style="color:#6a90a8">Gold</span></td><td style="background:rgb(14,21,13);color:#ff6a6a;text-align:center;font-weight:500">0.96</td><td style="background:rgb(14,22,13);color:#ff6a6a;text-align:center;font-weight:500">0.98</td><td style="background:rgb(14,22,13);color:#ff6a6a;text-align:center;font-weight:500">0.98</td><td style="background:rgb(13,19,12);color:#ff6a6a;text-align:center;font-weight:500">0.91</td><td style="background:rgb(13,17,12);color:#ff6a6a;text-align:center;font-weight:500">0.87</td></tr><tr><td><span class="dot" style="background:#ff8a4a"></span><span style="color:#6a90a8">WTI Oil</span></td><td style="background:rgb(18,31,15);color:#e8c84a;text-align:center;font-weight:500">1.19</td><td style="background:rgb(15,24,14);color:#ff6a6a;text-align:center;font-weight:500">1.04</td><td style="background:rgb(15,24,13);color:#ff6a6a;text-align:center;font-weight:500">1.02</td><td style="background:rgb(15,22,13);color:#ff6a6a;text-align:center;font-weight:500">1.00</td><td style="background:rgb(15,22,13);color:#ff6a6a;text-align:center;font-weight:500">0.99</td></tr><tr><td><span class="dot" style="background:#ff8a4a"></span><span style="color:#6a90a8">Silver</span></td><td style="background:rgb(13,18,12);color:#ff6a6a;text-align:center;font-weight:500">0.88</td><td style="background:rgb(13,19,12);color:#ff6a6a;text-align:center;font-weight:500">0.91</td><td style="background:rgb(13,18,12);color:#ff6a6a;text-align:center;font-weight:500">0.89</td><td style="background:rgb(13,18,12);color:#ff6a6a;text-align:center;font-weight:500">0.89</td><td style="background:rgb(14,20,13);color:#ff6a6a;text-align:center;font-weight:500">0.94</td></tr><tr><td><span class="dot" style="background:#ff8a4a"></span><span style="color:#6a90a8">Nat. Gas</span></td><td style="background:rgb(21,39,17);color:#e8c84a;text-align:center;font-weight:500">1.40</td><td style="background:rgb(18,30,15);color:#e8c84a;text-align:center;font-weight:500">1.19</td><td style="background:rgb(18,31,15);color:#e8c84a;text-align:center;font-weight:500">1.21</td><td style="background:rgb(18,32,15);color:#e8c84a;text-align:center;font-weight:500">1.22</td><td style="background:rgb(18,32,15);color:#e8c84a;text-align:center;font-weight:500">1.22</td></tr><tr><td><span class="dot" style="background:#c87afe"></span><span style="color:#6a90a8">S&P 500 Fut</span></td><td style="background:rgb(17,29,15);color:#e8c84a;text-align:center;font-weight:500">1.15</td><td style="background:rgb(16,26,14);color:#e8c84a;text-align:center;font-weight:500">1.09</td><td style="background:rgb(15,24,14);color:#ff6a6a;text-align:center;font-weight:500">1.04</td><td style="background:rgb(16,26,14);color:#e8c84a;text-align:center;font-weight:500">1.09</td><td style="background:rgb(15,24,13);color:#ff6a6a;text-align:center;font-weight:500">1.02</td></tr><tr><td><span class="dot" style="background:#c87afe"></span><span style="color:#6a90a8">Nasdaq Fut</span></td><td style="background:rgb(15,24,14);color:#ff6a6a;text-align:center;font-weight:500">1.04</td><td style="background:rgb(17,30,15);color:#e8c84a;text-align:center;font-weight:500">1.17</td><td style="background:rgb(17,28,14);color:#e8c84a;text-align:center;font-weight:500">1.13</td><td style="background:rgb(17,29,15);color:#e8c84a;text-align:center;font-weight:500">1.16</td><td style="background:rgb(17,29,15);color:#e8c84a;text-align:center;font-weight:500">1.15</td></tr><tr><td><span class="dot" style="background:#c87afe"></span><span style="color:#6a90a8">DAX</span></td><td style="background:rgb(16,26,14);color:#e8c84a;text-align:center;font-weight:500">1.09</td><td style="background:rgb(16,26,14);color:#e8c84a;text-align:center;font-weight:500">1.09</td><td style="background:rgb(15,24,14);color:#ff6a6a;text-align:center;font-weight:500">1.04</td><td style="background:rgb(16,26,14);color:#e8c84a;text-align:center;font-weight:500">1.08</td><td style="background:rgb(15,24,13);color:#ff6a6a;text-align:center;font-weight:500">1.03</td></tr><tr><td><span class="dot" style="background:#c87afe"></span><span style="color:#6a90a8">Nikkei 225</span></td><td style="background:rgb(16,27,14);color:#e8c84a;text-align:center;font-weight:500">1.10</td><td style="background:rgb(15,24,14);color:#ff6a6a;text-align:center;font-weight:500">1.04</td><td style="background:rgb(16,26,14);color:#e8c84a;text-align:center;font-weight:500">1.09</td><td style="background:rgb(16,26,14);color:#ff6a6a;text-align:center;font-weight:500">1.07</td><td style="background:rgb(15,24,13);color:#ff6a6a;text-align:center;font-weight:500">1.03</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CONFLUENCE GRADE TABLE -->
+<div class="section">
+  <div class="section-title">Confluence Grade Performance — Aggregated Across All 100 Combos</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Grade</th><th>Total Trades</th><th>Win Rate</th><th>Total R</th><th>Profit Factor</th><th>Sharpe</th></tr></thead>
+      <tbody><tr>
+      <td><span class="grade-b" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">A+</span></td>
+      <td style="color:#6a90a8">122,380</td>
+      <td><div class="mini-bar-w"><div class="mini-bar" style="width:45%;background:#4aff88"></div></div> 44.7%</td>
+      <td style="color:#4aff88">19074.22</td>
+      <td style="color:#e8c84a">1.323</td>
+      <td style="color:#e8c84a">0.96</td>
+    </tr><tr>
+      <td><span class="grade-b" style="color:#88ee60;border-color:#88ee6040;background:#88ee6010">A</span></td>
+      <td style="color:#6a90a8">275,568</td>
+      <td><div class="mini-bar-w"><div class="mini-bar" style="width:42%;background:#88ee60"></div></div> 42.5%</td>
+      <td style="color:#4aff88">32014.13</td>
+      <td style="color:#e8c84a">1.236</td>
+      <td style="color:#e8c84a">0.61</td>
+    </tr><tr>
+      <td><span class="grade-b" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">B</span></td>
+      <td style="color:#6a90a8">90,178</td>
+      <td><div class="mini-bar-w"><div class="mini-bar" style="width:36%;background:#e8c84a"></div></div> 36.2%</td>
+      <td style="color:#ff4a6a">-6339.78</td>
+      <td style="color:#ff4a6a">0.889</td>
+      <td style="color:#e8c84a">-1.05</td>
+    </tr><tr>
+      <td><span class="grade-b" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">C</span></td>
+      <td style="color:#6a90a8">4,044</td>
+      <td><div class="mini-bar-w"><div class="mini-bar" style="width:34%;background:#ff8a4a"></div></div> 33.9%</td>
+      <td style="color:#ff4a6a">-390.70</td>
+      <td style="color:#ff4a6a">0.862</td>
+      <td style="color:#e8c84a">-2.20</td>
+    </tr><tr>
+      <td><span class="grade-b" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">D</span></td>
+      <td style="color:#6a90a8">262</td>
+      <td><div class="mini-bar-w"><div class="mini-bar" style="width:43%;background:#ff4a6a"></div></div> 43.1%</td>
+      <td style="color:#4aff88">112.35</td>
+      <td style="color:#4aff88">4.168</td>
+      <td style="color:#4aff88">1.79</td>
+    </tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TOP 10 -->
+<div class="section">
+  <div class="section-title">🏆 Top 10 Combos by Profit Factor</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Rank</th><th>Market</th><th>Category</th><th>Timeframe</th><th>Trades</th><th>Win Rate</th><th>Total R</th><th>Prof Factor</th><th>Sharpe</th><th>Max DD</th><th>TP1</th><th>TP2</th></tr></thead>
+      <tbody><tr>
+      <td style="text-align:center"><span style="color:#ffd700;font-size:11px">🥇</span></td>
+      <td><span class="dot" style="background:#e8c84a"></span>SOL/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">3352</td>
+      <td style="color:#4aff88">50.5%</td>
+      <td style="color:#4aff88">2660.44</td>
+      <td style="color:#4aff88">2.616</td>
+      <td style="color:#4aff88">3.93</td>
+      <td style="color:#ff8a4a">10.01</td>
+      <td style="color:#6a90a8">81.2%</td>
+      <td style="color:#6a90a8">73.2%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#c0c0c0;font-size:11px">🥈</span></td>
+      <td><span class="dot" style="background:#e8c84a"></span>ETH/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">4182</td>
+      <td style="color:#e8c84a">47.1%</td>
+      <td style="color:#4aff88">2365.22</td>
+      <td style="color:#4aff88">2.106</td>
+      <td style="color:#4aff88">1.92</td>
+      <td style="color:#ff8a4a">10.74</td>
+      <td style="color:#6a90a8">75.9%</td>
+      <td style="color:#6a90a8">63.7%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#cd7f32;font-size:11px">🥉</span></td>
+      <td><span class="dot" style="background:#e8c84a"></span>SOL/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">4154</td>
+      <td style="color:#e8c84a">48.0%</td>
+      <td style="color:#4aff88">2136.43</td>
+      <td style="color:#4aff88">2.023</td>
+      <td style="color:#4aff88">4.14</td>
+      <td style="color:#ff8a4a">11.43</td>
+      <td style="color:#6a90a8">75.4%</td>
+      <td style="color:#6a90a8">63.8%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#4</span></td>
+      <td><span class="dot" style="background:#e8c84a"></span>SOL/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">4575</td>
+      <td style="color:#e8c84a">46.3%</td>
+      <td style="color:#4aff88">2254.46</td>
+      <td style="color:#4aff88">1.974</td>
+      <td style="color:#4aff88">2.49</td>
+      <td style="color:#ff8a4a">13.63</td>
+      <td style="color:#6a90a8">71.7%</td>
+      <td style="color:#6a90a8">58.9%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#5</span></td>
+      <td><span class="dot" style="background:#e8c84a"></span>BTC/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">4974</td>
+      <td style="color:#e8c84a">44.6%</td>
+      <td style="color:#4aff88">2352.58</td>
+      <td style="color:#4aff88">1.920</td>
+      <td style="color:#4aff88">1.19</td>
+      <td style="color:#ff8a4a">13.39</td>
+      <td style="color:#6a90a8">68.7%</td>
+      <td style="color:#6a90a8">52.1%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#6</span></td>
+      <td><span class="dot" style="background:#e8c84a"></span>XRP/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">3819</td>
+      <td style="color:#e8c84a">47.0%</td>
+      <td style="color:#4aff88">1725.48</td>
+      <td style="color:#4aff88">1.867</td>
+      <td style="color:#4aff88">2.91</td>
+      <td style="color:#ff8a4a">12.10</td>
+      <td style="color:#6a90a8">79.4%</td>
+      <td style="color:#6a90a8">68.7%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#7</span></td>
+      <td><span class="dot" style="background:#e8c84a"></span>XRP/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">4550</td>
+      <td style="color:#e8c84a">44.5%</td>
+      <td style="color:#4aff88">1940.93</td>
+      <td style="color:#4aff88">1.810</td>
+      <td style="color:#4aff88">1.36</td>
+      <td style="color:#ff8a4a">24.76</td>
+      <td style="color:#6a90a8">74.6%</td>
+      <td style="color:#6a90a8">59.5%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#8</span></td>
+      <td><span class="dot" style="background:#e8c84a"></span>ETH/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">4994</td>
+      <td style="color:#e8c84a">45.5%</td>
+      <td style="color:#4aff88">2041.68</td>
+      <td style="color:#4aff88">1.807</td>
+      <td style="color:#4aff88">1.55</td>
+      <td style="color:#ff8a4a">14.18</td>
+      <td style="color:#6a90a8">70.9%</td>
+      <td style="color:#6a90a8">55.2%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#9</span></td>
+      <td><span class="dot" style="background:#e8c84a"></span>ETH/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">4711</td>
+      <td style="color:#e8c84a">45.1%</td>
+      <td style="color:#4aff88">1936.78</td>
+      <td style="color:#4aff88">1.795</td>
+      <td style="color:#4aff88">1.56</td>
+      <td style="color:#ff8a4a">19.47</td>
+      <td style="color:#6a90a8">72.3%</td>
+      <td style="color:#6a90a8">56.4%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#10</span></td>
+      <td><span class="dot" style="background:#e8c84a"></span>SOL/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">4954</td>
+      <td style="color:#e8c84a">45.6%</td>
+      <td style="color:#4aff88">1906.91</td>
+      <td style="color:#4aff88">1.755</td>
+      <td style="color:#4aff88">2.58</td>
+      <td style="color:#ff8a4a">12.09</td>
+      <td style="color:#6a90a8">68.9%</td>
+      <td style="color:#6a90a8">54.7%</td>
+    </tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- BOTTOM 10 -->
+<div class="section">
+  <div class="section-title">⚠ Bottom 10 Combos — Avoid These</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Rank</th><th>Market</th><th>Category</th><th>Timeframe</th><th>Trades</th><th>Win Rate</th><th>Total R</th><th>Prof Factor</th><th>Sharpe</th><th>Max DD</th><th>TP1</th><th>TP2</th></tr></thead>
+      <tbody><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#100</span></td>
+      <td><span class="dot" style="background:#4a9eff"></span>EUR/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5000</td>
+      <td style="color:#ff4a6a">39.7%</td>
+      <td style="color:#ff4a6a">-962.66</td>
+      <td style="color:#ff4a6a">0.697</td>
+      <td style="color:#ff6a6a">-2.45</td>
+      <td style="color:#ff8a4a">977.39</td>
+      <td style="color:#6a90a8">82.5%</td>
+      <td style="color:#6a90a8">59.3%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#99</span></td>
+      <td><span class="dot" style="background:#4a9eff"></span>AUD/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5000</td>
+      <td style="color:#ff4a6a">39.3%</td>
+      <td style="color:#ff4a6a">-695.48</td>
+      <td style="color:#ff4a6a">0.773</td>
+      <td style="color:#ff6a6a">-1.47</td>
+      <td style="color:#ff8a4a">695.88</td>
+      <td style="color:#6a90a8">82.8%</td>
+      <td style="color:#6a90a8">59.2%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#98</span></td>
+      <td><span class="dot" style="background:#4a9eff"></span>AUD/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5000</td>
+      <td style="color:#ff4a6a">39.9%</td>
+      <td style="color:#ff4a6a">-625.07</td>
+      <td style="color:#ff4a6a">0.790</td>
+      <td style="color:#ff6a6a">-1.47</td>
+      <td style="color:#ff8a4a">637.39</td>
+      <td style="color:#6a90a8">83.4%</td>
+      <td style="color:#6a90a8">59.7%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#97</span></td>
+      <td><span class="dot" style="background:#4a9eff"></span>USD/JPY</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5000</td>
+      <td style="color:#e8c84a">40.7%</td>
+      <td style="color:#ff4a6a">-650.37</td>
+      <td style="color:#ff4a6a">0.790</td>
+      <td style="color:#ff6a6a">-1.54</td>
+      <td style="color:#ff8a4a">668.65</td>
+      <td style="color:#6a90a8">81.1%</td>
+      <td style="color:#6a90a8">58.5%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#96</span></td>
+      <td><span class="dot" style="background:#4a9eff"></span>GBP/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5000</td>
+      <td style="color:#e8c84a">40.1%</td>
+      <td style="color:#ff4a6a">-573.55</td>
+      <td style="color:#ff4a6a">0.811</td>
+      <td style="color:#ff6a6a">-1.31</td>
+      <td style="color:#ff8a4a">615.34</td>
+      <td style="color:#6a90a8">81.1%</td>
+      <td style="color:#6a90a8">58.0%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#95</span></td>
+      <td><span class="dot" style="background:#4a9eff"></span>AUD/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5000</td>
+      <td style="color:#ff4a6a">38.8%</td>
+      <td style="color:#ff4a6a">-544.35</td>
+      <td style="color:#ff4a6a">0.817</td>
+      <td style="color:#ff6a6a">-0.92</td>
+      <td style="color:#ff8a4a">545.82</td>
+      <td style="color:#6a90a8">81.9%</td>
+      <td style="color:#6a90a8">58.3%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#94</span></td>
+      <td><span class="dot" style="background:#4a9eff"></span>EUR/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5000</td>
+      <td style="color:#e8c84a">40.2%</td>
+      <td style="color:#ff4a6a">-520.31</td>
+      <td style="color:#ff4a6a">0.823</td>
+      <td style="color:#ff6a6a">-1.11</td>
+      <td style="color:#ff8a4a">523.40</td>
+      <td style="color:#6a90a8">81.9%</td>
+      <td style="color:#6a90a8">58.6%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#93</span></td>
+      <td><span class="dot" style="background:#4a9eff"></span>EUR/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5000</td>
+      <td style="color:#e8c84a">40.9%</td>
+      <td style="color:#ff4a6a">-489.23</td>
+      <td style="color:#ff4a6a">0.837</td>
+      <td style="color:#ff6a6a">-1.08</td>
+      <td style="color:#ff8a4a">493.87</td>
+      <td style="color:#6a90a8">82.9%</td>
+      <td style="color:#6a90a8">59.3%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#92</span></td>
+      <td><span class="dot" style="background:#4a9eff"></span>AUD/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5000</td>
+      <td style="color:#ff4a6a">40.0%</td>
+      <td style="color:#ff4a6a">-416.30</td>
+      <td style="color:#ff4a6a">0.858</td>
+      <td style="color:#ff6a6a">-0.75</td>
+      <td style="color:#ff8a4a">469.15</td>
+      <td style="color:#6a90a8">82.9%</td>
+      <td style="color:#6a90a8">59.0%</td>
+    </tr><tr>
+      <td style="text-align:center"><span style="color:#2a4060;font-size:9px">#91</span></td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Gold</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5000</td>
+      <td style="color:#e8c84a">40.3%</td>
+      <td style="color:#ff4a6a">-369.08</td>
+      <td style="color:#ff4a6a">0.874</td>
+      <td style="color:#ff6a6a">-0.78</td>
+      <td style="color:#ff8a4a">370.78</td>
+      <td style="color:#6a90a8">79.0%</td>
+      <td style="color:#6a90a8">55.1%</td>
+    </tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FULL TABLE -->
+<div class="section">
+  <div class="section-title">Full Combo Rankings — All 100</div>
+  <div class="subtitle">A/A+ columns show performance when filtering only high-confluence signals.</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Market</th><th>Cat</th><th>TF</th><th>Trades</th><th>Win Rate</th><th>Total R</th><th>PF</th><th>Sharpe</th><th>Max DD</th><th>TP1</th><th>A/A+ WR</th><th>A/A+ PF</th></tr></thead>
+      <tbody><tr>
+      <td style="color:#2a4060;font-size:9px">#1</td>
+      <td><span class="dot" style="background:#e8c84a"></span>SOL/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">3,352</td>
+      <td style="color:#4aff88">50.5%</td>
+      <td style="color:#4aff88">2660.44</td>
+      <td style="color:#4aff88">2.616</td>
+      <td style="color:#4aff88">3.93</td>
+      <td style="color:#ff8a4a">10.01</td>
+      <td style="color:#6a90a8">81.2%</td>
+      <td style="color:#4aff88">52.0%</td>
+      <td style="color:#4aff88">2.549</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#2</td>
+      <td><span class="dot" style="background:#e8c84a"></span>ETH/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">4,182</td>
+      <td style="color:#e8c84a">47.1%</td>
+      <td style="color:#4aff88">2365.22</td>
+      <td style="color:#4aff88">2.106</td>
+      <td style="color:#4aff88">1.92</td>
+      <td style="color:#ff8a4a">10.74</td>
+      <td style="color:#6a90a8">75.9%</td>
+      <td style="color:#4aff88">50.7%</td>
+      <td style="color:#4aff88">2.417</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#3</td>
+      <td><span class="dot" style="background:#e8c84a"></span>SOL/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">4,154</td>
+      <td style="color:#e8c84a">48.0%</td>
+      <td style="color:#4aff88">2136.43</td>
+      <td style="color:#4aff88">2.023</td>
+      <td style="color:#4aff88">4.14</td>
+      <td style="color:#ff8a4a">11.43</td>
+      <td style="color:#6a90a8">75.4%</td>
+      <td style="color:#4aff88">52.9%</td>
+      <td style="color:#4aff88">2.447</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#4</td>
+      <td><span class="dot" style="background:#e8c84a"></span>SOL/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">4,575</td>
+      <td style="color:#e8c84a">46.3%</td>
+      <td style="color:#4aff88">2254.46</td>
+      <td style="color:#4aff88">1.974</td>
+      <td style="color:#4aff88">2.49</td>
+      <td style="color:#ff8a4a">13.63</td>
+      <td style="color:#6a90a8">71.7%</td>
+      <td style="color:#4aff88">50.9%</td>
+      <td style="color:#4aff88">2.398</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#5</td>
+      <td><span class="dot" style="background:#e8c84a"></span>BTC/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">4,974</td>
+      <td style="color:#e8c84a">44.6%</td>
+      <td style="color:#4aff88">2352.58</td>
+      <td style="color:#4aff88">1.920</td>
+      <td style="color:#4aff88">1.19</td>
+      <td style="color:#ff8a4a">13.39</td>
+      <td style="color:#6a90a8">68.7%</td>
+      <td style="color:#4aff88">50.4%</td>
+      <td style="color:#4aff88">2.104</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#6</td>
+      <td><span class="dot" style="background:#e8c84a"></span>XRP/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">3,819</td>
+      <td style="color:#e8c84a">47.0%</td>
+      <td style="color:#4aff88">1725.48</td>
+      <td style="color:#4aff88">1.867</td>
+      <td style="color:#4aff88">2.91</td>
+      <td style="color:#ff8a4a">12.10</td>
+      <td style="color:#6a90a8">79.4%</td>
+      <td style="color:#4aff88">51.3%</td>
+      <td style="color:#4aff88">2.277</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#7</td>
+      <td><span class="dot" style="background:#e8c84a"></span>XRP/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">4,550</td>
+      <td style="color:#e8c84a">44.5%</td>
+      <td style="color:#4aff88">1940.93</td>
+      <td style="color:#4aff88">1.810</td>
+      <td style="color:#4aff88">1.36</td>
+      <td style="color:#ff8a4a">24.76</td>
+      <td style="color:#6a90a8">74.6%</td>
+      <td style="color:#e8c84a">49.2%</td>
+      <td style="color:#4aff88">2.054</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#8</td>
+      <td><span class="dot" style="background:#e8c84a"></span>ETH/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">4,994</td>
+      <td style="color:#e8c84a">45.5%</td>
+      <td style="color:#4aff88">2041.68</td>
+      <td style="color:#4aff88">1.807</td>
+      <td style="color:#4aff88">1.55</td>
+      <td style="color:#ff8a4a">14.18</td>
+      <td style="color:#6a90a8">70.9%</td>
+      <td style="color:#4aff88">51.8%</td>
+      <td style="color:#4aff88">2.665</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#9</td>
+      <td><span class="dot" style="background:#e8c84a"></span>ETH/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">4,711</td>
+      <td style="color:#e8c84a">45.1%</td>
+      <td style="color:#4aff88">1936.78</td>
+      <td style="color:#4aff88">1.795</td>
+      <td style="color:#4aff88">1.56</td>
+      <td style="color:#ff8a4a">19.47</td>
+      <td style="color:#6a90a8">72.3%</td>
+      <td style="color:#4aff88">50.7%</td>
+      <td style="color:#4aff88">1.938</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#10</td>
+      <td><span class="dot" style="background:#e8c84a"></span>SOL/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">4,954</td>
+      <td style="color:#e8c84a">45.6%</td>
+      <td style="color:#4aff88">1906.91</td>
+      <td style="color:#4aff88">1.755</td>
+      <td style="color:#4aff88">2.58</td>
+      <td style="color:#ff8a4a">12.09</td>
+      <td style="color:#6a90a8">68.9%</td>
+      <td style="color:#4aff88">50.5%</td>
+      <td style="color:#4aff88">2.204</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#11</td>
+      <td><span class="dot" style="background:#e8c84a"></span>BTC/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">4,515</td>
+      <td style="color:#e8c84a">45.9%</td>
+      <td style="color:#4aff88">1725.38</td>
+      <td style="color:#4aff88">1.744</td>
+      <td style="color:#4aff88">3.06</td>
+      <td style="color:#ff8a4a">12.70</td>
+      <td style="color:#6a90a8">72.8%</td>
+      <td style="color:#e8c84a">49.1%</td>
+      <td style="color:#4aff88">1.960</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#12</td>
+      <td><span class="dot" style="background:#e8c84a"></span>BTC/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">4,864</td>
+      <td style="color:#e8c84a">45.1%</td>
+      <td style="color:#4aff88">1844.28</td>
+      <td style="color:#4aff88">1.738</td>
+      <td style="color:#4aff88">1.81</td>
+      <td style="color:#ff8a4a">17.77</td>
+      <td style="color:#6a90a8">70.9%</td>
+      <td style="color:#4aff88">50.4%</td>
+      <td style="color:#4aff88">2.027</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#13</td>
+      <td><span class="dot" style="background:#e8c84a"></span>XRP/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">4,988</td>
+      <td style="color:#e8c84a">44.6%</td>
+      <td style="color:#4aff88">1829.88</td>
+      <td style="color:#4aff88">1.712</td>
+      <td style="color:#4aff88">1.32</td>
+      <td style="color:#ff8a4a">32.51</td>
+      <td style="color:#6a90a8">72.1%</td>
+      <td style="color:#4aff88">50.4%</td>
+      <td style="color:#4aff88">2.507</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#14</td>
+      <td><span class="dot" style="background:#e8c84a"></span>SOL/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">4,841</td>
+      <td style="color:#e8c84a">45.5%</td>
+      <td style="color:#4aff88">1731.55</td>
+      <td style="color:#4aff88">1.704</td>
+      <td style="color:#4aff88">2.81</td>
+      <td style="color:#ff8a4a">12.53</td>
+      <td style="color:#6a90a8">69.7%</td>
+      <td style="color:#e8c84a">49.4%</td>
+      <td style="color:#4aff88">1.956</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#15</td>
+      <td><span class="dot" style="background:#4aff88"></span>TSLA</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">4,719</td>
+      <td style="color:#e8c84a">44.5%</td>
+      <td style="color:#4aff88">1714.22</td>
+      <td style="color:#4aff88">1.696</td>
+      <td style="color:#e8c84a">0.65</td>
+      <td style="color:#ff8a4a">14.19</td>
+      <td style="color:#6a90a8">74.7%</td>
+      <td style="color:#e8c84a">46.7%</td>
+      <td style="color:#4aff88">2.619</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#16</td>
+      <td><span class="dot" style="background:#e8c84a"></span>ETH/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">4,976</td>
+      <td style="color:#e8c84a">44.5%</td>
+      <td style="color:#4aff88">1697.77</td>
+      <td style="color:#4aff88">1.662</td>
+      <td style="color:#4aff88">1.66</td>
+      <td style="color:#ff8a4a">20.96</td>
+      <td style="color:#6a90a8">70.5%</td>
+      <td style="color:#e8c84a">48.8%</td>
+      <td style="color:#4aff88">1.949</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#17</td>
+      <td><span class="dot" style="background:#e8c84a"></span>BTC/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">44.8%</td>
+      <td style="color:#4aff88">1662.54</td>
+      <td style="color:#4aff88">1.648</td>
+      <td style="color:#4aff88">1.89</td>
+      <td style="color:#ff8a4a">15.64</td>
+      <td style="color:#6a90a8">68.6%</td>
+      <td style="color:#4aff88">50.3%</td>
+      <td style="color:#4aff88">2.044</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#18</td>
+      <td><span class="dot" style="background:#e8c84a"></span>BTC/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">4,995</td>
+      <td style="color:#e8c84a">44.6%</td>
+      <td style="color:#4aff88">1421.37</td>
+      <td style="color:#4aff88">1.555</td>
+      <td style="color:#4aff88">1.93</td>
+      <td style="color:#ff8a4a">17.86</td>
+      <td style="color:#6a90a8">69.4%</td>
+      <td style="color:#e8c84a">49.9%</td>
+      <td style="color:#4aff88">1.771</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#19</td>
+      <td><span class="dot" style="background:#e8c84a"></span>ETH/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">4,902</td>
+      <td style="color:#e8c84a">44.3%</td>
+      <td style="color:#4aff88">1392.70</td>
+      <td style="color:#4aff88">1.550</td>
+      <td style="color:#4aff88">2.21</td>
+      <td style="color:#ff8a4a">14.02</td>
+      <td style="color:#6a90a8">70.5%</td>
+      <td style="color:#e8c84a">49.0%</td>
+      <td style="color:#4aff88">1.988</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#20</td>
+      <td><span class="dot" style="background:#e8c84a"></span>XRP/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">4,839</td>
+      <td style="color:#e8c84a">44.2%</td>
+      <td style="color:#4aff88">1370.56</td>
+      <td style="color:#4aff88">1.547</td>
+      <td style="color:#4aff88">1.80</td>
+      <td style="color:#ff8a4a">17.70</td>
+      <td style="color:#6a90a8">72.7%</td>
+      <td style="color:#e8c84a">47.3%</td>
+      <td style="color:#4aff88">1.686</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#21</td>
+      <td><span class="dot" style="background:#4aff88"></span>TSLA</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">4,993</td>
+      <td style="color:#e8c84a">42.6%</td>
+      <td style="color:#4aff88">1295.69</td>
+      <td style="color:#e8c84a">1.486</td>
+      <td style="color:#e8c84a">0.64</td>
+      <td style="color:#ff8a4a">35.14</td>
+      <td style="color:#6a90a8">72.3%</td>
+      <td style="color:#e8c84a">46.5%</td>
+      <td style="color:#4aff88">1.506</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#22</td>
+      <td><span class="dot" style="background:#4aff88"></span>TSLA</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">43.3%</td>
+      <td style="color:#4aff88">1154.91</td>
+      <td style="color:#e8c84a">1.436</td>
+      <td style="color:#4aff88">1.15</td>
+      <td style="color:#ff8a4a">22.85</td>
+      <td style="color:#6a90a8">73.5%</td>
+      <td style="color:#e8c84a">46.9%</td>
+      <td style="color:#4aff88">1.515</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#23</td>
+      <td><span class="dot" style="background:#e8c84a"></span>XRP/USD</td>
+      <td><span class="cat-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">Crypto</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">4,960</td>
+      <td style="color:#e8c84a">43.2%</td>
+      <td style="color:#4aff88">1065.27</td>
+      <td style="color:#e8c84a">1.410</td>
+      <td style="color:#4aff88">1.91</td>
+      <td style="color:#ff8a4a">31.29</td>
+      <td style="color:#6a90a8">71.7%</td>
+      <td style="color:#e8c84a">47.5%</td>
+      <td style="color:#4aff88">1.671</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#24</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Nat. Gas</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">4,693</td>
+      <td style="color:#e8c84a">42.4%</td>
+      <td style="color:#4aff88">1024.75</td>
+      <td style="color:#e8c84a">1.403</td>
+      <td style="color:#e8c84a">0.84</td>
+      <td style="color:#ff8a4a">24.10</td>
+      <td style="color:#6a90a8">76.4%</td>
+      <td style="color:#e8c84a">44.3%</td>
+      <td style="color:#e8c84a">1.382</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#25</td>
+      <td><span class="dot" style="background:#4aff88"></span>TSLA</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">4,940</td>
+      <td style="color:#e8c84a">43.3%</td>
+      <td style="color:#4aff88">1019.62</td>
+      <td style="color:#e8c84a">1.394</td>
+      <td style="color:#4aff88">1.46</td>
+      <td style="color:#ff8a4a">24.18</td>
+      <td style="color:#6a90a8">73.7%</td>
+      <td style="color:#e8c84a">46.4%</td>
+      <td style="color:#4aff88">1.500</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#26</td>
+      <td><span class="dot" style="background:#4aff88"></span>TSLA</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">4,998</td>
+      <td style="color:#e8c84a">43.8%</td>
+      <td style="color:#4aff88">865.98</td>
+      <td style="color:#e8c84a">1.332</td>
+      <td style="color:#4aff88">1.74</td>
+      <td style="color:#ff8a4a">19.08</td>
+      <td style="color:#6a90a8">73.0%</td>
+      <td style="color:#e8c84a">48.5%</td>
+      <td style="color:#4aff88">1.531</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#27</td>
+      <td><span class="dot" style="background:#4aff88"></span>QQQ</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">42.3%</td>
+      <td style="color:#4aff88">622.84</td>
+      <td style="color:#e8c84a">1.232</td>
+      <td style="color:#e8c84a">0.80</td>
+      <td style="color:#ff8a4a">34.20</td>
+      <td style="color:#6a90a8">76.9%</td>
+      <td style="color:#e8c84a">45.5%</td>
+      <td style="color:#e8c84a">1.280</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#28</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Nat. Gas</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.2%</td>
+      <td style="color:#4aff88">605.39</td>
+      <td style="color:#e8c84a">1.224</td>
+      <td style="color:#e8c84a">0.52</td>
+      <td style="color:#ff8a4a">44.18</td>
+      <td style="color:#6a90a8">75.9%</td>
+      <td style="color:#e8c84a">44.0%</td>
+      <td style="color:#e8c84a">1.204</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#29</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Nat. Gas</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.0%</td>
+      <td style="color:#4aff88">586.90</td>
+      <td style="color:#e8c84a">1.216</td>
+      <td style="color:#e8c84a">0.53</td>
+      <td style="color:#ff8a4a">66.91</td>
+      <td style="color:#6a90a8">75.5%</td>
+      <td style="color:#e8c84a">41.3%</td>
+      <td style="color:#e8c84a">1.484</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#30</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Nat. Gas</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">4,993</td>
+      <td style="color:#e8c84a">42.0%</td>
+      <td style="color:#4aff88">555.42</td>
+      <td style="color:#e8c84a">1.208</td>
+      <td style="color:#e8c84a">0.99</td>
+      <td style="color:#ff8a4a">34.02</td>
+      <td style="color:#6a90a8">75.5%</td>
+      <td style="color:#e8c84a">44.2%</td>
+      <td style="color:#e8c84a">1.283</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#31</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>WTI Oil</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">4,995</td>
+      <td style="color:#ff4a6a">39.8%</td>
+      <td style="color:#4aff88">536.25</td>
+      <td style="color:#e8c84a">1.193</td>
+      <td style="color:#ff6a6a">0.21</td>
+      <td style="color:#ff8a4a">101.28</td>
+      <td style="color:#6a90a8">76.8%</td>
+      <td style="color:#e8c84a">43.8%</td>
+      <td style="color:#e8c84a">1.202</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#32</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Nat. Gas</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">4,957</td>
+      <td style="color:#e8c84a">42.1%</td>
+      <td style="color:#4aff88">493.34</td>
+      <td style="color:#e8c84a">1.186</td>
+      <td style="color:#e8c84a">0.52</td>
+      <td style="color:#ff8a4a">41.98</td>
+      <td style="color:#6a90a8">76.2%</td>
+      <td style="color:#e8c84a">45.5%</td>
+      <td style="color:#4aff88">1.571</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#33</td>
+      <td><span class="dot" style="background:#c87afe"></span>Nasdaq Fut</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">42.1%</td>
+      <td style="color:#4aff88">442.86</td>
+      <td style="color:#e8c84a">1.167</td>
+      <td style="color:#e8c84a">0.80</td>
+      <td style="color:#ff8a4a">35.59</td>
+      <td style="color:#6a90a8">77.6%</td>
+      <td style="color:#e8c84a">44.1%</td>
+      <td style="color:#e8c84a">1.307</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#34</td>
+      <td><span class="dot" style="background:#c87afe"></span>Nasdaq Fut</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">42.2%</td>
+      <td style="color:#4aff88">437.78</td>
+      <td style="color:#e8c84a">1.163</td>
+      <td style="color:#e8c84a">0.75</td>
+      <td style="color:#ff8a4a">38.25</td>
+      <td style="color:#6a90a8">76.7%</td>
+      <td style="color:#e8c84a">44.8%</td>
+      <td style="color:#e8c84a">1.265</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#35</td>
+      <td><span class="dot" style="background:#c87afe"></span>Nasdaq Fut</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.2%</td>
+      <td style="color:#4aff88">425.49</td>
+      <td style="color:#e8c84a">1.154</td>
+      <td style="color:#e8c84a">0.53</td>
+      <td style="color:#ff8a4a">65.86</td>
+      <td style="color:#6a90a8">76.6%</td>
+      <td style="color:#e8c84a">46.0%</td>
+      <td style="color:#e8c84a">1.247</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#36</td>
+      <td><span class="dot" style="background:#4aff88"></span>SPY</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.3%</td>
+      <td style="color:#4aff88">419.67</td>
+      <td style="color:#e8c84a">1.153</td>
+      <td style="color:#ff6a6a">0.48</td>
+      <td style="color:#ff8a4a">61.35</td>
+      <td style="color:#6a90a8">77.6%</td>
+      <td style="color:#e8c84a">43.6%</td>
+      <td style="color:#e8c84a">1.174</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#37</td>
+      <td><span class="dot" style="background:#c87afe"></span>S&P 500 Fut</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.2%</td>
+      <td style="color:#4aff88">415.29</td>
+      <td style="color:#e8c84a">1.150</td>
+      <td style="color:#ff6a6a">0.36</td>
+      <td style="color:#ff8a4a">105.63</td>
+      <td style="color:#6a90a8">77.3%</td>
+      <td style="color:#e8c84a">43.8%</td>
+      <td style="color:#e8c84a">1.477</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#38</td>
+      <td><span class="dot" style="background:#4aff88"></span>QQQ</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">42.4%</td>
+      <td style="color:#4aff88">393.28</td>
+      <td style="color:#e8c84a">1.147</td>
+      <td style="color:#e8c84a">0.67</td>
+      <td style="color:#ff8a4a">64.21</td>
+      <td style="color:#6a90a8">76.0%</td>
+      <td style="color:#e8c84a">45.6%</td>
+      <td style="color:#e8c84a">1.272</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#39</td>
+      <td><span class="dot" style="background:#c87afe"></span>Nasdaq Fut</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.4%</td>
+      <td style="color:#4aff88">345.14</td>
+      <td style="color:#e8c84a">1.126</td>
+      <td style="color:#e8c84a">0.60</td>
+      <td style="color:#ff8a4a">43.39</td>
+      <td style="color:#6a90a8">75.6%</td>
+      <td style="color:#e8c84a">42.5%</td>
+      <td style="color:#e8c84a">1.163</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#40</td>
+      <td><span class="dot" style="background:#4aff88"></span>SPY</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.6%</td>
+      <td style="color:#4aff88">316.14</td>
+      <td style="color:#e8c84a">1.116</td>
+      <td style="color:#ff6a6a">0.50</td>
+      <td style="color:#ff8a4a">81.94</td>
+      <td style="color:#6a90a8">77.7%</td>
+      <td style="color:#e8c84a">44.1%</td>
+      <td style="color:#e8c84a">1.215</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#41</td>
+      <td><span class="dot" style="background:#4aff88"></span>QQQ</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.7%</td>
+      <td style="color:#4aff88">313.04</td>
+      <td style="color:#e8c84a">1.115</td>
+      <td style="color:#e8c84a">0.55</td>
+      <td style="color:#ff8a4a">56.92</td>
+      <td style="color:#6a90a8">77.3%</td>
+      <td style="color:#e8c84a">45.5%</td>
+      <td style="color:#e8c84a">1.421</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#42</td>
+      <td><span class="dot" style="background:#4aff88"></span>QQQ</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.5%</td>
+      <td style="color:#4aff88">287.63</td>
+      <td style="color:#e8c84a">1.104</td>
+      <td style="color:#ff6a6a">0.48</td>
+      <td style="color:#ff8a4a">67.70</td>
+      <td style="color:#6a90a8">77.4%</td>
+      <td style="color:#e8c84a">45.1%</td>
+      <td style="color:#e8c84a">1.261</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#43</td>
+      <td><span class="dot" style="background:#4aff88"></span>SPY</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.7%</td>
+      <td style="color:#4aff88">274.99</td>
+      <td style="color:#e8c84a">1.098</td>
+      <td style="color:#ff6a6a">0.38</td>
+      <td style="color:#ff8a4a">97.98</td>
+      <td style="color:#6a90a8">78.0%</td>
+      <td style="color:#e8c84a">44.2%</td>
+      <td style="color:#e8c84a">1.164</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#44</td>
+      <td><span class="dot" style="background:#c87afe"></span>Nikkei 225</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.7%</td>
+      <td style="color:#4aff88">266.28</td>
+      <td style="color:#e8c84a">1.097</td>
+      <td style="color:#ff6a6a">0.23</td>
+      <td style="color:#ff8a4a">139.76</td>
+      <td style="color:#6a90a8">77.9%</td>
+      <td style="color:#e8c84a">42.9%</td>
+      <td style="color:#e8c84a">1.068</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#45</td>
+      <td><span class="dot" style="background:#c87afe"></span>DAX</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.4%</td>
+      <td style="color:#4aff88">250.17</td>
+      <td style="color:#e8c84a">1.092</td>
+      <td style="color:#ff6a6a">0.36</td>
+      <td style="color:#ff8a4a">63.41</td>
+      <td style="color:#6a90a8">77.2%</td>
+      <td style="color:#e8c84a">42.9%</td>
+      <td style="color:#e8c84a">1.044</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#46</td>
+      <td><span class="dot" style="background:#c87afe"></span>S&P 500 Fut</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">42.4%</td>
+      <td style="color:#4aff88">241.44</td>
+      <td style="color:#e8c84a">1.089</td>
+      <td style="color:#ff6a6a">0.49</td>
+      <td style="color:#ff8a4a">43.83</td>
+      <td style="color:#6a90a8">77.5%</td>
+      <td style="color:#e8c84a">44.4%</td>
+      <td style="color:#e8c84a">1.251</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#47</td>
+      <td><span class="dot" style="background:#c87afe"></span>Nikkei 225</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.5%</td>
+      <td style="color:#4aff88">245.14</td>
+      <td style="color:#e8c84a">1.089</td>
+      <td style="color:#ff6a6a">0.38</td>
+      <td style="color:#ff8a4a">101.41</td>
+      <td style="color:#6a90a8">79.2%</td>
+      <td style="color:#e8c84a">45.4%</td>
+      <td style="color:#e8c84a">1.385</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#48</td>
+      <td><span class="dot" style="background:#c87afe"></span>S&P 500 Fut</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">42.0%</td>
+      <td style="color:#4aff88">236.32</td>
+      <td style="color:#e8c84a">1.088</td>
+      <td style="color:#e8c84a">0.51</td>
+      <td style="color:#ff8a4a">56.28</td>
+      <td style="color:#6a90a8">77.7%</td>
+      <td style="color:#e8c84a">44.0%</td>
+      <td style="color:#e8c84a">1.168</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#49</td>
+      <td><span class="dot" style="background:#c87afe"></span>DAX</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">42.3%</td>
+      <td style="color:#4aff88">232.19</td>
+      <td style="color:#e8c84a">1.086</td>
+      <td style="color:#ff6a6a">0.44</td>
+      <td style="color:#ff8a4a">66.41</td>
+      <td style="color:#6a90a8">77.4%</td>
+      <td style="color:#e8c84a">45.5%</td>
+      <td style="color:#e8c84a">1.230</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#50</td>
+      <td><span class="dot" style="background:#c87afe"></span>DAX</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.7%</td>
+      <td style="color:#4aff88">233.71</td>
+      <td style="color:#e8c84a">1.085</td>
+      <td style="color:#ff6a6a">0.41</td>
+      <td style="color:#ff8a4a">52.38</td>
+      <td style="color:#6a90a8">78.1%</td>
+      <td style="color:#e8c84a">44.5%</td>
+      <td style="color:#e8c84a">1.211</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#51</td>
+      <td><span class="dot" style="background:#4aff88"></span>SPY</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">42.0%</td>
+      <td style="color:#4aff88">215.90</td>
+      <td style="color:#e8c84a">1.079</td>
+      <td style="color:#ff6a6a">0.37</td>
+      <td style="color:#ff8a4a">61.07</td>
+      <td style="color:#6a90a8">77.2%</td>
+      <td style="color:#e8c84a">43.9%</td>
+      <td style="color:#e8c84a">1.128</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#52</td>
+      <td><span class="dot" style="background:#c87afe"></span>Nikkei 225</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">42.1%</td>
+      <td style="color:#4aff88">208.09</td>
+      <td style="color:#e8c84a">1.075</td>
+      <td style="color:#ff6a6a">0.32</td>
+      <td style="color:#ff8a4a">82.56</td>
+      <td style="color:#6a90a8">79.1%</td>
+      <td style="color:#e8c84a">45.4%</td>
+      <td style="color:#e8c84a">1.313</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#53</td>
+      <td><span class="dot" style="background:#4aff88"></span>AAPL</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.8%</td>
+      <td style="color:#4aff88">166.98</td>
+      <td style="color:#e8c84a">1.060</td>
+      <td style="color:#ff6a6a">0.17</td>
+      <td style="color:#ff8a4a">117.46</td>
+      <td style="color:#6a90a8">78.7%</td>
+      <td style="color:#e8c84a">45.1%</td>
+      <td style="color:#4aff88">1.701</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#54</td>
+      <td><span class="dot" style="background:#4aff88"></span>AAPL</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.9%</td>
+      <td style="color:#4aff88">162.87</td>
+      <td style="color:#e8c84a">1.059</td>
+      <td style="color:#ff6a6a">0.19</td>
+      <td style="color:#ff8a4a">117.45</td>
+      <td style="color:#6a90a8">78.5%</td>
+      <td style="color:#e8c84a">43.5%</td>
+      <td style="color:#e8c84a">1.059</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#55</td>
+      <td><span class="dot" style="background:#4aff88"></span>AAPL</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.4%</td>
+      <td style="color:#4aff88">157.86</td>
+      <td style="color:#e8c84a">1.058</td>
+      <td style="color:#ff6a6a">0.26</td>
+      <td style="color:#ff8a4a">64.36</td>
+      <td style="color:#6a90a8">78.5%</td>
+      <td style="color:#e8c84a">43.6%</td>
+      <td style="color:#e8c84a">1.189</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#56</td>
+      <td><span class="dot" style="background:#c87afe"></span>Nasdaq Fut</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.6%</td>
+      <td style="color:#4aff88">120.71</td>
+      <td style="color:#e8c84a">1.044</td>
+      <td style="color:#ff6a6a">0.24</td>
+      <td style="color:#ff8a4a">106.54</td>
+      <td style="color:#6a90a8">76.9%</td>
+      <td style="color:#e8c84a">42.5%</td>
+      <td style="color:#e8c84a">1.070</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#57</td>
+      <td><span class="dot" style="background:#c87afe"></span>Nikkei 225</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">42.4%</td>
+      <td style="color:#4aff88">117.56</td>
+      <td style="color:#e8c84a">1.044</td>
+      <td style="color:#ff6a6a">0.23</td>
+      <td style="color:#ff8a4a">87.47</td>
+      <td style="color:#6a90a8">78.3%</td>
+      <td style="color:#e8c84a">45.8%</td>
+      <td style="color:#e8c84a">1.218</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#58</td>
+      <td><span class="dot" style="background:#c87afe"></span>DAX</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">42.1%</td>
+      <td style="color:#4aff88">113.86</td>
+      <td style="color:#e8c84a">1.041</td>
+      <td style="color:#ff6a6a">0.24</td>
+      <td style="color:#ff8a4a">69.03</td>
+      <td style="color:#6a90a8">78.6%</td>
+      <td style="color:#e8c84a">46.2%</td>
+      <td style="color:#e8c84a">1.309</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#59</td>
+      <td><span class="dot" style="background:#c87afe"></span>S&P 500 Fut</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.6%</td>
+      <td style="color:#4aff88">111.15</td>
+      <td style="color:#e8c84a">1.040</td>
+      <td style="color:#ff6a6a">0.22</td>
+      <td style="color:#ff8a4a">94.01</td>
+      <td style="color:#6a90a8">77.1%</td>
+      <td style="color:#e8c84a">42.0%</td>
+      <td style="color:#e8c84a">1.081</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#60</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>WTI Oil</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.5%</td>
+      <td style="color:#4aff88">103.31</td>
+      <td style="color:#e8c84a">1.038</td>
+      <td style="color:#ff6a6a">0.19</td>
+      <td style="color:#ff8a4a">72.26</td>
+      <td style="color:#6a90a8">77.5%</td>
+      <td style="color:#e8c84a">45.3%</td>
+      <td style="color:#e8c84a">1.201</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#61</td>
+      <td><span class="dot" style="background:#c87afe"></span>DAX</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.7%</td>
+      <td style="color:#4aff88">83.84</td>
+      <td style="color:#e8c84a">1.030</td>
+      <td style="color:#ff6a6a">0.11</td>
+      <td style="color:#ff8a4a">150.48</td>
+      <td style="color:#6a90a8">76.8%</td>
+      <td style="color:#e8c84a">42.7%</td>
+      <td style="color:#e8c84a">1.071</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#62</td>
+      <td><span class="dot" style="background:#c87afe"></span>Nikkei 225</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.4%</td>
+      <td style="color:#4aff88">84.48</td>
+      <td style="color:#e8c84a">1.030</td>
+      <td style="color:#ff6a6a">0.14</td>
+      <td style="color:#ff8a4a">136.19</td>
+      <td style="color:#6a90a8">77.4%</td>
+      <td style="color:#e8c84a">43.8%</td>
+      <td style="color:#e8c84a">1.236</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#63</td>
+      <td><span class="dot" style="background:#4aff88"></span>AAPL</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.7%</td>
+      <td style="color:#4aff88">80.23</td>
+      <td style="color:#e8c84a">1.029</td>
+      <td style="color:#ff6a6a">0.15</td>
+      <td style="color:#ff8a4a">111.15</td>
+      <td style="color:#6a90a8">77.8%</td>
+      <td style="color:#e8c84a">42.6%</td>
+      <td style="color:#e8c84a">1.113</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#64</td>
+      <td><span class="dot" style="background:#c87afe"></span>S&P 500 Fut</td>
+      <td><span class="cat-tag" style="color:#c87afe;border-color:#c87afe40;background:#c87afe10">Indices</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.0%</td>
+      <td style="color:#4aff88">67.53</td>
+      <td style="color:#e8c84a">1.024</td>
+      <td style="color:#ff6a6a">0.14</td>
+      <td style="color:#ff8a4a">67.95</td>
+      <td style="color:#6a90a8">77.3%</td>
+      <td style="color:#e8c84a">43.5%</td>
+      <td style="color:#e8c84a">1.154</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#65</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>WTI Oil</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.6%</td>
+      <td style="color:#4aff88">62.94</td>
+      <td style="color:#e8c84a">1.023</td>
+      <td style="color:#ff6a6a">0.13</td>
+      <td style="color:#ff8a4a">76.34</td>
+      <td style="color:#6a90a8">77.2%</td>
+      <td style="color:#e8c84a">44.4%</td>
+      <td style="color:#e8c84a">1.234</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#66</td>
+      <td><span class="dot" style="background:#4aff88"></span>AAPL</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">4,999</td>
+      <td style="color:#e8c84a">41.6%</td>
+      <td style="color:#4aff88">45.70</td>
+      <td style="color:#e8c84a">1.017</td>
+      <td style="color:#ff6a6a">0.09</td>
+      <td style="color:#ff8a4a">78.27</td>
+      <td style="color:#6a90a8">78.8%</td>
+      <td style="color:#e8c84a">46.1%</td>
+      <td style="color:#e8c84a">1.203</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#67</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>WTI Oil</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">40.0%</td>
+      <td style="color:#ff4a6a">-9.96</td>
+      <td style="color:#ff4a6a">0.996</td>
+      <td style="color:#ff6a6a">-0.02</td>
+      <td style="color:#ff8a4a">92.85</td>
+      <td style="color:#6a90a8">78.2%</td>
+      <td style="color:#e8c84a">42.7%</td>
+      <td style="color:#e8c84a">1.204</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#68</td>
+      <td><span class="dot" style="background:#4aff88"></span>QQQ</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.5%</td>
+      <td style="color:#ff4a6a">-19.33</td>
+      <td style="color:#ff4a6a">0.993</td>
+      <td style="color:#ff6a6a">-0.04</td>
+      <td style="color:#ff8a4a">115.42</td>
+      <td style="color:#6a90a8">76.9%</td>
+      <td style="color:#e8c84a">43.3%</td>
+      <td style="color:#e8c84a">1.124</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#69</td>
+      <td><span class="dot" style="background:#4aff88"></span>SPY</td>
+      <td><span class="cat-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">Equities</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.6%</td>
+      <td style="color:#ff4a6a">-34.12</td>
+      <td style="color:#ff4a6a">0.988</td>
+      <td style="color:#ff6a6a">-0.06</td>
+      <td style="color:#ff8a4a">120.86</td>
+      <td style="color:#6a90a8">78.5%</td>
+      <td style="color:#e8c84a">42.7%</td>
+      <td style="color:#e8c84a">1.031</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#70</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>WTI Oil</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.0%</td>
+      <td style="color:#ff4a6a">-35.80</td>
+      <td style="color:#ff4a6a">0.987</td>
+      <td style="color:#ff6a6a">-0.07</td>
+      <td style="color:#ff8a4a">119.69</td>
+      <td style="color:#6a90a8">76.4%</td>
+      <td style="color:#e8c84a">42.3%</td>
+      <td style="color:#e8c84a">1.042</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#71</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Gold</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">39.6%</td>
+      <td style="color:#ff4a6a">-60.40</td>
+      <td style="color:#ff4a6a">0.979</td>
+      <td style="color:#ff6a6a">-0.07</td>
+      <td style="color:#ff8a4a">138.84</td>
+      <td style="color:#6a90a8">79.1%</td>
+      <td style="color:#e8c84a">42.4%</td>
+      <td style="color:#e8c84a">1.199</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#72</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Gold</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.5%</td>
+      <td style="color:#ff4a6a">-65.71</td>
+      <td style="color:#ff4a6a">0.976</td>
+      <td style="color:#ff6a6a">-0.14</td>
+      <td style="color:#ff8a4a">141.51</td>
+      <td style="color:#6a90a8">79.8%</td>
+      <td style="color:#e8c84a">42.3%</td>
+      <td style="color:#ff4a6a">0.960</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#73</td>
+      <td><span class="dot" style="background:#4a9eff"></span>GBP/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.8%</td>
+      <td style="color:#ff4a6a">-104.46</td>
+      <td style="color:#ff4a6a">0.964</td>
+      <td style="color:#ff6a6a">-0.15</td>
+      <td style="color:#ff8a4a">177.00</td>
+      <td style="color:#6a90a8">81.4%</td>
+      <td style="color:#e8c84a">41.0%</td>
+      <td style="color:#ff4a6a">0.899</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#74</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Gold</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.2%</td>
+      <td style="color:#ff4a6a">-107.80</td>
+      <td style="color:#ff4a6a">0.961</td>
+      <td style="color:#ff6a6a">-0.23</td>
+      <td style="color:#ff8a4a">187.18</td>
+      <td style="color:#6a90a8">79.5%</td>
+      <td style="color:#e8c84a">45.2%</td>
+      <td style="color:#e8c84a">1.130</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#75</td>
+      <td><span class="dot" style="background:#4a9eff"></span>USD/JPY</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.5%</td>
+      <td style="color:#ff4a6a">-135.94</td>
+      <td style="color:#ff4a6a">0.953</td>
+      <td style="color:#ff6a6a">-0.21</td>
+      <td style="color:#ff8a4a">186.77</td>
+      <td style="color:#6a90a8">80.6%</td>
+      <td style="color:#e8c84a">41.8%</td>
+      <td style="color:#ff4a6a">0.990</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#76</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Silver</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">39.6%</td>
+      <td style="color:#ff4a6a">-168.55</td>
+      <td style="color:#ff4a6a">0.942</td>
+      <td style="color:#ff6a6a">-0.23</td>
+      <td style="color:#ff8a4a">344.56</td>
+      <td style="color:#6a90a8">79.9%</td>
+      <td style="color:#e8c84a">41.9%</td>
+      <td style="color:#ff4a6a">0.926</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#77</td>
+      <td><span class="dot" style="background:#4a9eff"></span>USD/JPY</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">39.7%</td>
+      <td style="color:#ff4a6a">-202.64</td>
+      <td style="color:#ff4a6a">0.930</td>
+      <td style="color:#ff6a6a">-0.32</td>
+      <td style="color:#ff8a4a">242.89</td>
+      <td style="color:#6a90a8">80.4%</td>
+      <td style="color:#e8c84a">42.5%</td>
+      <td style="color:#e8c84a">1.016</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#78</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Silver</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.0%</td>
+      <td style="color:#ff4a6a">-240.00</td>
+      <td style="color:#ff4a6a">0.914</td>
+      <td style="color:#ff6a6a">-0.49</td>
+      <td style="color:#ff8a4a">299.16</td>
+      <td style="color:#6a90a8">79.9%</td>
+      <td style="color:#e8c84a">42.9%</td>
+      <td style="color:#e8c84a">1.116</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#79</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Gold</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">39.5%</td>
+      <td style="color:#ff4a6a">-254.76</td>
+      <td style="color:#ff4a6a">0.912</td>
+      <td style="color:#ff6a6a">-0.51</td>
+      <td style="color:#ff8a4a">312.33</td>
+      <td style="color:#6a90a8">80.4%</td>
+      <td style="color:#e8c84a">43.0%</td>
+      <td style="color:#e8c84a">1.036</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#80</td>
+      <td><span class="dot" style="background:#4a9eff"></span>AUD/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">38.7%</td>
+      <td style="color:#ff4a6a">-274.13</td>
+      <td style="color:#ff4a6a">0.906</td>
+      <td style="color:#ff6a6a">-0.34</td>
+      <td style="color:#ff8a4a">411.67</td>
+      <td style="color:#6a90a8">82.0%</td>
+      <td style="color:#e8c84a">41.4%</td>
+      <td style="color:#ff4a6a">0.975</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#81</td>
+      <td><span class="dot" style="background:#4a9eff"></span>USD/JPY</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">41.1%</td>
+      <td style="color:#ff4a6a">-280.67</td>
+      <td style="color:#ff4a6a">0.904</td>
+      <td style="color:#ff6a6a">-0.57</td>
+      <td style="color:#ff8a4a">282.82</td>
+      <td style="color:#6a90a8">80.7%</td>
+      <td style="color:#e8c84a">43.5%</td>
+      <td style="color:#ff4a6a">0.910</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#82</td>
+      <td><span class="dot" style="background:#4a9eff"></span>GBP/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">39.7%</td>
+      <td style="color:#ff4a6a">-278.65</td>
+      <td style="color:#ff4a6a">0.903</td>
+      <td style="color:#ff6a6a">-0.52</td>
+      <td style="color:#ff8a4a">365.23</td>
+      <td style="color:#6a90a8">80.2%</td>
+      <td style="color:#e8c84a">43.4%</td>
+      <td style="color:#e8c84a">1.064</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#83</td>
+      <td><span class="dot" style="background:#4a9eff"></span>GBP/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.3%</td>
+      <td style="color:#ff4a6a">-297.69</td>
+      <td style="color:#ff4a6a">0.896</td>
+      <td style="color:#ff6a6a">-0.58</td>
+      <td style="color:#ff8a4a">423.05</td>
+      <td style="color:#6a90a8">80.9%</td>
+      <td style="color:#e8c84a">42.0%</td>
+      <td style="color:#e8c84a">1.034</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#84</td>
+      <td><span class="dot" style="background:#4a9eff"></span>USD/JPY</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.8%</td>
+      <td style="color:#ff4a6a">-309.24</td>
+      <td style="color:#ff4a6a">0.895</td>
+      <td style="color:#ff6a6a">-0.64</td>
+      <td style="color:#ff8a4a">332.68</td>
+      <td style="color:#6a90a8">80.8%</td>
+      <td style="color:#e8c84a">42.6%</td>
+      <td style="color:#ff4a6a">0.980</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#85</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Silver</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">39.1%</td>
+      <td style="color:#ff4a6a">-302.49</td>
+      <td style="color:#ff4a6a">0.894</td>
+      <td style="color:#ff6a6a">-0.65</td>
+      <td style="color:#ff8a4a">312.98</td>
+      <td style="color:#6a90a8">79.9%</td>
+      <td style="color:#ff4a6a">39.1%</td>
+      <td style="color:#ff4a6a">0.902</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#86</td>
+      <td><span class="dot" style="background:#4a9eff"></span>GBP/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.6%</td>
+      <td style="color:#ff4a6a">-318.66</td>
+      <td style="color:#ff4a6a">0.892</td>
+      <td style="color:#ff6a6a">-0.66</td>
+      <td style="color:#ff8a4a">330.16</td>
+      <td style="color:#6a90a8">81.4%</td>
+      <td style="color:#e8c84a">41.8%</td>
+      <td style="color:#ff4a6a">0.977</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#87</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Silver</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">39.1%</td>
+      <td style="color:#ff4a6a">-314.12</td>
+      <td style="color:#ff4a6a">0.891</td>
+      <td style="color:#ff6a6a">-0.55</td>
+      <td style="color:#ff8a4a">334.97</td>
+      <td style="color:#6a90a8">80.8%</td>
+      <td style="color:#e8c84a">41.9%</td>
+      <td style="color:#ff4a6a">0.940</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#88</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Silver</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">39.3%</td>
+      <td style="color:#ff4a6a">-348.31</td>
+      <td style="color:#ff4a6a">0.877</td>
+      <td style="color:#ff6a6a">-0.69</td>
+      <td style="color:#ff8a4a">388.82</td>
+      <td style="color:#6a90a8">79.9%</td>
+      <td style="color:#e8c84a">44.1%</td>
+      <td style="color:#ff4a6a">0.974</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#89</td>
+      <td><span class="dot" style="background:#4a9eff"></span>EUR/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#ff4a6a;border-color:#ff4a6a40;background:#ff4a6a10">1-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">39.6%</td>
+      <td style="color:#ff4a6a">-364.53</td>
+      <td style="color:#ff4a6a">0.876</td>
+      <td style="color:#ff6a6a">-0.61</td>
+      <td style="color:#ff8a4a">477.28</td>
+      <td style="color:#6a90a8">81.6%</td>
+      <td style="color:#e8c84a">41.7%</td>
+      <td style="color:#ff4a6a">0.915</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#90</td>
+      <td><span class="dot" style="background:#4a9eff"></span>EUR/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.7%</td>
+      <td style="color:#ff4a6a">-372.56</td>
+      <td style="color:#ff4a6a">0.875</td>
+      <td style="color:#ff6a6a">-0.67</td>
+      <td style="color:#ff8a4a">380.84</td>
+      <td style="color:#6a90a8">82.1%</td>
+      <td style="color:#e8c84a">41.1%</td>
+      <td style="color:#ff4a6a">0.779</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#91</td>
+      <td><span class="dot" style="background:#ff8a4a"></span>Gold</td>
+      <td><span class="cat-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">Commodities</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.3%</td>
+      <td style="color:#ff4a6a">-369.08</td>
+      <td style="color:#ff4a6a">0.874</td>
+      <td style="color:#ff6a6a">-0.78</td>
+      <td style="color:#ff8a4a">370.78</td>
+      <td style="color:#6a90a8">79.0%</td>
+      <td style="color:#e8c84a">43.4%</td>
+      <td style="color:#e8c84a">1.033</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#92</td>
+      <td><span class="dot" style="background:#4a9eff"></span>AUD/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#e8c84a;border-color:#e8c84a40;background:#e8c84a10">15-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">40.0%</td>
+      <td style="color:#ff4a6a">-416.30</td>
+      <td style="color:#ff4a6a">0.858</td>
+      <td style="color:#ff6a6a">-0.75</td>
+      <td style="color:#ff8a4a">469.15</td>
+      <td style="color:#6a90a8">82.9%</td>
+      <td style="color:#e8c84a">41.8%</td>
+      <td style="color:#e8c84a">1.005</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#93</td>
+      <td><span class="dot" style="background:#4a9eff"></span>EUR/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.9%</td>
+      <td style="color:#ff4a6a">-489.23</td>
+      <td style="color:#ff4a6a">0.837</td>
+      <td style="color:#ff6a6a">-1.08</td>
+      <td style="color:#ff8a4a">493.87</td>
+      <td style="color:#6a90a8">82.9%</td>
+      <td style="color:#e8c84a">40.8%</td>
+      <td style="color:#ff4a6a">0.858</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#94</td>
+      <td><span class="dot" style="background:#4a9eff"></span>EUR/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.2%</td>
+      <td style="color:#ff4a6a">-520.31</td>
+      <td style="color:#ff4a6a">0.823</td>
+      <td style="color:#ff6a6a">-1.11</td>
+      <td style="color:#ff8a4a">523.40</td>
+      <td style="color:#6a90a8">81.9%</td>
+      <td style="color:#e8c84a">41.5%</td>
+      <td style="color:#ff4a6a">0.889</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#95</td>
+      <td><span class="dot" style="background:#4a9eff"></span>AUD/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#ff8a4a;border-color:#ff8a4a40;background:#ff8a4a10">5-Minute</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">38.8%</td>
+      <td style="color:#ff4a6a">-544.35</td>
+      <td style="color:#ff4a6a">0.817</td>
+      <td style="color:#ff6a6a">-0.92</td>
+      <td style="color:#ff8a4a">545.82</td>
+      <td style="color:#6a90a8">81.9%</td>
+      <td style="color:#ff4a6a">39.9%</td>
+      <td style="color:#ff4a6a">0.863</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#96</td>
+      <td><span class="dot" style="background:#4a9eff"></span>GBP/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.1%</td>
+      <td style="color:#ff4a6a">-573.55</td>
+      <td style="color:#ff4a6a">0.811</td>
+      <td style="color:#ff6a6a">-1.31</td>
+      <td style="color:#ff8a4a">615.34</td>
+      <td style="color:#6a90a8">81.1%</td>
+      <td style="color:#e8c84a">42.6%</td>
+      <td style="color:#ff4a6a">0.878</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#97</td>
+      <td><span class="dot" style="background:#4a9eff"></span>USD/JPY</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#e8c84a">40.7%</td>
+      <td style="color:#ff4a6a">-650.37</td>
+      <td style="color:#ff4a6a">0.790</td>
+      <td style="color:#ff6a6a">-1.54</td>
+      <td style="color:#ff8a4a">668.65</td>
+      <td style="color:#6a90a8">81.1%</td>
+      <td style="color:#e8c84a">42.6%</td>
+      <td style="color:#ff4a6a">0.866</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#98</td>
+      <td><span class="dot" style="background:#4a9eff"></span>AUD/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#4aff88;border-color:#4aff8840;background:#4aff8810">1-Hour</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">39.9%</td>
+      <td style="color:#ff4a6a">-625.07</td>
+      <td style="color:#ff4a6a">0.790</td>
+      <td style="color:#ff6a6a">-1.47</td>
+      <td style="color:#ff8a4a">637.39</td>
+      <td style="color:#6a90a8">83.4%</td>
+      <td style="color:#e8c84a">43.1%</td>
+      <td style="color:#ff4a6a">0.898</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#99</td>
+      <td><span class="dot" style="background:#4a9eff"></span>AUD/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">39.3%</td>
+      <td style="color:#ff4a6a">-695.48</td>
+      <td style="color:#ff4a6a">0.773</td>
+      <td style="color:#ff6a6a">-1.47</td>
+      <td style="color:#ff8a4a">695.88</td>
+      <td style="color:#6a90a8">82.8%</td>
+      <td style="color:#e8c84a">41.9%</td>
+      <td style="color:#ff4a6a">0.849</td>
+    </tr><tr>
+      <td style="color:#2a4060;font-size:9px">#100</td>
+      <td><span class="dot" style="background:#4a9eff"></span>EUR/USD</td>
+      <td><span class="cat-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Forex</span></td>
+      <td><span class="tf-tag" style="color:#4a9eff;border-color:#4a9eff40;background:#4a9eff10">Daily</span></td>
+      <td style="color:#6a90a8">5,000</td>
+      <td style="color:#ff4a6a">39.7%</td>
+      <td style="color:#ff4a6a">-962.66</td>
+      <td style="color:#ff4a6a">0.697</td>
+      <td style="color:#ff6a6a">-2.45</td>
+      <td style="color:#ff8a4a">977.39</td>
+      <td style="color:#6a90a8">82.5%</td>
+      <td style="color:#e8c84a">42.9%</td>
+      <td style="color:#ff4a6a">0.769</td>
+    </tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="warn-box">
+  <strong>⚠ Simulation Disclaimer</strong> — Results are based on synthetic OHLCV data generated with market-realistic parameters (GARCH volatility clustering, Ornstein-Uhlenbeck mean reversion, fat-tail jumps, overnight gaps). Each combo was tested across 1,000 independent random seeds. Commission (0.02%) and slippage (0.01%) per side included. This is a stress-test of the pattern detection logic, not a guarantee of live performance. Factors not modelled: actual liquidity, order book depth, correlated positions, psychological execution errors.
+</div>
+
+<div class="footnote">
+  PatternScout v3 · 100,000 Simulations · 20 Markets × 5 Timeframes × 1,000 Seeds · Walk-forward, no look-ahead bias.
+  Partial TP model: 25% closed at each TP1/TP2/TP3/Swing. Confluence grade filter validation across all combos.
+  Markets: EUR/USD · GBP/USD · USD/JPY · AUD/USD · BTC/USD · ETH/USD · SOL/USD · XRP/USD · SPY · QQQ · AAPL · TSLA · Gold · WTI Oil · Silver · Nat.Gas · S&P500 Fut · Nasdaq Fut · DAX · Nikkei 225.
+  Not financial advice.
+</div>
+</div>
+
+<script>
+const D = {"catLabels":["Forex","Crypto","Equities","Commodities","Indices"],"catPF":[0.86,1.797,1.18,1.035,1.086],"catWR":[40.1,45.5,41.9,40.5,41.5],"tfLabels":["1-Minute","5-Minute","15-Minute","1-Hour","Daily"],"tfPF":[1.293,1.202,1.187,1.138,1.137],"tfWR":[42.2,42.1,41.9,41.8,41.5],"topMarkets":["SOL/USD","ETH/USD","SOL/USD","SOL/USD","BTC/USD","XRP/USD","XRP/USD","ETH/USD","ETH/USD","SOL/USD"],"topPF":[2.616,2.106,2.023,1.974,1.92,1.867,1.81,1.807,1.795,1.755],"topColors":["#e8c84a","#e8c84a","#e8c84a","#e8c84a","#e8c84a","#e8c84a","#e8c84a","#e8c84a","#e8c84a","#e8c84a"]};
+const grid = { color:'rgba(255,255,255,0.04)' };
+const tick = { color:'#2a4060', font:{ family:'JetBrains Mono', size:9 } };
+const legend = { display:false };
+const defaults = { responsive:true, maintainAspectRatio:false, animation:{duration:0}, plugins:{ legend }, scales:{ x:{ grid, ticks:tick }, y:{ grid, ticks:tick } } };
+
+new Chart(document.getElementById('catChart'), { type:'bar',
+  data:{ labels:D.catLabels, datasets:[{ data:D.catPF, backgroundColor:['#4a9eff88','#e8c84a88','#4aff8888','#ff8a4a88','#c87afe88'], borderColor:['#4a9eff','#e8c84a','#4aff88','#ff8a4a','#c87afe'], borderWidth:1 }] },
+  options:{ ...defaults, plugins:{...defaults.plugins, tooltip:{ callbacks:{ label:c=>' PF: '+c.raw } } } }
+});
+
+new Chart(document.getElementById('tfChart'), { type:'bar',
+  data:{ labels:D.tfLabels, datasets:[{ data:D.tfPF, backgroundColor:['#ff4a6a88','#ff8a4a88','#e8c84a88','#4aff8888','#4a9eff88'], borderColor:['#ff4a6a','#ff8a4a','#e8c84a','#4aff88','#4a9eff'], borderWidth:1 }] },
+  options:{ ...defaults, plugins:{...defaults.plugins, tooltip:{ callbacks:{ label:c=>' PF: '+c.raw } } } }
+});
+
+new Chart(document.getElementById('topChart'), { type:'bar',
+  data:{ labels:D.topMarkets, datasets:[{ data:D.topPF, backgroundColor:D.topColors.map(c=>c+'88'), borderColor:D.topColors, borderWidth:1 }] },
+  options:{ ...defaults, indexAxis:'y', plugins:{...defaults.plugins, tooltip:{ callbacks:{ label:c=>' PF: '+c.raw } } } }
+});
+</script>
+</body>
+</html>

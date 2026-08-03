@@ -1,0 +1,11 @@
+BNBUSDT: trades=45764 netPF=0.107 grossPF=0.814 unfilled=2061 dd=100.00% (318.9s)
+XRPUSDT: trades=46954 netPF=0.126 grossPF=0.792 unfilled=2052 dd=100.00% (312.2s)
+ADAUSDT: trades=45265 netPF=0.189 grossPF=0.815 unfilled=2195 dd=100.00% (313.1s)
+DOGEUSDT: trades=48499 netPF=0.088 grossPF=0.770 unfilled=2109 dd=100.02% (312.9s)
+AVAXUSDT: trades=37236 netPF=0.240 grossPF=0.826 unfilled=1988 dd=100.00% (255.9s)
+LINKUSDT: trades=44800 netPF=0.214 grossPF=0.829 unfilled=2014 dd=100.00% (323.1s)
+LTCUSDT: trades=46810 netPF=0.145 grossPF=0.778 unfilled=2115 dd=100.00% (315.9s)
+DOTUSDT: trades=39544 netPF=0.196 grossPF=0.820 unfilled=1893 dd=100.00% (260.9s)
+NEARUSDT: trades=39452 netPF=0.267 grossPF=0.827 unfilled=1942 dd=100.00% (250.0s)
+ATOMUSDT: trades=46575 netPF=0.189 grossPF=0.819 unfilled=2187 dd=102.07% (326.5s)
+report -> truth_report/long_crypto_ext/index.html

@@ -1,0 +1,73 @@
+BTCUSDT: trades=37 netPF=3.000 grossPF=3.196 unfilled=0 dd=6.29% (0.3s)
+report -> truth_report/wave3_holdout/ema50_200-H4-trail-volexp/index.html
+ETHUSDT: trades=243 netPF=1.552 grossPF=1.647 unfilled=0 dd=15.20% (0.3s)
+LINKUSDT: trades=243 netPF=1.360 grossPF=1.438 unfilled=0 dd=18.46% (0.2s)
+FTSE100: trades=113 netPF=1.242 grossPF=1.299 unfilled=0 dd=22.57% (0.1s)
+report -> truth_report/wave3_holdout/ema20_50-H4-trail-none/index.html
+SOLUSDT: trades=100 netPF=1.967 grossPF=2.040 unfilled=0 dd=10.59% (0.3s)
+NAS100: trades=109 netPF=1.283 grossPF=1.319 unfilled=0 dd=16.98% (0.1s)
+NIK225: trades=73 netPF=1.446 grossPF=1.482 unfilled=0 dd=8.43% (0.1s)
+MSFT: trades=33 netPF=3.025 grossPF=3.172 unfilled=0 dd=4.37% (0.0s)
+AAPL: trades=24 netPF=1.071 grossPF=1.124 unfilled=0 dd=7.71% (0.0s)
+NVDA: trades=29 netPF=2.116 grossPF=2.161 unfilled=0 dd=14.52% (0.0s)
+TSLA: trades=16 netPF=1.146 grossPF=1.171 unfilled=0 dd=7.16% (0.0s)
+AMZN: trades=28 netPF=2.952 grossPF=3.041 unfilled=0 dd=3.80% (0.0s)
+META: trades=26 netPF=1.413 grossPF=1.453 unfilled=0 dd=7.52% (0.0s)
+GOOG: trades=22 netPF=1.764 grossPF=1.834 unfilled=0 dd=6.66% (0.0s)
+report -> truth_report/wave3_holdout/ema10_40-H4-trail-volexp/index.html
+WIFUSDT: trades=58 netPF=1.782 grossPF=1.915 unfilled=0 dd=6.15% (0.3s)
+report -> truth_report/wave3_holdout/ema50_200-H1-333-volexp/index.html
+JUPUSDT: trades=41 netPF=1.406 grossPF=1.478 unfilled=0 dd=3.94% (0.1s)
+SPX500: trades=99 netPF=1.649 grossPF=1.698 unfilled=0 dd=5.06% (0.1s)
+report -> truth_report/wave3_holdout/ema10_40-H4-222-volexp/index.html
+BNBUSDT: trades=75 netPF=1.596 grossPF=1.689 unfilled=0 dd=9.78% (0.3s)
+DOTUSDT: trades=81 netPF=1.565 grossPF=1.632 unfilled=0 dd=7.15% (0.2s)
+NEARUSDT: trades=71 netPF=1.776 grossPF=1.833 unfilled=0 dd=5.45% (0.2s)
+BTCUSDT: trades=80 netPF=1.709 grossPF=1.802 unfilled=0 dd=5.39% (0.2s)
+ETHUSDT: trades=89 netPF=1.222 grossPF=1.279 unfilled=0 dd=9.34% (0.2s)
+SOLUSDT: trades=62 netPF=1.349 grossPF=1.397 unfilled=0 dd=12.02% (0.2s)
+WIFUSDT: trades=25 netPF=2.851 grossPF=2.955 unfilled=0 dd=3.06% (0.1s)
+JUPUSDT: trades=31 netPF=0.603 grossPF=0.630 unfilled=0 dd=12.32% (0.1s)
+XRPUSDT: trades=87 netPF=1.402 grossPF=1.473 unfilled=0 dd=9.89% (0.3s)
+ADAUSDT: trades=77 netPF=2.040 grossPF=2.129 unfilled=0 dd=7.99% (0.2s)
+DOGEUSDT: trades=58 netPF=0.996 grossPF=1.053 unfilled=0 dd=13.67% (0.2s)
+AVAXUSDT: trades=59 netPF=1.655 grossPF=1.723 unfilled=0 dd=8.13% (0.1s)
+LINKUSDT: trades=70 netPF=1.308 grossPF=1.361 unfilled=0 dd=10.05% (0.2s)
+LTCUSDT: trades=82 netPF=1.050 grossPF=1.101 unfilled=0 dd=11.78% (0.2s)
+ATOMUSDT: trades=85 netPF=1.057 grossPF=1.101 unfilled=0 dd=14.49% (0.2s)
+report -> truth_report/wave3_holdout/ema20_50-H4-333-volexp/index.html
+XRPUSDT: trades=110 netPF=1.652 grossPF=1.733 unfilled=0 dd=7.25% (0.3s)
+report -> truth_report/wave3_holdout/ema10_40-H4-333-volexp/index.html
+ADAUSDT: trades=77 netPF=2.576 grossPF=2.696 unfilled=0 dd=7.26% (0.4s)
+report -> truth_report/wave3_holdout/ema20_50-H4-trail-volexp/index.html
+DOGEUSDT: trades=62 netPF=1.521 grossPF=1.619 unfilled=0 dd=7.37% (0.3s)
+DAX40: trades=41 netPF=2.060 grossPF=2.125 unfilled=0 dd=5.99% (0.1s)
+GBPJPY: trades=43 netPF=1.294 grossPF=1.348 unfilled=0 dd=11.37% (0.1s)
+USDJPY: trades=28 netPF=2.523 grossPF=2.600 unfilled=0 dd=3.04% (0.1s)
+EURUSD: trades=30 netPF=1.657 grossPF=1.737 unfilled=0 dd=7.00% (0.1s)
+GBPUSD: trades=32 netPF=1.490 grossPF=1.571 unfilled=0 dd=7.34% (0.1s)
+XAUUSD: trades=31 netPF=1.586 grossPF=1.650 unfilled=0 dd=7.14% (0.1s)
+XAGUSD: trades=47 netPF=0.753 grossPF=0.811 unfilled=0 dd=14.87% (0.1s)
+report -> truth_report/wave3_holdout/ema50_200-H4-333-none/index.html
+AVAXUSDT: trades=302 netPF=1.515 grossPF=1.642 unfilled=0 dd=14.67% (0.7s)
+STOXX50: trades=130 netPF=1.316 grossPF=1.380 unfilled=0 dd=13.28% (0.2s)
+report -> truth_report/wave3_holdout/ema20_50-H1-trail-volexp/index.html
+LTCUSDT: trades=518 netPF=1.087 grossPF=1.202 unfilled=0 dd=37.66% (0.7s)
+report -> truth_report/wave3_holdout/ema10_40-H1-333-volexp/index.html
+ATOMUSDT: trades=378 netPF=1.286 grossPF=1.401 unfilled=0 dd=18.13% (0.7s)
+report -> truth_report/wave3_holdout/ema20_50-H1-333-volexp/index.html
+US30: trades=82 netPF=1.595 grossPF=1.708 unfilled=0 dd=9.87% (0.4s)
+report -> truth_report/wave3_holdout/ema50_200-H1-trail-volexp/index.html
+CAC40: trades=37 netPF=1.372 grossPF=1.417 unfilled=0 dd=6.46% (0.1s)
+report -> truth_report/wave3_holdout/ema50_200-H4-trail-none/index.html
+AAPL: trades=173 netPF=1.538 grossPF=1.650 unfilled=0 dd=7.41% (0.1s)
+report -> truth_report/wave3_holdout/ema10_40-H1-333-none/index.html
+NVDA: trades=54 netPF=1.686 grossPF=1.752 unfilled=0 dd=5.12% (0.2s)
+report -> truth_report/wave3_holdout/ema20_50-H1-222-volexp/index.html
+TSLA: trades=51 netPF=1.676 grossPF=1.713 unfilled=0 dd=11.97% (0.1s)
+AMZN: trades=52 netPF=1.817 grossPF=1.893 unfilled=0 dd=7.17% (0.0s)
+report -> truth_report/wave3_holdout/ema10_40-H4-trail-none/index.html
+META: trades=177 netPF=1.459 grossPF=1.547 unfilled=0 dd=12.85% (0.1s)
+report -> truth_report/wave3_holdout/ema10_40-H1-trail-none/index.html
+GOOG: trades=34 netPF=4.261 grossPF=4.521 unfilled=0 dd=10.01% (0.2s)
+report -> truth_report/wave3_holdout/ema50_200-H1-trail-none/index.html

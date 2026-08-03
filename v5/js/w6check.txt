@@ -1,0 +1,10 @@
+== crypto-ema baseline: pooled net 1.238 gross 1.294 n=422 | F1:1.20(82) F2:1.53(109) F3:1.49(98) F4:1.00(82) F5:0.71(51)
+   range=D: HURTS pooled net 0.693 gross 0.721 n=22 retention=5% foldsImproved=2/5 | F1:0.83(9) F2:2.91(2) F3:2.91(2) F4:0.08(4) F5:0.00(5)
+   range=W (ladder): HURTS pooled net 1.174 gross 1.225 n=56 retention=13% foldsImproved=2/5 | F1:1.70(15) F2:0.00(4) F3:1.44(15) F4:1.27(13) F5:0.67(9)
+   range=M: HURTS pooled net 0.890 gross 0.931 n=193 retention=46% foldsImproved=0/5 | F1:1.07(48) F2:1.33(41) F3:0.61(34) F4:0.70(39) F5:0.69(31)
+== stocks-fvg baseline: pooled net 1.204 gross 1.397 n=3489 | F1:1.19(813) F2:1.19(785) F3:1.26(717) F4:1.06(776) F5:1.46(398)
+   range=H4 (ladder): NO MATERIAL DIFFERENCE pooled net 1.424 gross 1.649 n=723 retention=21% foldsImproved=3/5 | F1:1.54(154) F2:1.32(165) F3:2.10(146) F4:1.00(179) F5:1.38(79)
+   range=D: NO MATERIAL DIFFERENCE pooled net 1.382 gross 1.607 n=1092 retention=31% foldsImproved=4/5 | F1:1.25(221) F2:1.62(247) F3:1.22(231) F4:1.23(264) F5:1.86(129)
+   range=W: NO MATERIAL DIFFERENCE pooled net 1.208 gross 1.394 n=1491 retention=43% foldsImproved=3/5 | F1:1.10(342) F2:1.30(328) F3:1.27(315) F4:1.01(343) F5:1.60(163)
+   range=M: HURTS pooled net 1.090 gross 1.271 n=1672 retention=48% foldsImproved=1/5 | F1:1.05(382) F2:1.36(382) F3:1.19(343) F4:0.80(384) F5:1.07(181)
+report -> wave6_analysis.json
